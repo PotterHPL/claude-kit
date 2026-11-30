@@ -11,6 +11,9 @@ mcp-proyectos-dwh  ■■■■■□  5/6 aceptadas (83 %)                     
 - La cuenta es de rebanadas **aceptadas** sobre el total (ciclo v3, ADR-0033 D5).
 - Se lee de la tabla `## Rebanadas` de `docs/plan.md` (la que deja `ti-plan`), por su columna **Estado**. Si hay varias
   secciones `## Rebanadas`, cuenta la última. Un plan por fases, sin esa tabla, no muestra barra.
+- La celda de **Estado** vale por cómo empieza: `aceptada`, `aceptada por JD el 2026-11-26 (PR #3)` y `✅ aceptada`
+  cuentan como aceptada. Lo que sigue al estado es una nota. Una celda que no empieza por uno de los cuatro estados
+  (`lista`, `hecha`, vacía) cuenta como pendiente.
 - Vuelve a leer el plan cada 3 segundos: al marcar una rebanada como aceptada, la barra cambia sola y sale el aviso
   «✔ R6 aceptada · 6/6 (100 %)».
 - Con todas aceptadas, la barra entera pasa a amarillo neón y dice «lista para entregar».

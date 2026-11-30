@@ -13,14 +13,21 @@ export const normalizar = (texto: string): string =>
     .trim()
     .toLowerCase()
 
-const ESTADOS: Record<string, Estado> = {
-  aceptada: 'aceptada',
-  'en revision': 'en revisión',
-  'en curso': 'en curso',
-  pendiente: 'pendiente',
-}
+const ESTADOS: [string, Estado][] = [
+  ['aceptada', 'aceptada'],
+  ['en revision', 'en revisión'],
+  ['en curso', 'en curso'],
+  ['pendiente', 'pendiente'],
+]
 
-export const leerEstado = (celda: string): Estado => ESTADOS[normalizar(celda)] ?? 'pendiente'
+// La celda vale por cómo empieza: «aceptada», «aceptada por JD el 2026-11-26 (PR #3)» y «✅ aceptada» son
+// `aceptada`. Lo que sigue al estado es una nota para quien lee el plan. Una celda que no empieza por un estado
+// («lista», «no aceptada») cuenta como `pendiente`.
+export const leerEstado = (celda: string): Estado => {
+  const texto = normalizar(celda).replace(/^[^a-z]+/, '')
+  const hallado = ESTADOS.find(([clave]) => texto.startsWith(clave) && !/^[a-z0-9]/.test(texto.slice(clave.length)))
+  return hallado ? hallado[1] : 'pendiente'
+}
 
 // Celdas de una fila de tabla Markdown; respeta `\|` dentro del texto.
 const celdas = (fila: string): string[] => {
