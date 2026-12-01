@@ -85,6 +85,36 @@ test('encabezado y estado con mayúsculas, negritas o sin tilde', () => {
   expect(a?.rebanadas.map(r => r.estado)).toEqual(['aceptada', 'en revisión', 'pendiente'])
 })
 
+test('el estado se lee del comienzo de la celda: lo que sigue es una nota', () => {
+  const filas = [
+    '**aceptada** por JD el 2026-11-26 (`c2d98a4`)',
+    'aceptada (D2: sin cambios)',
+    'En revisión: PR #7',
+    '✅ aceptada',
+    'en curso, rama feat/x-r5',
+    'pendiente de la R5',
+  ]
+  const tabla = filas.map((estado, n) => `| R${n + 1} | algo | ${estado} |`).join('\n')
+  const a = leerAvance(`## Rebanadas\n| # | Qué verás | Estado |\n|---|---|---|\n${tabla}\n`)
+  expect(a?.rebanadas.map(r => r.estado)).toEqual([
+    'aceptada',
+    'aceptada',
+    'en revisión',
+    'aceptada',
+    'en curso',
+    'pendiente',
+  ])
+  expect(a?.aceptadas).toBe(3)
+})
+
+test('una celda que no empieza por un estado cuenta como pendiente', () => {
+  const filas = ['aceptadas', 'no aceptada', 'lista', 'hecha el 2026-11-26', 'en cursor', '', '—']
+  const tabla = filas.map((estado, n) => `| R${n + 1} | algo | ${estado} |`).join('\n')
+  const a = leerAvance(`## Rebanadas\n| # | Qué verás | Estado |\n|---|---|---|\n${tabla}\n`)
+  expect(a?.rebanadas.map(r => r.estado)).toEqual(filas.map(() => 'pendiente'))
+  expect(a?.aceptadas).toBe(0)
+})
+
 test('una barra escapada en el texto no corre las columnas', () => {
   const a = leerAvance('## Rebanadas\n| # | Qué verás | Estado |\n|---|---|---|\n| R1 | a \\| b | aceptada |\n')
   expect(a?.rebanadas[0]?.queVeras).toBe('a | b')
