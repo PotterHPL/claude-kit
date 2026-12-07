@@ -36,8 +36,9 @@ eso, va el «qué verás» de la rebanada.
 ## De qué proyecto
 
 - Al abrir la sesión, sube desde la carpeta de trabajo hasta el primer `docs/plan.md`.
-- Sola, mientras trabajas: cuando la sesión lee o edita un archivo (Read, Edit, Write, Glob, Grep, NotebookEdit) de
-  un proyecto con rebanadas, la barra pasa a ese proyecto. Sirve trabajando desde la raíz de `TI`.
+- Sola, mientras trabajas: cuando la sesión edita un archivo (Edit, Write, NotebookEdit) de un proyecto con
+  rebanadas, la barra pasa a ese proyecto. Leer o buscar (Read, Glob, Grep) solo pone la barra si aún no hay
+  proyecto: leer otro repo de consulta no la mueve. Sirve trabajando desde la raíz de `TI`.
 - `/avance <slug>`: fija el proyecto (la detección automática ya no lo cambia) por su ficha de la wiki (`50-conocimiento/proyectos/<slug>.md`, campo
   `ruta_local`). Sirve desde la raíz de `TI`. También acepta una ruta: `/avance 10-proyectos/mcps/mcp-proyectos-dwh`.
 - `/avance auto`: vuelve al proyecto de la carpeta de trabajo.
