@@ -114,6 +114,7 @@ test('al cambiar un estado en el plan la barra cambia en la siguiente relectura'
 })
 
 const leer = ($: Engine, file_path: string) => $.tool.call({ tool: 'Read', file_path } as never)
+const herramienta = ($: Engine, entrada: Record<string, unknown>) => $.tool.call(entrada as never)
 
 test('desde la raíz de TI, leer un archivo del proyecto pone su barra', async ($, on) => {
   await sesion($, on, 'C:\\TI')
@@ -129,6 +130,19 @@ test('un archivo sin plan con rebanadas no cambia la barra', async ($, on) => {
   await leer($, 'C:/TI/50-conocimiento/proyectos/mcp-x.md')
   await leer($, 'C:/TI/10-proyectos/ti/viejo/README.md')
   expect(await textos($, 'terminal')).toContain('mcp-x')
+})
+
+const PLAN_OTRO = 'C:/TI/10-proyectos/ti/otro/docs/plan.md'
+
+test('con un proyecto en la barra, leer o buscar en otro no la mueve; editar en otro sí', async ($, on) => {
+  const archivos = disco()
+  archivos.set(PLAN_OTRO, plan(['aceptada', 'pendiente', 'pendiente']))
+  await sesion($, on, 'C:/TI/10-proyectos/mcps/mcp-x', archivos)
+  await leer($, 'C:/TI/10-proyectos/ti/otro/docs/plan.md')
+  await herramienta($, { tool: 'Grep', pattern: 'x', path: 'C:/TI/10-proyectos/ti/otro/src' })
+  expect(await textos($, 'terminal')).toContain('5/6 aceptadas (83 %)')
+  await herramienta($, { tool: 'Edit', file_path: 'C:/TI/10-proyectos/ti/otro/src/a.py', old_string: 'a', new_string: 'b' })
+  expect(await textos($, 'terminal')).toContain('1/3 aceptadas (33 %)')
 })
 
 test('con /avance fijado, la detección no cambia el proyecto', async ($, on) => {
@@ -166,7 +180,6 @@ test('al 100 % dice «lista para entregar»', async ($, on) => {
   expect(t).toContain('Todas las rebanadas aceptadas · lista para entregar')
 })
 
-const herramienta = ($: Engine, entrada: Record<string, unknown>) => $.tool.call(entrada as never)
 
 test('trabajando: la tarea sale de la lista del agente, o del último comando, o del archivo que edita', async ($, on) => {
   const archivos = disco()

@@ -17,8 +17,11 @@ import {
 } from './plan'
 import type { Linea } from './plan'
 
-// Herramientas cuyo archivo dice en qué proyecto se está trabajando.
-const HERRAMIENTAS_CON_RUTA = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'NotebookEdit']
+// Herramientas cuyo archivo dice en qué proyecto se está trabajando. Editar mueve la barra al proyecto del archivo
+// y da «Editando <archivo>» cuando no hay otra pista de la tarea. Leer o buscar solo pone la barra si aún no hay
+// proyecto: el agente lee otros repos de consulta sin dejar de trabajar en el suyo.
+const HERRAMIENTAS_QUE_EDITAN = ['Edit', 'Write', 'NotebookEdit']
+const HERRAMIENTAS_QUE_LEEN = ['Read', 'Glob', 'Grep']
 // Paleta Netrun: los colores de Oxocarbon y NETRUN del Neovim de JD. Al 100 %: amarillo neón.
 const COMPLETA = '#f3e600'
 
@@ -41,9 +44,6 @@ const oculto = atom({ plugin: 'avance-rebanadas', key: 'oculto' } as const, fals
 // Qué está haciendo el agente: la tarea en curso de su lista y, si no hay, lo último que hizo.
 const tarea = atom({ plugin: 'avance-rebanadas', key: 'tarea' } as const, null as string | null)
 const accion = atom({ plugin: 'avance-rebanadas', key: 'accion' } as const, null as string | null)
-
-// Herramientas que editan: «Editando <archivo>» cuando no hay otra pista de la tarea.
-const HERRAMIENTAS_QUE_EDITAN = ['Edit', 'Write', 'NotebookEdit']
 
 const TONO: Record<Linea['tono'], string | undefined> = {
   revision: '#ee5396',
@@ -125,7 +125,8 @@ const releer = async ($: EngineInterface) => {
 // Carpetas ya revisadas en esta sesión: no se vuelve a subir por el mismo camino en cada llamada.
 const revisadas = new Map<string, string | null>()
 
-// Un archivo que tocó una herramienta: si es de un proyecto con rebanadas, la barra pasa a ese proyecto.
+// Un archivo que editó una herramienta (o que leyó, sin proyecto aún): si es de un proyecto con rebanadas, la barra
+// pasa a ese proyecto.
 // `/avance <slug>` fijado manda sobre esto.
 const seguirArchivo = async ($: EngineInterface, ruta: string) => {
   const actual = await read($, proyecto)
@@ -226,7 +227,10 @@ export const register: Register = on => {
   on('tool.call', async ($, e, next) => {
     const result = await next(e)
     await anotarTarea($, e.tool, e as unknown as Record<string, unknown>).catch(() => undefined)
-    if (HERRAMIENTAS_CON_RUTA.includes(e.tool)) {
+    const mueve =
+      HERRAMIENTAS_QUE_EDITAN.includes(e.tool) ||
+      (HERRAMIENTAS_QUE_LEEN.includes(e.tool) && (await read($, proyecto)) === null)
+    if (mueve) {
       const campos = e as unknown as { file_path?: unknown; path?: unknown; notebook_path?: unknown }
       const ruta = [campos.file_path, campos.path, campos.notebook_path].find(v => typeof v === 'string' && v !== '')
       if (typeof ruta === 'string') await seguirArchivo($, ruta).catch(() => undefined)
