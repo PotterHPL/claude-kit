@@ -13,7 +13,7 @@ Dos términos de este plan:
 
 ## Relevo
 - Avance: 0 de 3 rebanadas aceptadas (0 %).
-- Plan aprobado por JD el 2026-12-08. R1 en revisión (PR a `conaltura`, rama `feat/cuadrilla-en-escena-r1`);
+- Plan aprobado por JD el 2026-12-08. R1 en revisión (PR #24 a `conaltura`, rama `feat/cuadrilla-en-escena-r1`);
   siguiente: JD la acepta en la vista previa y después R2.
 - R1 dejó el motor en `hooks/escenas.ts` (`cuadroDe`, `armarEscenas`, las ayudas de la maqueta) y el enganche en
   `register.tsx` (`crabFrame`, `miniCrab` con `Cuadro`). Para sumar un traje: su entrada y su trabajo en
@@ -57,7 +57,7 @@ Dos términos de este plan:
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | en revisión |
+| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | en revisión (PR #24) |
 | R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | pendiente |
 | R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | pendiente |
 
