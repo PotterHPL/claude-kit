@@ -9,7 +9,7 @@ ADR-0026. El estilo lo fija `/estilo` (plantilla de cierre, ADR-0037 del repo TI
 - Avance: 4 de 4 rebanadas aceptadas (100 %). **Proyecto cerrado el 2026-11-19.**
 - 2026-12-07: trajes de `juez` y `rompedor` (D14 y D15, maqueta v11), PR #23, fusionado el 2026-12-08; versión
   `1.3.0-conaltura.2`. Clásico: juez de peluca y vikingo. Cyberpunk: juez aristócrata y ojo central.
-- Lo que sigue (entrada y escena de cada personaje) tiene su plan en `docs/plan.md` (Cuadrilla en escena).
+- Lo que sigue (entrada y escena de cada personaje) tiene su plan en `docs/plan-cuadrilla-en-escena.md` (Cuadrilla en escena).
 - R1 (PR #16), R2 (PR #17), R3 (PR #18) y R4 (PR #19) aceptadas el 2026-11-19. En R4, JD vio la barra de una línea, sin
   personaje (D13), y decidió que el botón `×N` se queda.
 - Versión `1.3.0-conaltura.1`. 79 pruebas pasan. `validate` deja 3 errores de tipos en pruebas del autor (`isCollapsed`).
