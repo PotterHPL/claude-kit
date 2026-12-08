@@ -4,6 +4,10 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { AgentRun, Flow, Panel, Phase, PlannedTask } from '../types'
 import { DEFAULT_COLOR, fade, mirror, paint, textCells, toCells } from './raster'
 import type { Cells, Shift } from './raster'
+import { armarEscenas, cuadroDe, FRAME_MS, parpadear } from './escenas'
+import type { Cuadro, Escena } from './escenas'
+import { ENTRADAS_CLASICO, TRABAJO_CLASICO } from './escenas-clasico'
+import { ENTRADAS_CYBER, TRABAJO_CYBER } from './escenas-cyber'
 
 const flow = atom({ plugin: 'savvy-progress', key: 'flow' } as const, null)
 const agents = atom({ plugin: 'savvy-progress', key: 'agents' } as const, [])
@@ -890,8 +894,7 @@ const ROW_TEXT_MIN = 24
 
 // Frames a quarter second each, numbered off the clock so a redraw and a blit agree. The
 // count runs over 12 (3 seconds): legs step every frame, a work cycle takes 2 or 4, and
-// a crab that blinks does so on the last of the 12.
-const FRAME_MS = 250
+// a crab that blinks does so on the last of the 12. FRAME_MS comes from the scenes engine (./escenas).
 const FRAME_LOOP = 12
 const frameAt = (ms: number): number => Math.floor(ms / FRAME_MS) % FRAME_LOOP
 
@@ -1031,11 +1034,12 @@ const CYBER_CREW: Record<string, MiniCostume> = {
     rows: ['....m....', '...mMm...', '.ccccccc.', '.ckccckc.', 'scccccccc', '.ccccccc.'],
     frames: [[[0, 3, 's']], [[0, 2, 's'], [0, 3, 's'], [0, 4, '.']], [[0, 4, '.'], [0, 5, 's'], [0, 6, 'y'], [0, 7, 'o']], [[0, 5, 's']]],
   },
-  // Glitch hunter (revisor): pink band, red monocle; scans with the reader, cyan then green.
-  'cyber-cazador': {
-    palette: CYBER_PALETTE, blinks: false,
-    rows: ['.........', '.mmmmmmm.', '.ccccccc.', '.ckcccrr.', 'ccccccccS', '.cccccccS'],
-    frames: [[], [[7, 3, 'w'], [8, 3, 'n']], [[8, 2, 'n'], [8, 3, 'n']], [[8, 4, 'g'], [8, 5, 'g']]],
+  // Blade runner (revisor, D17): dark hair, tan trench coat, the empathy meter beside him; walks in
+  // under the rain, puts the lens to his eye and the needle climbs from green to red.
+  'cyber-blade-runner': {
+    palette: { ...CYBER_PALETTE, E: '#B89B62', R: '#8C1C1C' },
+    rows: ['.........', '..kkkkk..', '.ccccccc.', '.ckccckc.', 'ccccccccS', '.EEcEcEES'],
+    frames: [[], [], [], []],
   },
   // AI oracle (consejero): purple hood and robe; a hologram orb flickers above.
   'cyber-oraculo': {
@@ -1055,11 +1059,12 @@ const CYBER_CREW: Record<string, MiniCostume> = {
     rows: ['......mmm', '..nnnnn.s', '.NNNNNNNs', '.ckccckcs', 'ccccccccs', '.ccccccc.'],
     frames: [[], [[6, 0, 'M'], [7, 0, 'M'], [8, 0, 'M']], [], [[6, 0, 'w']]],
   },
-  // Neon samurai (general-purpose): topknot, pink sash, light katana; it gleams, slashes, rests.
-  'cyber-samurai': {
-    palette: CYBER_PALETTE,
-    rows: ['....k....', '..kkkkk..', '.ccccccc.', '.ckccckc.', 'ccccccccc', '.cmmmmmc.'],
-    frames: [[[8, 1, 'n'], [8, 2, 'n'], [8, 3, 'n']], [[8, 0, 'w'], [8, 1, 'n'], [8, 2, 'n'], [8, 3, 'n']], [[6, 0, 'n'], [7, 1, 'n'], [8, 2, 'w']], [[8, 3, 'n']]],
+  // Neo-Tokyo motorcyclist (general-purpose, D16): black helmet, grey goggles with cyan lenses, red
+  // suit with a white stripe; skids in with smoke and sparks, then revs in place.
+  'cyber-motorista': {
+    palette: { ...CYBER_PALETTE, R: '#8C1C1C', W: '#CFD3D0' },
+    rows: ['.........', '.kkkkkkk.', '.SnSSSnS.', '.ckccckc.', 'rrrrrrrrr', '.rrrwrrr.'],
+    frames: [[], [[2, 2, 'w']], [[6, 2, 'w']], []],
   },
   // Chrome crab (fork): all metal, legs too, the exact copy of the session; a shine runs over it, the eyes flash.
   'cyber-cromo': {
@@ -1097,6 +1102,17 @@ const CYBER_CREW: Record<string, MiniCostume> = {
 }
 Object.assign(MINI_COSTUMES, CYBER_CREW)
 
+// The costumes that enter and work in a scene («Cuadrilla en escena»), by id: twelve frames of
+// entry and twelve of work each, built once here. Only the terminal's mini crab plays them; the
+// desktop and the stage keep the still crew. Exported for the tests.
+export const ESCENAS: Record<string, Escena> = {
+  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CYBER, TRABAJO_CYBER),
+  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CLASICO, TRABAJO_CLASICO),
+}
+// The palette each costume draws with, the same miniCrab uses. Exported for the tests.
+export const paletaDe = (costume: string): Record<string, string> =>
+  (MINI_COSTUMES[costume] ?? MINI_COSTUMES.other)?.palette ?? MINI_PALETTE
+
 // The style that dresses the method's agent types: classic (savvy crew) or cyberpunk (cyber
 // crew). `/estilo` writes it to ~/.claude/estilo-cierre.txt, the same file the closing template
 // and the status line read; anything else there, or no file, is classic. The `costumes` option
@@ -1111,8 +1127,8 @@ const CREWS: Record<Estilo, Record<string, string>> = {
     consejero: 'savvy-mago', juez: 'savvy-juez', rompedor: 'savvy-vikingo',
   },
   cyberpunk: {
-    explorador: 'cyber-netrunner', ejecutor: 'cyber-brazo', revisor: 'cyber-cazador', consejero: 'cyber-oraculo',
-    Plan: 'cyber-fixer', 'claude-code-guide': 'cyber-guia', 'general-purpose': 'cyber-samurai',
+    explorador: 'cyber-netrunner', ejecutor: 'cyber-brazo', revisor: 'cyber-blade-runner', consejero: 'cyber-oraculo',
+    Plan: 'cyber-fixer', 'claude-code-guide': 'cyber-guia', 'general-purpose': 'cyber-motorista',
     fork: 'cyber-cromo', Explore: 'cyber-camuflaje', juez: 'cyber-juez', rompedor: 'cyber-maelstrom-ojo',
   },
 }
@@ -1161,9 +1177,21 @@ const blink = (rows: string[][]): void => {
 // A failed agent's crab crouches a pixel, eyes low, with a drop of sweat beside it.
 const SWEAT: [x: number, y: number, ch: string] = [8, 2, '~']
 
-const miniCrab = (f: Fill, costume: string, frame: number | null, isFailed = false): void => {
+// `frame` a scene frame (Cuadro) draws that frame of the costume's scene as it is: its legs are
+// the frame's own, and it blinks only on the last frame of the work scene.
+const miniCrab = (f: Fill, costume: string, frame: number | Cuadro | null, isFailed = false): void => {
   const c = MINI_COSTUMES[costume] ?? MINI_COSTUMES.other ?? { rows: [] }
   const palette = { ...(c.palette ?? MINI_PALETTE), '~': '#9CC3F5' }
+  const escena = ESCENAS[costume]
+  if (frame !== null && typeof frame === 'object') {
+    const g = escena?.[frame.fase][frame.n]
+    if (g) {
+      const blinks = frame.fase === 'trabajo' && frame.n === FRAME_LOOP - 1 && c.blinks !== false
+      stamp(f, 0, 0, blinks ? parpadear(g) : g, palette)
+      return
+    }
+    frame = frame.n
+  }
   let rows = c.rows.map(r => [...r])
   if (rows.length === MINI_BODY.length + 2) rows.push([...MINI_LEGS], [...MINI_LEGS])
   const cycle = c.frames ?? []
@@ -1191,15 +1219,18 @@ const FADE_GROUND = 0x1e1e1e
 
 const cellCache = new Map<string, Cells>()
 
-// `frame` null: standing still.
-const crabCells = (costume: string, frame: number | null, isMini: boolean, isFaded = false, isFailed = false): Cells => {
-  const id = `${costume}|${frame}|${isMini}|${isFaded}|${isFailed}|${isRtl()}`
+// `frame` null: standing still. A scene frame (Cuadro) only reaches the mini crab: crabFrame gives
+// it there and nowhere else.
+const crabCells = (costume: string, frame: number | Cuadro | null, isMini: boolean, isFaded = false, isFailed = false): Cells => {
+  const frameId = frame !== null && typeof frame === 'object' ? `${frame.fase}${frame.n}` : `${frame}`
+  const id = `${costume}|${frameId}|${isMini}|${isFaded}|${isFailed}|${isRtl()}`
   const hit = cellCache.get(id)
   if (hit) return hit
   const draw = COSTUMES[costume] ?? ((g: Fill) => crabBody(g))
+  const step = frame !== null && typeof frame === 'object' ? frame.n : frame
   let p = isMini
     ? paint(f => miniCrab(f, costume, frame, isFailed), MINI_W, MINI_H)
-    : paint(f => draw(f, colorOf(costume)), CRAB_BOX, CRAB_GRID_H, frame === null ? undefined : walk(frame))
+    : paint(f => draw(f, colorOf(costume)), CRAB_BOX, CRAB_GRID_H, step === null ? undefined : walk(step))
   if (isFaded) p = fade(p, FADE, FADE_GROUND)
   if (isRtl()) p = mirror(p)
   const cells = toCells(p)
@@ -1208,6 +1239,12 @@ const crabCells = (costume: string, frame: number | null, isMini: boolean, isFad
 }
 
 const crabKey = (a: AgentRun): string => `crab-${a.id}`
+
+// The frame a running agent's crab shows `ms` into the clock. A mini crab whose costume has a scene
+// plays it from the agent's start (cuadroDe); any other crab follows the shared clock, as before.
+// The redraw and the blit both ask here, so they paint the same frame.
+const crabFrame = (a: AgentRun, costume: string, isMini: boolean, ms: number): number | Cuadro =>
+  isMini && ESCENAS[costume] ? cuadroDe(a, ms) : frameAt(ms)
 
 const statusMark = (x: number, y: number, status: string, color: string): string => {
   if (status === 'running') return `<circle class="live" cx="${x}" cy="${y}" r="3.5" fill="${color}"/>`
@@ -1474,9 +1511,10 @@ export const register: Register = (on, options) => {
           await $.ui.blit({ requestId: bandRequestId, key: BAND_SPIN_KEY, cells }).catch(() => undefined)
         }
         if (crabMode === 'off') return
-        const k = frameAt(ms)
+        const isMini = crabMode === 'row'
         for (const a of running) {
-          const { cells } = crabCells(runCostume(a), k, crabMode === 'row')
+          const costume = runCostume(a)
+          const { cells } = crabCells(costume, crabFrame(a, costume, isMini, ms), isMini)
           await $.ui.blit({ requestId: PANE, key: crabKey(a), cells }).catch(() => undefined)
         }
       })()
@@ -1753,16 +1791,21 @@ export const register: Register = (on, options) => {
     const textCols = hasRowCrabs ? cols - ROW_CRAB.columns - 1 : cols
     // The bar spans the text column, as the desktop's spans the row.
     const barW = Math.max(6, textCols - (hasRowCrabs ? 0 : 2))
-    const frame = frameAt(at)
-    const crabOf = (a: AgentRun, size: typeof ROW_CRAB) =>
-      Raster && (
-        <Raster
-          key={crabKey(a)}
-          columns={size.columns}
-          rows={size.rows}
-          cells={crabCells(drawnCostume(a), a.status === 'running' ? frame : null, size === ROW_CRAB, false, a.status === 'failed' && !isSkull(a)).cells}
-        />
+    const crabOf = (a: AgentRun, size: typeof ROW_CRAB) => {
+      const costume = drawnCostume(a)
+      const isMini = size === ROW_CRAB
+      const frame = a.status === 'running' ? crabFrame(a, costume, isMini, at) : null
+      return (
+        Raster && (
+          <Raster
+            key={crabKey(a)}
+            columns={size.columns}
+            rows={size.rows}
+            cells={crabCells(costume, frame, isMini, false, a.status === 'failed' && !isSkull(a)).cells}
+          />
+        )
       )
+    }
     const row = (a: AgentRun) => {
       // As the desktop draws a row: the tier word in its color (for an agent that is
       // not a savvy worker, its type, in the color of its model and effort), the model
