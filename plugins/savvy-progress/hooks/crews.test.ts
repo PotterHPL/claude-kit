@@ -131,8 +131,8 @@ test('escritorio: la cuadrilla se dibuja, también la cyber', async ($, on) => {
   await $.agent.spawn({ tool_use_id: 't1', prompt: 'p', description: 'Review', subagentType: 'revisor', provider: 'engine', parentModel: 'claude-opus-5-5', background: true, fork: false } as never)
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'desktop', component: 'Pane', requestId: 'savvy-agents', props: pane })
   const svgs = await ui.findAll({ type: 'Svg' })
-  // El cazador de glitches: cinta rosa neón y monóculo rojo; el rojo solo lo lleva él en la cuadrilla.
-  expect(svgs.some(s => { const t = String(s.props.source).toUpperCase(); return t.includes('#FF2E88') && t.includes('#FF3B3B') })).toBe(true)
+  // El blade runner (D17): la gabardina color arena (#B89B62) solo la lleva él en la cuadrilla.
+  expect(svgs.some(s => String(s.props.source).toUpperCase().includes('#B89B62'))).toBe(true)
 })
 
 // Agentes de referencia: la opción `costumes` les pone un traje conocido para comparar.
@@ -204,4 +204,51 @@ test('clásico: un agente fallido sigue agachado, no es calavera', { options: RE
   // Agachado: distinto del mismo traje terminado de pie, y no es la calavera.
   expect(caido).not.toBe(terminado)
   expect(caido).not.toBe(calavera)
+})
+
+// D16 y D17: los dos trajes nuevos del cyberpunk, comparados con agentes de referencia que los visten.
+const REF_ESCENA = { costumes: 'ref-motorista=cyber-motorista, ref-blade=cyber-blade-runner' }
+
+test('cyberpunk: general-purpose viste de motorista y revisor de blade runner', { options: REF_ESCENA }, async ($, on) => {
+  await arranca($, on, disco('cyberpunk'))
+  const ui = await spawnAll($, on, ['general-purpose', 'revisor', 'ref-motorista', 'ref-blade'])
+  const [gp, revisor, motorista, blade] = await Promise.all([1, 2, 3, 4].map(i => cellsOf(ui, `a${i}`)))
+  for (const c of [gp, revisor]) expect(c).toBeDefined()
+  expect(gp).toBe(motorista)
+  expect(revisor).toBe(blade)
+  expect(gp).not.toBe(revisor)
+})
+
+test('terminal: un agente recién lanzado dibuja su entrada, y a los 3 s su escena', async ($, on) => {
+  const reloj = await arranca($, on, disco('cyberpunk'))
+  const ui = await spawnAll($, on, ['general-purpose'])
+  const entrada = await cellsOf(ui, 'a1')
+  await reloj.advance(3000)
+  const trabajo = await cellsOf(ui, 'a1')
+  await reloj.advance(3000)
+  const otraVuelta = await cellsOf(ui, 'a1')
+  expect(entrada).toBeDefined()
+  expect(trabajo).toBeDefined()
+  // A los 3 s deja la entrada; a los 6 s la escena da la vuelta y vuelve al mismo cuadro, sin repetir la entrada.
+  expect(trabajo).not.toBe(entrada)
+  expect(otraVuelta).toBe(trabajo)
+})
+
+const lanza = ($: Engine, n: number, type: string) =>
+  $.agent.spawn({ tool_use_id: `t${n}`, prompt: 'p', description: `${type} ${n}`, subagentType: type, provider: 'engine', parentModel: 'claude-opus-5-5', background: true, fork: false } as never)
+
+test('un traje sin escena camina como hoy', async ($, on) => {
+  const reloj = await arranca($, on, disco('cyberpunk'))
+  // Un netrunner (sin escena) y un motorista; un segundo después, otro de cada uno.
+  await lanza($, 1, 'explorador')
+  await lanza($, 2, 'general-purpose')
+  await reloj.advance(1000)
+  await lanza($, 3, 'explorador')
+  await lanza($, 4, 'general-purpose')
+  const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'terminal', component: 'Pane', requestId: 'savvy-agents', props: pane })
+  const [net1, moto1, net2, moto2] = await Promise.all([1, 2, 3, 4].map(i => cellsOf(ui, `a${i}`)))
+  for (const c of [net1, moto1, net2, moto2]) expect(c).toBeDefined()
+  // El netrunner sigue el reloj compartido: los dos dan el mismo cuadro. El motorista va por su cuenta.
+  expect(net2).toBe(net1)
+  expect(moto2).not.toBe(moto1)
 })

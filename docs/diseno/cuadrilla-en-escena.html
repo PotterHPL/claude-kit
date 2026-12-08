@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrilla en escena</title>
+<meta name="claude:search" content="Maqueta de animaciones de entrada en pixel art para los personajes de un panel de agentes en la terminal: cangrejos con disfraces clásicos y cyberpunk. Cada personaje llega con su propia animación de tres segundos antes de ponerse a trabajar. Se lanza una tanda simulada, se cambia de estilo y se ve cada entrada cuadro por cuadro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: juguetón y técnico, como la cuadrilla.
+   IDEA: la entrada a escena; cada personaje llega a su manera antes de trabajar.
+   PICTURE: el panel de la terminal con la tanda llegando, y la tira de cuadros de cada entrada.
+   COLOUR and TYPE: la terminal oscura de Cuadrilla Neón, rosa y cian; Chakra Petch y Geist Mono.
+   LAYOUT: una columna; el panel arriba, las fichas de cada personaje en rejilla debajo. */
+:root{color-scheme:dark;--fondo:#0b0a12;--papel:#14121f;--linea:#2a2640;--tinta:#e8e6f0;--tenue:#9c97b3;--rosa:#ff2e88;--cian:#00e5ff;
+  --f-titulo:"Chakra Petch","Segoe UI",system-ui,sans-serif;--f-mono:"Geist Mono","Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:14px/1.55 var(--f-mono);overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+main{max-width:1100px;margin:0 auto;padding-block:32px 64px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-titulo);margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.6vw,42px);font-weight:700;line-height:1.05}
+h2{font-size:21px;font-weight:600}h3{font-size:15px;font-weight:600}
+p{margin:0;max-width:70ch}.nota{color:var(--tenue);font-size:13px}.acento{color:var(--rosa)}
+header,section{display:grid;gap:14px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.grupo{display:flex;gap:6px;flex-wrap:wrap}
+.boton{font:inherit;font-size:13px;cursor:pointer;border-radius:6px;padding:9px 14px;min-height:40px;background:var(--papel);color:var(--tinta);border:1px solid var(--linea)}
+.boton:focus-visible{outline:2px solid var(--cian);outline-offset:2px}
+.boton[aria-pressed="true"]{border-color:var(--rosa);box-shadow:0 0 0 1px var(--rosa),0 0 14px rgba(255,46,136,.35)}
+.term{border-radius:10px;border:1px solid #2c2c2c;background:#161616;overflow-x:auto}
+.term-barra{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #2c2c2c;color:#8a8a8a;font-size:12px;align-items:center}
+.term-barra i{width:9px;height:9px;border-radius:50%;background:#3a3a3a;display:inline-block}
+.term-cuerpo{padding:14px 16px 16px;min-width:540px}
+.panel{border:1px solid #3a3a3a;border-radius:6px;padding:8px 10px;display:grid;gap:2px}
+.panel-cab{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px;padding-bottom:4px}
+.agente{display:grid;grid-template-columns:64px 160px 1fr;gap:10px;align-items:center;font-size:13px;color:#d6d6d6;min-height:58px}
+.agente .estado{color:#8a8a8a}.agente.cola{opacity:.35}
+.term.cyber .panel{border-color:var(--rosa);box-shadow:0 0 0 1px rgba(255,46,136,.25),inset 0 0 22px rgba(255,46,136,.07);background:#0d0a14}
+.term.cyber .panel-cab,.term.cyber .agente .tipo{color:var(--cian)}.term.cyber .agente .estado{color:#ff7ab8}
+canvas{image-rendering:pixelated;display:block}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.ficha{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start}
+.ficha-cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ficha-cab code{color:var(--cian);font-size:12px}
+.ficha-cuerpo{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start}
+.vivo{background:#1b1828;border-radius:4px}
+.tira{display:flex;flex-wrap:wrap;gap:3px}
+.tira canvas{background:#1b1828;border-radius:2px}
+.ref{font-size:12px;color:var(--tenue)}.ref a{color:var(--cian)}
+.ficha .boton{justify-self:start}
+.tira-cab{font-size:11.5px;color:var(--tenue);margin-bottom:-4px}
+.como{display:grid;gap:8px;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:16px 18px}
+.como li{margin-block:4px}.como ul{margin:0;padding-left:18px;max-width:80ch}
+@media (max-width:600px){.ficha-cuerpo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="nota">Maqueta · mod de agentes (claude-kit) · v4 · aprobada</span>
+    <h1>Cuadrilla <span class="acento">en escena</span></h1>
+    <p>Cada personaje llega al panel con su propia entrada de 3 segundos. Después trabaja en una escena propia de 3 segundos que se repite: lo que hace en la tanda. Son 22 personajes: 11 del estilo clásico y 11 del cyberpunk.</p>
+    <p class="nota"><b class="acento">v4 · aprobada:</b> el motorista de Neo-Tokio reemplaza al samurái neón (D16) y el blade runner al cazador de glitches (D17). Los dos ya visten el panel cyberpunk. Se aprueban las 22 entradas y escenas de trabajo.</p>
+    <p class="nota"><b>v3:</b> arriba, cuatro propuestas para el samurái y tres para el cazador de glitches, cada una con su referente. El vikingo ya no abre la boca negra al final: alza el hacha y le brilla el filo. El brazo ciborg ya no ilumina la cresta.</p>
+    <p class="nota"><b>v2:</b> escenas de trabajo de 12 cuadros, en lugar de los 4 de hoy. Vuelve el camuflaje óptico, que en la v1 quedó quieto por error: ahora se vuelve invisible y sus ojos se mueven mientras busca.</p>
+  </header>
+
+  <section aria-labelledby="s-red">
+    <h2 id="s-red">Rediseños · samurái y cazador de glitches</h2>
+    <p class="nota">Cada propuesta trae su entrada y su escena de trabajo. «Probar en el panel» la pone en el panel cyberpunk de abajo. Son dibujos originales: cada referente inspira un arquetipo, no se copia ningún personaje.</p>
+    <h3>general-purpose · hoy el samurái neón</h3>
+    <div class="fichas" id="fichas-sam"></div>
+    <h3>revisor · hoy el cazador de glitches</h3>
+    <div class="fichas" id="fichas-caz"></div>
+  </section>
+
+  <section aria-labelledby="s-panel">
+    <h2 id="s-panel">La tanda llegando al panel</h2>
+    <div class="fila">
+      <div class="grupo" role="group" aria-label="Estilo">
+        <button class="boton" type="button" id="e-clasico">▢ /estilo clásico</button>
+        <button class="boton" type="button" id="e-cyber">⚡ /estilo cyberpunk</button>
+      </div>
+      <div class="grupo">
+        <button class="boton" type="button" id="lanzar">▶ Lanzar otra tanda</button>
+        <button class="boton" type="button" id="lento">◷ Cámara lenta</button>
+        <button class="boton" type="button" id="hoy">⇄ Comparar con el trabajo de hoy</button>
+      </div>
+    </div>
+    <div class="term" id="term">
+      <div class="term-barra"><i></i><i></i><i></i><span>Claude Code · /agents-info</span></div>
+      <div class="term-cuerpo"><div class="panel">
+        <div class="panel-cab"><span>agentes ×11</span><span id="crew">cuadrilla savvy</span></div>
+        <div id="agentes"></div>
+      </div></div>
+    </div>
+    <p class="nota">Los agentes arrancan uno detrás de otro, como en una tanda real. Mismo tamaño que hoy: 9 × 8 pixeles, 4 líneas de la terminal.</p>
+  </section>
+
+  <section aria-labelledby="s-clasico">
+    <h2 id="s-clasico">Clásico · entrada y escena de trabajo, cuadro por cuadro</h2>
+    <div class="fichas" id="fichas-clasico"></div>
+  </section>
+
+  <section aria-labelledby="s-cyber">
+    <h2 id="s-cyber">Cyberpunk · entrada y escena de trabajo, cuadro por cuadro</h2>
+    <div class="fichas" id="fichas-cyber"></div>
+  </section>
+
+  <section class="como" aria-labelledby="s-como">
+    <h2 id="s-como">Cómo entraría al mod</h2>
+    <ul>
+      <li>Cada traje suma una entrada de 12 cuadros. Con el reloj de hoy (250 ms por cuadro) dura 3 segundos.</li>
+      <li>El mod ya sabe cuándo arrancó cada agente. En sus primeros 3 segundos dibuja la entrada; después, el ciclo de trabajo.</li>
+      <li>Cabe en el mismo recuadro de 9 × 8 pixeles. Nada se sale de la fila del panel.</li>
+      <li>La escena de trabajo pasa de 4 a 12 cuadros. Son los mismos 12 del reloj del mod, así que el parpadeo sigue cayendo en el último.</li>
+      <li>Es una rebanada: los datos de las 22 entradas y escenas, el cambio en el dibujo y sus pruebas, en <code>register.tsx</code>.</li>
+      <li>El cangrejo que saluda al abrir Claude Code es de Claude Code, no del mod. En el mod, la entrada sale cada vez que aparece un agente.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+const PAL = { c:'#D97757', k:'#1F1E1D', K:'#2B2B3A', w:'#F8F6F1', s:'#8E929A', S:'#5C606A', m:'#FF2E88', M:'#9E1257', n:'#00E5FF', N:'#0A7F96',
+  y:'#FCEE0A', g:'#39FF14', G:'#16872E', p:'#9D4EDD', P:'#4E1D80', r:'#FF3B3B', R:'#8C1C1C', o:'#FF8A00', h:'#E8E2CF', W:'#CFD3D0',
+  e:'#D9C08C', E:'#B89B62', d:'#7A4A26', D:'#5A3519', B:'#9CC3F5', L:'#DBFF69', Z:'#F5C542', Y:'#C99A1E', b:'#2F6FD0' };
+const SAV = { ...PAL, K:'#4A4A48', p:'#B382FF', r:'#E5483F', R:'#A6322C', y:'#F5C542', l:'#A1D81A', m:'#FF795A', o:'#F08A24' };
+const AUT = { ...SAV, G:'#E6E8EE', p:'#7F77DD', K:'#55514C' };
+const CRO = { ...PAL, c:'#AEB4BC', W:'#E2E6EA', S:'#6B7079' };
+const JUX = { ...PAL };
+const T = (id, nombre, tipo, pal, rows, frames, que, blinks) => ({ id, nombre, tipo, pal, rows, frames, que, blinks });
+
+
+const CLASICO = [
+  T('fable','Astronauta','general-purpose',AUT,['....p...Z','.GGGGGGG.','GcccccccG','GckccckcG','ccccccccc','GccppcccG'],[[],[[8,0,'.']],[],[[8,0,'.']]],
+    'Baja del cielo con el propulsor encendido, levanta polvo al aterrizar y la estrella parpadea.'),
+  T('savvy-arbitro','Árbitro','revisor',SAV,['.........','..KKKKK..','.ccccccc.','.ckccckc.','ccccscccc','.kwkwkwk.'],[[],[[8,3,'y'],[8,2,'y']],[[5,4,'w'],[6,4,'W']],[[8,3,'r'],[8,2,'r'],[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']]],
+    'Entra corriendo desde la banda, pita y saca la amarilla y la roja.'),
+  T('explore','Pirata','explorador',AUT,['.K.KKK.K.','.KKKKKKK.','.ZZZZZZZ.','.ckcckkc.','ccccccccs','.ccccccc.'],[[],[[8,4,'c'],[8,3,'s']],[],[[8,4,'c'],[8,3,'s']]],
+    'Salta al abordaje desde la izquierda, cae con polvo y blande el sable.', false),
+  T('savvy-robot','Robot','ejecutor',SAV,['....r....','..sssss..','.sssssss.','.cLLLLLc.','ccccccccc','.ccccccc.'],[[[2,3,'w']],[[4,3,'w'],[4,0,'K']],[[6,3,'w']],[[4,3,'w'],[4,0,'K']]],
+    'Arranca apagado: parpadea la antena, se enciende el visor de izquierda a derecha y toma color.', false),
+  T('savvy-heroe','Superhéroe','fork',SAV,['.........','..kkkkk..','rcccccccr','rkwkckwkr','ccccccccc','rccZZcccr'],[[],[[0,5,'.'],[8,5,'.'],[0,3,'R'],[8,3,'R']],[[0,5,'.'],[8,5,'.'],[0,2,'R'],[8,2,'R']],[[0,5,'.'],[8,5,'.'],[0,3,'R'],[8,3,'R']]],
+    'Llega volando en diagonal, aterriza agachado y la capa ondea.', false),
+  T('savvy-capitan','Capitán','Plan',SAV,['..wwwww..','.kkkZkkk.','.ccccccc.','.ckccckc.','ccccccccY','.ccccccc.'],[[],[[8,3,'Y']],[[8,3,'Y'],[8,2,'y'],[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']],[[8,3,'Y']]],
+    'Sube por la escotilla, saca el catalejo y otea el horizonte.'),
+  T('savvy-safari','Safari','Explore',SAV,['...eee...','.EEEEEEE.','.ccccccc.','.ckccckcK','ccccccccc','.ccccccc.'],[[],[[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']],[[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k'],[8,3,'B']],[[8,3,'B']]],
+    'Se asoma detrás de un arbusto, mira con los binoculares y el arbusto se aparta.'),
+  T('savvy-farero','Farero','claude-code-guide',SAV,['..yyyyy..','.YYYYYYYY','.ccccccc.','dckccckc.','ccccccccs','.cccccccy'],[[],[[8,5,'w'],[8,6,'y'],[0,2,'W']],[[0,1,'W']],[[8,5,'Y'],[0,0,'W']]],
+    'Primero solo se ve el farol en la niebla. El farero aparece alrededor de la luz y la pipa humea.'),
+  T('savvy-mago','Mago','consejero',SAV,['...pZp...','Lppppppp.','dccccccc.','dckccckc.','ccccccccc','dccccccc.'],[[],[[0,1,'Z']],[[0,1,'w'],[4,0,'y']],[[0,1,'Z']]],
+    'Se teletransporta: chispas de colores, aparece de a poco y destella la estrella del sombrero.'),
+  T('savvy-juez','Juez de peluca','juez',SAV,['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckccckc.','ccccccccc','.kkkwkkk.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']]],
+    'Entra despacio, con solemnidad, y golpea el mazo tres veces: «¡orden!».'),
+  T('savvy-vikingo','Vikingo','rompedor',SAV,['w.......w','.wsssssw.','.ccccccc.','.ckccckc.','ccooooocc','.cooooocc'],[[[8,2,'s'],[8,3,'d'],[8,6,'d']],[[8,1,'s'],[8,2,'d'],[8,3,'d'],[8,6,'d']],[[8,4,'d'],[8,5,'s'],[8,6,'y']],[[8,2,'s'],[8,3,'d'],[8,6,'E'],[8,7,'e']]],
+    'Cae de un salto con el hacha en alto, el suelo tiembla y parte el tronco.'),
+];
+const CYBER = [
+  T('cyber-samurai','Samurái neón','general-purpose',PAL,['....k....','..kkkkk..','.ccccccc.','.ckccckc.','ccccccccc','.cmmmmmc.'],[[[8,1,'n'],[8,2,'n'],[8,3,'n']],[[8,0,'w'],[8,1,'n'],[8,2,'n'],[8,3,'n']],[[6,0,'n'],[7,1,'n'],[8,2,'w']],[[8,3,'n']]],
+    'Un corte de luz cruza el recuadro y el samurái aparece detrás, partido en dos, hasta que se junta.'),
+  T('cyber-cazador','Cazador de glitches','revisor',PAL,['.........','.mmmmmmm.','.ccccccc.','.ckcccrr.','ccccccccS','.cccccccS'],[[],[[7,3,'w'],[8,3,'n']],[[8,2,'n'],[8,3,'n']],[[8,4,'g'],[8,5,'g']]],
+    'Entra con un glitch: las filas se corren y cambian de color hasta que la imagen se estabiliza.', false),
+  T('cyber-netrunner','Netrunner','explorador',PAL,['..PPPPP..','.PpppppP.','.PcccccP.','.cnnnnnc.','ccccccccN','.cccccccN'],[[[2,3,'w']],[[4,3,'w'],[8,4,'n']],[[6,3,'w'],[8,5,'n']],[[8,6,'N'],[8,5,'n']]],
+    'Se conecta: cae lluvia de datos y el netrunner se arma fila por fila, de arriba abajo.', false),
+  T('cyber-brazo','Brazo ciborg','ejecutor',PAL,['....m....','...mMm...','.ccccccc.','.ckccckc.','scccccccc','.ccccccc.'],[[[0,3,'s']],[[0,2,'s'],[0,3,'s'],[0,4,'.']],[[0,4,'.'],[0,5,'s'],[0,6,'y'],[0,7,'o']],[[0,5,'s']]],
+    'Cae pesado desde arriba: chispas en el piso, el recuadro tiembla y flexiona el brazo.'),
+  T('cyber-cromo','Cangrejo de cromo','fork',CRO,['.........','..SSSSS..','.cWcccSc.','.cncccnc.','ccccccccc','.cSSSSSc.'],[[[2,2,'w']],[[4,2,'w'],[3,4,'w']],[[6,2,'w'],[5,4,'w'],[4,5,'W']],[[2,3,'w'],[6,3,'w']]],
+    'Se copia: una línea de escaneo lo dibuja de izquierda a derecha y le pasa un reflejo.', false),
+  T('cyber-fixer','Fixer','Plan',PAL,['.........','..kkkkk..','.ccccccc.','.kkkckkk.','ccccccccN','.cccccccN'],[[],[[8,3,'n']],[[8,2,'n'],[8,3,'n'],[2,3,'y']],[[8,3,'n'],[8,4,'n']]],
+    'Entra caminando sin prisa desde la derecha, se detiene y le brillan las gafas.', false),
+  T('cyber-camuflaje','Camuflaje óptico','Explore',PAL,['.........','...NNN...','.ccccccc.','.ckccckc.','ccccccccc','.ccccccc.'],[[],[],[],[]],
+    'Primero solo hay dos ojos en la nada. Aparece su contorno y luego se rellena.', false),
+  T('cyber-guia','Guía de neón','claude-code-guide',PAL,['......mmm','..nnnnn.s','.NNNNNNNs','.ckccckcs','ccccccccs','.ccccccc.'],[[],[[6,0,'M'],[7,0,'M'],[8,0,'M']],[],[[6,0,'w']]],
+    'El letrero de neón se prende a tirones y su luz va revelando al guía.'),
+  T('cyber-oraculo','Oráculo de IA','consejero',PAL,['....n....','.PPPPPPP.','PcccccccP','PckccckcP','ccccccccc','.ppppppp.'],[[],[[4,0,'w'],[3,0,'N'],[5,0,'N']],[[4,0,'.']],[[4,0,'N']]],
+    'Aparece la esfera, crece en un anillo y el oráculo se proyecta como holograma morado.'),
+  T('cyber-juez','Juez aristócrata','juez',{ ...JUX },['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckcccrS.','ccchhhccc','.RrrZrrR.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[6,3,'w'],[7,3,'r']]],
+    'En la oscuridad se enciende el ojo biónico. Aparecen la peluca y la toga, y golpea el mazo.', false),
+  T('cyber-maelstrom-ojo','Ojo central','rompedor',PAL,['.........','..SSSSS..','.cSSrSSc.','.rcrwrcr.','ccccrcccc','.KKKKKKKn'],[[],[[8,4,'.'],[8,3,'s'],[4,3,'r'],[3,3,'R'],[5,3,'R']],[[3,3,'w'],[5,3,'w'],[4,2,'w'],[4,4,'w'],[8,5,'y'],[8,6,'o']],[[8,5,'.'],[8,6,'N'],[8,7,'n'],[1,3,'w'],[7,3,'w']]],
+    'Una óptica roja se enciende sola, se cierra el iris, aparece el cráneo de cromo y revienta el bloque.', false),
+];
+
+const SAM = [
+  { ...T('cyber-sandevistan','Samurái Sandevistan','general-purpose',PAL,['....k....','..kkkkk..','.ccccccc.','.cgcccgc.','ccccccccc','.cyyyyyc.'],
+    [[[8,1,'n'],[8,2,'n'],[8,3,'w']],[[8,0,'w'],[8,1,'n'],[8,2,'n'],[8,3,'w']],[[6,0,'n'],[7,1,'n'],[8,2,'w']],[[8,2,'n'],[8,3,'w']]],
+    'Llega en un parpadeo, dejando copias de colores que se apagan una a una.', false), ref: ['Sandevistan, Cyberpunk: Edgerunners', 'https://myanimelist.net/anime/42310'] },
+  { ...T('cyber-motorista','Motorista de Neo-Tokio','general-purpose',PAL,['.........','.kkkkkkk.','.SnSSSnS.','.ckccckc.','rrrrrrrrr','.rrrwrrr.'],
+    [[],[[2,2,'w']],[[6,2,'w']],[]], 'Entra a toda velocidad y frena derrapando de lado: tres estelas de humo y chispas eléctricas.'), ref: ['El derrape de Akira', 'https://the-avocado.org/2018/03/28/an-incomplete-history-of-the-akira-bike-slide/'] },
+  { ...T('cyber-tanque','Tanque pensante','general-purpose',{ ...PAL, c:'#3D7BD9', C:'#24508F' },['.........','..BBBBB..','.cBwwwBc.','.cwkwkwc.','ccccccccc','.cCcccCc.'],
+    [[],[[2,3,'k'],[3,3,'w'],[4,3,'k'],[5,3,'w']],[],[[3,3,'w'],[4,3,'k'],[5,3,'w'],[6,3,'k']]], 'Baja colgado de un cable, rebota al tocar el piso y mira todo con sus puntitos curiosos.', false), ref: ['Los tanques pensantes de Ghost in the Shell', 'https://en.wikipedia.org/wiki/Tachikoma'] },
+  { ...T('cyber-custodio','Custodio dorado','general-purpose',{ ...PAL, c:'#C99A1E', Z:'#F5C542', Y:'#8A6510' },['...rRr...','..ZZZZZ..','.cZZZZZc.','.ckkckkc.','ccccZcccc','.cYcZcYc.'],
+    [[[8,1,'n'],[8,2,'n'],[8,3,'B']],[[8,1,'w'],[8,2,'n'],[8,3,'B']],[[8,1,'n'],[8,2,'w'],[8,3,'B']],[[8,1,'n'],[8,2,'n'],[8,3,'w']]],
+    'Cae como un rayo dorado: destello blanco, toma color y la espada de energía se enciende.', false), ref: ['Adeptus Custodes, Warhammer 40k', 'https://warhammer40k.fandom.com/wiki/Adeptus_Custodes'] },
+];
+const CAZ = [
+  { ...T('cyber-inquisidor','Inquisidor','revisor',{ ...PAL, K:'#4A4560' },['..KKKKK..','KKKKKKKKK','.ccccccc.','.ckccckc.','ccccccccc','.KKKrKKK.'],
+    [[[4,6,'e']],[[4,6,'e']],[[4,6,'e']],[[4,6,'e']]], 'Sale de la sombra: primero la silueta, le brillan los ojos, toma color y se ilumina el sello del pecho.'), ref: ['Inquisidores y sellos de pureza, Warhammer 40k', 'https://neocoregames.com/en/community/warhammer-40k-inquisitor-martyr-compendium'] },
+  { ...T('cyber-blade-runner','Blade runner','revisor',PAL,['.........','..kkkkk..','.ccccccc.','.ckccckc.','ccccccccS','.EEcEcEES'],
+    [[],[],[],[]], 'Llega caminando bajo la lluvia y revisa su medidor: la aguja en verde.'), ref: ['El test Voight-Kampff de Blade Runner', 'https://www.avpcentral.com/blade-runner/voight-kampff'] },
+  { ...T('cyber-netwatch','Agente de NetWatch','revisor',{ ...PAL, K:'#4A4560' },['.........','..KKKKK..','.ccccccc.','.cgggggc.','ccccccccc','.KKKyKKK.'],
+    [[],[],[],[]], 'Se abre un portal rojo en el borde, cruza por él y el portal se cierra detrás.', false), ref: ['NetWatch, la policía de la Red en Cyberpunk', 'https://cyberpunk.fandom.com/wiki/List_of_NetWatch_employees'] },
+];
+
+/* Rejilla 9 × 8: 6 filas del traje y 2 de patas. */
+const W = 9, H = 8, LEGS = '.c.c.c.c.', LIFTED = ['...c...c.', '.c...c...'];
+const vacio = () => Array.from({ length: H }, () => Array(W).fill('.'));
+function cuadro(s, k = 0, camina = false, kp = k) {
+  const g = s.rows.map(r => r.split(''));
+  g.push(LEGS.split('')); g.push((camina ? LIFTED[kp % 2] : LEGS).split(''));
+  for (const [x, y, ch] of (s.frames[k % 4] || [])) if (g[y] && x < W) g[y][x] = ch;
+  return g;
+}
+const base = s => cuadro(s, 0);
+function mover(g, dx, dy) {
+  const o = vacio();
+  g.forEach((f, y) => f.forEach((ch, x) => { const X = x + dx, Y = y + dy; if (ch !== '.' && X >= 0 && X < W && Y >= 0 && Y < H) o[Y][X] = ch; }));
+  return o;
+}
+const filtrar = (g, fn) => g.map((f, y) => f.map((ch, x) => ch !== '.' && fn(x, y, ch) ? ch : '.'));
+const teñir = (g, c, fn = () => true) => g.map((f, y) => f.map((ch, x) => ch !== '.' && fn(x, y, ch) ? c : ch));
+function poner(g, px) { const o = g.map(f => f.slice()); for (const [x, y, ch] of px) if (x >= 0 && x < W && y >= 0 && y < H) o[y][x] = ch; return o; }
+function encima(a, b) { return a.map((f, y) => f.map((ch, x) => b[y][x] !== '.' ? b[y][x] : ch)); }
+const hash = (x, y, s) => (((x + 1) * 73856093) ^ ((y + 1) * 19349663) ^ ((s + 1) * 83492791)) >>> 0;
+const disolver = (g, p, semilla = 1) => filtrar(g, (x, y) => (hash(x, y, semilla) % 100) / 100 < p);
+function contorno(g, c) {
+  return g.map((f, y) => f.map((ch, x) => ch === '.' ? '.' : ([[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => (g[y + b]?.[x + a] ?? '.') === '.') ? c : '.')));
+}
+const polvo = g => poner(g, [[0, 7, 'W'], [8, 7, 'W'], [0, 6, 'W'], [8, 6, 'W']]);
+const D12 = fn => Array.from({ length: 12 }, (_, i) => fn(i));
+
+/* Las 22 entradas: 12 cuadros cada una. */
+const estela = (g, copias) => copias.reduce((acc, [dx, col]) => encima(acc, teñir(mover(g, dx, 0), col)), vacio());
+const lluvia = i => [[1, (i * 2) % 8], [4, (i * 2 + 3) % 8], [7, (i * 2 + 6) % 8]].map(([x, y]) => [x, y, 'N']);
+const ENTRADAS = {
+  'cyber-sandevistan': s => D12(i => { const g = cuadro(s, 0);
+    const copias = [[[]], [[6, 'm']], [[6, 'm'], [4, 'g']], [[6, 'm'], [4, 'g'], [2, 'n']]];
+    if (i === 0) return vacio(); if (i < 4) return estela(g, copias[i]);
+    if (i < 8) return encima(estela(g, [[6, 'm'], [4, 'g'], [2, 'n']].slice(i - 4)), g);
+    if (i === 8) return poner(g, [[2, 3, 'w'], [6, 3, 'w']]); return cuadro(s, [0, 1, 0][i - 9]); }),
+  'cyber-motorista': s => D12(i => { if (i === 0) return vacio(); if (i < 4) return mover(base(s), [-7, -4, -1][i - 1], 0);
+    if (i === 4) return poner(base(s), [[0, 6, 'W'], [1, 6, 'W'], [0, 7, 'W'], [1, 7, 'W'], [2, 7, 'W'], [3, 7, 'n'], [5, 7, 'y'], [7, 7, 'n']]);
+    if (i === 5) return poner(base(s), [[0, 6, 'S'], [0, 7, 'S'], [1, 7, 'S'], [4, 7, 'w'], [6, 7, 'n']]);
+    if (i === 6) return poner(base(s), [[0, 7, 'S']]); if (i === 7) return base(s); return cuadro(s, [1, 2, 0, 0][i - 8]); }),
+  'cyber-tanque': s => D12(i => { const cable = top => Array.from({ length: Math.max(0, top) }, (_, y) => [4, y, 'S']);
+    if (i === 0) return poner(vacio(), cable(2)); if (i < 5) { const dy = [-6, -4, -2, -1][i - 1]; return poner(mover(base(s), 0, dy), cable(1 + dy)); }
+    if (i === 5) return mover(base(s), 0, 1); if (i === 6) return mover(base(s), 0, -1); if (i === 7) return base(s);
+    if (i < 10) return cuadro(s, i === 8 ? 1 : 3); return i === 10 ? poner(base(s), [[4, 0, 'y']]) : base(s); }),
+  'cyber-custodio': s => D12(i => { const rayo = [[5, 0], [4, 1], [5, 2], [3, 3], [4, 4], [3, 5], [4, 6], [5, 7]];
+    if (i === 0) return poner(vacio(), rayo.slice(0, 3).map(([x, y]) => [x, y, 'y']));
+    if (i === 1) return poner(vacio(), rayo.map(([x, y], j) => [x, y, j === 7 ? 'w' : 'y']));
+    if (i === 2) return teñir(base(s), 'w'); if (i === 3) return teñir(base(s), 'Z');
+    if (i === 4) return poner(base(s), [[0, 7, 'y'], [8, 7, 'y']]); if (i < 10) return cuadro(s, [0, 0, 1, 2, 3][i - 5]);
+    return i === 10 ? poner(base(s), [[8, 0, 'w'], [8, 1, 'n'], [8, 2, 'n']]) : cuadro(s, 0); }),
+  'cyber-inquisidor': s => D12(i => { const sil = teñir(base(s), 'S');
+    if (i === 0) return sil; if (i < 3) return poner(sil, [[2, 3, 'w'], [6, 3, 'w']]);
+    if (i < 6) return encima(sil, disolver(base(s), [0.35, 0.65, 0.9][i - 3], 12)); if (i === 6) return cuadro(s, 0);
+    if (i === 7) return poner(cuadro(s, 0), [[4, 5, 'w']]); if (i === 8) return cuadro(s, 0);
+    if (i === 9) return poner(cuadro(s, 0), [[4, 6, '.'], [5, 6, 'e']]); return cuadro(s, 0); }),
+  'cyber-blade-runner': s => D12(i => { const r = poner(vacio(), lluvia(i));
+    if (i < 4) return encima(r, mover(cuadro(s, 0, true, i), [-8, -6, -4, -2][i], 0)); if (i === 4) return encima(r, base(s));
+    if (i < 8) return encima(r, poner(base(s), [[8, 5, i === 6 ? 'w' : 'g']])); return encima(r, base(s)); }),
+  'cyber-netwatch': s => D12(i => { const portal = c => Array.from({ length: 6 }, (_, y) => [0, y + 1, c]);
+    if (i === 0) return poner(vacio(), portal('r')); if (i === 1) return poner(vacio(), [...portal('m'), [1, 3, 'm'], [1, 4, 'm']]);
+    if (i < 6) return poner(mover(base(s), -8 + (i - 1) * 2, 0), portal('m'));
+    if (i === 6) return poner(base(s), [[0, 3, 'M'], [0, 4, 'M']]); if (i === 7) return poner(base(s), [2, 3, 4, 5, 6].map(x => [x, 3, 'w']));
+    return base(s); }),
+  'fable': s => D12(i => {
+    const dy = Math.min(0, i - 8); let g = mover(base(s), 0, dy);
+    if (dy < 0) g = poner(g, [[3, 8 + dy, i % 2 ? 'o' : 'y'], [5, 8 + dy, i % 2 ? 'y' : 'o']]);
+    if (i === 8 || i === 9) g = polvo(g);
+    return i >= 10 ? cuadro(s, i - 9) : g;
+  }),
+  'savvy-arbitro': s => D12(i => i < 6 ? mover(cuadro(s, 0, true, i), [8, 6, 5, 3, 2, 1][i], 0) : cuadro(s, [2, 2, 1, 1, 3, 3][i - 6])),
+  'explore': s => D12(i => {
+    if (i < 5) return mover(base(s), [-8, -6, -4, -2, 0][i], [-1, -3, -3, -2, 0][i]);
+    if (i === 5) return polvo(base(s));
+    return cuadro(s, i % 2 ? 1 : 0);
+  }),
+  'savvy-robot': s => D12(i => {
+    const sil = teñir(base(s), 'K');
+    if (i < 2) return poner(vacio(), [[4, 0, i ? 'r' : 'K']]);
+    if (i < 4) return poner(sil, [[4, 0, i % 2 ? 'r' : 'K']]);
+    if (i < 7) return poner(sil, Array.from({ length: (i - 3) * 2 }, (_, j) => [1 + j, 3, 'L']));
+    if (i === 7) return teñir(base(s), 'w', (x, y) => y === 3 && x > 1 && x < 7);
+    return cuadro(s, i - 8);
+  }),
+  'savvy-heroe': s => D12(i => {
+    if (i < 5) return mover(base(s), [8, 6, 4, 2, 1][i], [-7, -5, -3, -2, -1][i]);
+    if (i === 5) return polvo(mover(base(s), 0, 1));
+    return cuadro(s, [0, 1, 2, 1, 2, 0][i - 6]);
+  }),
+  'savvy-capitan': s => D12(i => i < 8 ? mover(base(s), 0, 7 - i) : cuadro(s, [1, 2, 2, 3][i - 8])),
+  'savvy-safari': s => D12(i => {
+    const arb = poner(vacio(), [...[0,1,2,3,4,5,6,7,8].map(x => [x, 7, 'G']), ...[0,1,2,3,4,5,6,7,8].map(x => [x, 6, x % 2 ? 'l' : 'G']), ...[1,2,3,4,5,6,7].map(x => [x, 5, x % 3 ? 'l' : 'G']), ...[2,3,4,5,6].map(x => [x, 4, 'l'])]);
+    const sacude = i < 2 && i % 2 ? mover(arb, 1, 0) : arb;
+    if (i < 2) return sacude;
+    if (i < 8) return encima(mover(cuadro(s, i >= 6 ? 2 : 0), 0, [4, 3, 2, 1, 1, 1][i - 2]), arb);
+    if (i < 10) return encima(cuadro(s, 3), mover(arb, (i - 7) * 3, 0));
+    return cuadro(s, i === 10 ? 0 : 1);
+  }),
+  'savvy-farero': s => D12(i => {
+    const luz = [[8, 5, i % 3 ? 'y' : 'Y']];
+    if (i < 3) return poner(vacio(), luz);
+    if (i < 7) return poner(disolver(base(s), [0.2, 0.4, 0.6, 0.8][i - 3], 3), luz);
+    return cuadro(s, [0, 1, 2, 3, 1][i - 7]);
+  }),
+  'savvy-mago': s => D12(i => {
+    const chispas = [0, 1, 2, 3].map(j => { const h = hash(j, i, 7); return [h % 9, (h >> 4) % 8, 'ZpwL'[j]]; });
+    if (i < 3) return poner(vacio(), chispas);
+    if (i < 7) return poner(disolver(base(s), [0.3, 0.55, 0.8, 0.95][i - 3], 9), chispas.slice(0, 7 - i));
+    if (i === 7) return poner(base(s), [[4, 0, 'w'], [3, 0, 'Z'], [5, 0, 'Z']]);
+    return cuadro(s, [1, 2, 3, 1][i - 8]);
+  }),
+  'savvy-juez': s => D12(i => i < 5 ? mover(cuadro(s, 0, i % 2 === 0, i >> 1), [-8, -6, -4, -2, -1][i], 0) : cuadro(s, [0, 1, 2, 1, 2, 1, 2][i - 5])),
+  'savvy-vikingo': s => D12(i => {
+    if (i < 4) return mover(cuadro(s, 1), 0, [-8, -6, -3, -1][i]);
+    if (i === 4) return polvo(mover(cuadro(s, 1), 0, 1));
+    if (i === 5) return mover(cuadro(s, 1), 1, 0);
+    if (i === 6) return mover(cuadro(s, 1), -1, 0);
+    return cuadro(s, [1, 2, 3, 3, 0][i - 7]);
+  }),
+  'cyber-samurai': s => D12(i => {
+    const corte = Array.from({ length: 9 }, (_, x) => [x, 7 - Math.floor(x * 7 / 8), 'n']);
+    if (i < 2) return vacio();
+    if (i < 4) return poner(vacio(), corte.slice(0, i === 2 ? 5 : 9).map(([x, y], j, a) => [x, y, j === a.length - 1 ? 'w' : 'n']));
+    if (i < 6) { const g = base(s), d = i === 4 ? 1 : 0; return encima(mover(filtrar(g, (x, y) => y < 4), -d, 0), mover(filtrar(g, (x, y) => y >= 4), d, 0)); }
+    return cuadro(s, [0, 1, 2, 3, 0, 1][i - 6]);
+  }),
+  'cyber-cazador': s => D12(i => {
+    if (i < 6) {
+      const g = base(s), o = vacio();
+      g.forEach((f, y) => { const h = hash(y, i, 5), dx = (h % 5) - 2, tinte = h % 3 === 0 ? 'mnw'[h % 3 + (i % 2)] : null;
+        f.forEach((ch, x) => { const X = x + dx; if (ch !== '.' && X >= 0 && X < W && (hash(x, y, i) % 10) < 4 + i) o[y][X] = tinte || ch; }); });
+      return o;
+    }
+    return cuadro(s, [0, 0, 1, 2, 3, 0][i - 6]);
+  }),
+  'cyber-netrunner': s => D12(i => {
+    const lluvia = [0, 2, 3, 5, 7, 8].map((x, j) => [x, (i * 2 + j * 3) % 8, j % 2 ? 'g' : 'n']);
+    if (i < 3) return poner(vacio(), lluvia);
+    if (i < 8) return poner(filtrar(base(s), (x, y) => y < (i - 2) * 2), lluvia.filter(([, y]) => y >= (i - 2) * 2));
+    return cuadro(s, i - 8);
+  }),
+  'cyber-brazo': s => D12(i => {
+    if (i < 3) return mover(base(s), 0, [-8, -5, -2][i]);
+    if (i === 3) return poner(mover(base(s), 0, 1), [[0, 7, 'y'], [8, 7, 'o'], [1, 6, 'o'], [7, 6, 'y']]);
+    if (i === 4) return mover(base(s), 1, 0);
+    if (i === 5) return mover(base(s), -1, 0);
+    return cuadro(s, [0, 1, 2, 3, 1, 0][i - 6]);
+  }),
+  'cyber-cromo': s => D12(i => {
+    if (i < 8) { const borde = i + 1; const g = filtrar(base(s), x => x < borde);
+      return poner(g, Array.from({ length: 8 }, (_, y) => [borde, y, 'w'])); }
+    return cuadro(s, i - 8);
+  }),
+  'cyber-fixer': s => D12(i => {
+    if (i < 6) return mover(cuadro(s, 0, true, i), [8, 6, 5, 3, 2, 1][i], 0);
+    return cuadro(s, [0, 0, 1, 2, 3, 0][i - 6]);
+  }).map((g, i) => i === 6 || i === 11 ? poner(g, [[2, 3, 'w'], [6, 3, 'w']]) : g),
+  'cyber-camuflaje': s => D12(i => {
+    const ojos = [[2, 3, 'n'], [6, 3, 'n']];
+    if (i < 3) return i === 1 ? vacio() : poner(vacio(), ojos);
+    if (i < 6) return poner(contorno(base(s), 'N'), ojos);
+    if (i < 8) return encima(disolver(base(s), i === 6 ? 0.4 : 0.75, 4), poner(contorno(base(s), 'N'), ojos));
+    return cuadro(s, 0);
+  }),
+  'cyber-guia': s => D12(i => {
+    const letrero = filtrar(base(s), (x, y) => (y === 0 && x >= 6) || (x === 8 && y <= 4));
+    if (i < 4) return [0, 1, 0, 1][i] ? letrero : (i === 2 ? teñir(letrero, 'M') : vacio());
+    if (i < 7) return encima(teñir(disolver(base(s), [0.35, 0.65, 0.9][i - 4], 2), 'n'), letrero);
+    return cuadro(s, [0, 1, 2, 3, 0][i - 7]);
+  }),
+  'cyber-oraculo': s => D12(i => {
+    if (i < 3) return poner(vacio(), [[4, 3, i === 1 ? 'w' : 'n']]);
+    if (i === 3) return poner(vacio(), [[4, 1, 'n'], [2, 3, 'n'], [6, 3, 'n'], [4, 5, 'n'], [3, 2, 'N'], [5, 2, 'N'], [3, 4, 'N'], [5, 4, 'N'], [4, 3, 'w']]);
+    if (i < 7) return teñir(disolver(base(s), [0.45, 0.75, 1][i - 4], 6), i === 6 ? 'P' : 'p');
+    return cuadro(s, [0, 1, 2, 3, 1][i - 7]);
+  }),
+  'cyber-juez': s => D12(i => {
+    const ojo = [[6, 3, i % 2 ? 'r' : 'R'], [7, 3, 'S']];
+    if (i < 3) return poner(vacio(), i === 2 ? [[6, 3, 'w'], [7, 3, 'S']] : ojo);
+    if (i < 6) return poner(disolver(base(s), [0.3, 0.6, 0.9][i - 3], 8), ojo);
+    return cuadro(s, [0, 1, 2, 1, 2, 3][i - 6]);
+  }),
+  'cyber-maelstrom-ojo': s => D12(i => {
+    if (i < 2) return poner(vacio(), [[4, 3, i ? 'w' : 'r']]);
+    if (i === 2) return poner(vacio(), [[4, 3, 'w'], [3, 3, 'R'], [5, 3, 'R'], [4, 2, 'R'], [4, 4, 'R']]);
+    if (i < 6) return encima(disolver(base(s), [0.35, 0.65, 0.9][i - 3], 11), poner(vacio(), [[4, 3, 'w'], [3, 3, 'r'], [5, 3, 'r']]));
+    return cuadro(s, [0, 1, 2, 3, 0, 1][i - 6]);
+  }),
+};
+
+
+/* Escenas de trabajo: 12 cuadros, lo que hace cada uno en la tanda. */
+function mirar(g, d) {
+  const o = g.map(f => f.slice()), xs = [];
+  for (let x = 1; x < 8; x++) if (g[3][x] === 'k') xs.push(x);
+  for (const x of xs) o[3][x] = 'c';
+  for (const x of xs) if (x + d >= 1 && x + d <= 7) o[3][x + d] = 'k';
+  return o;
+}
+const k = (s, n, camina = false, kp = n) => cuadro(s, n, camina, kp);
+const D = fn => Array.from({ length: 12 }, (_, i) => fn(i));
+const QUE_HACE = {};
+const TRABAJO = {
+  'cyber-sandevistan': s => D(i => { const g = k(s, 0);
+    if (i < 2) return g; if (i === 2) return poner(g, [[2, 3, 'y'], [6, 3, 'y']]);
+    if (i === 3) return encima(estela(g, [[0, 'm']]), mover(g, -1, 0)); if (i === 4) return encima(estela(g, [[0, 'm'], [-1, 'g']]), mover(g, -2, 0));
+    if (i === 5) return encima(estela(g, [[0, 'm'], [-1, 'g']]), mover(k(s, 2), -2, 0)); if (i === 6) return encima(estela(g, [[-1, 'n']]), mover(k(s, 2), -2, 0));
+    if (i === 7) return mover(g, -2, 0); if (i === 8) return mover(g, -1, 0); if (i === 9) return k(s, 3); return k(s, i === 10 ? 1 : 0); }),
+  'cyber-motorista': s => D(i => { if (i < 4) return poner(k(s, 0, true, i), [[0, 6 + (i % 2), 'S']]);
+    if (i < 8) return poner(k(s, i % 2 ? 1 : 2), (i % 2 ? [[0, 7, 'n'], [4, 7, 'w'], [8, 7, 'n']] : [[2, 7, 'w'], [6, 7, 'n']]));
+    if (i < 10) return poner(k(s, 0), i === 8 ? [[0, 5, 'r'], [0, 4, 'R']] : [[0, 5, 'R']]); return k(s, 0); }),
+  'cyber-tanque': s => D(i => { if (i < 2) return k(s, 0); if (i < 4) return k(s, 1); if (i === 4) return mover(k(s, 0), 0, -1); if (i === 5) return k(s, 0);
+    if (i < 8) return k(s, 3); if (i === 8) return poner(k(s, 0), [[0, 4, '.'], [0, 3, 'c'], [8, 4, '.'], [8, 3, 'c']]); if (i === 9) return k(s, 0);
+    return i === 10 ? poner(k(s, 0), [[4, 0, 'w']]) : k(s, 0); }),
+  'cyber-custodio': s => D(i => { if (i < 4) return k(s, i); if (i === 4) return poner(k(s, 0), [[8, 0, 'w'], [8, 1, 'n'], [8, 2, 'n'], [8, 3, '.']]);
+    if (i === 5) return poner(k(s, 0), [[8, 0, 'n'], [8, 1, 'w'], [8, 2, 'n'], [8, 3, '.'], [7, 0, 'w']]);
+    if (i === 6) return poner(k(s, 0), [[8, 1, '.'], [8, 2, '.'], [8, 3, '.'], [8, 5, 'n'], [8, 6, 'w']]);
+    if (i === 7) return poner(k(s, 0), [[8, 1, '.'], [8, 2, '.'], [8, 3, '.'], [8, 5, 'n'], [8, 6, 'n'], [8, 7, 'y'], [7, 7, 'y']]);
+    return poner(k(s, i - 8), i % 2 ? [[3, 0, 'R'], [5, 0, 'r']] : []); }),
+  'cyber-inquisidor': s => D(i => { const g = k(s, 0);
+    if (i < 2) return poner(g, [[8, 5, 'n']]); if (i < 4) return poner(g, [[8, 5, 'n'], [8, 3, 'g'], [8, 4, i === 3 ? 'G' : 'g']]);
+    if (i === 4) return poner(mirar(g, 1), [[8, 5, 'm']]); if (i === 5) return poner(g, [[8, 5, 'o'], [8, 4, 'y']]);
+    if (i === 6) return poner(g, [[8, 5, 'y'], [8, 4, 'o'], [8, 3, 'r']]); if (i === 7) return poner(g, [[8, 5, 'n']]);
+    if (i === 8) return poner(g, [[8, 5, 'n'], [8, 3, 'r']]); return poner(g, [[8, 5, 'r'], [8, 6, 'e'], [8, 7, i === 9 ? 'e' : '.']]); }),
+  'cyber-blade-runner': s => D(i => { const r = poner(vacio(), lluvia(i)); const g = k(s, 0);
+    const aguja = i < 3 ? [[8, 5, 'g']] : i < 5 ? [[8, 5, 'g'], [6, 3, 'n']] : i === 5 ? [[8, 4, 'y'], [6, 3, 'n']] : i < 8 ? [[8, 4, i === 6 ? 'r' : 'R'], [6, 3, 'n']] : i === 8 ? [[8, 4, 'r'], [2, 3, 'w'], [6, 3, 'w']] : [[8, 5, 'g']];
+    return encima(r, poner(i < 3 ? mirar(g, 1) : g, aguja)); }),
+  'cyber-netwatch': s => D(i => { const g = k(s, 0);
+    if (i < 3) return poner(g, [[2 + i * 2, 3, 'w'], ...(i ? [[9 - i, 0, 'r']] : [])]); if (i === 3) return poner(g, [[8, 1, 'r']]);
+    if (i === 4) return poner(g, [[8, 1, 'r'], ...[2, 3, 4, 5, 6].map(x => [x, 3, 'y'])]);
+    const jaula = c => [[7, 0, c], [7, 1, c], [7, 2, c], [8, 0, c], [8, 2, c]];
+    if (i < 7) return poner(g, [...jaula('n'), [8, 1, 'r']]); if (i === 7) return poner(g, [...jaula('N'), [8, 1, 'w']]);
+    if (i === 8) return poner(g, [[8, 1, 'g']]); if (i === 9) return g; return i === 10 ? poner(g, [[4, 5, 'w']]) : g; }),
+  'fable': s => D(i => { let g = mover(k(s, 0), 0, [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1][i]);
+    if (i >= 3 && i <= 10) { const x = 10 - i; g = poner(g, [[x, 0, 'Z'], [x + 1, 0, 'w']]); }
+    return i >= 7 && i <= 10 ? mirar(g, -1) : i === 11 ? k(s, 1) : g; }),
+  'savvy-arbitro': s => D(i => i < 4 ? k(s, 0, true, i) : k(s, [2, 2, 1, 1, 3, 3, 3, 0][i - 4])),
+  'explore': s => D(i => { if (i < 3) return mirar(k(s, 0), -1); if (i < 5) return mirar(k(s, 0), 1); if (i < 7) return k(s, 1);
+    if (i < 9) return poner(k(s, 0), [[8, 6, 'E'], [8, 7, i === 8 ? 'e' : 'E']]); if (i < 11) return poner(k(s, 0), [[8, 6, i === 9 ? 'Z' : 'w'], [8, 7, 'E']]); return k(s, 1); }),
+  'savvy-robot': s => D(i => { if (i < 4) return k(s, i);
+    const a = i % 2 ? [[0, 4, '.'], [0, 3, 'c'], [8, 4, 'c']] : [[8, 4, '.'], [8, 3, 'c'], [0, 4, 'c']];
+    if (i < 10) return poner(k(s, 0), [...a, [4, 0, i % 3 ? 'r' : 'K']]); return poner(k(s, 0), [[4, 0, 'g'], [3, 3, 'g'], [4, 3, 'g']]); }),
+  'savvy-heroe': s => D(i => [k(s, 1), k(s, 2), k(s, 1), k(s, 0), mover(k(s, 0), 0, 1), mover(k(s, 2), 0, -1), mover(k(s, 2), 0, -2), mover(k(s, 1), 0, -2),
+    mover(k(s, 2), 0, -1), polvo(k(s, 0)), poner(k(s, 0), [[3, 5, 'w']]), poner(k(s, 0), [[4, 5, 'w']])][i]),
+  'savvy-capitan': s => D(i => { if (i < 2) return k(s, 0); if (i < 6) return poner(k(s, 2), i % 2 ? [[8, 2, 'w']] : []); if (i < 7) return k(s, 1);
+    if (i < 9) { const g = k(s, 0); return encima(filtrar(g, (x, y) => y >= 2), mover(filtrar(g, (x, y) => y < 2), 0, -1)); } return k(s, [0, 1, 0][i - 9]); }),
+  'savvy-safari': s => D(i => { if (i < 4) return k(s, 0, true, i); if (i < 8) return k(s, i % 2 ? 2 : 3);
+    const pos = [[8, 0], [7, 1], [8, 1], [7, 0]][i - 8]; return poner(mirar(k(s, 0), 1), [[pos[0], pos[1], i % 2 ? 'p' : 'P']]); }),
+  'savvy-farero': s => D(i => i < 6 ? k(s, [1, 2, 3, 1, 2, 3][i]) : i < 10 ? poner(k(s, i % 2 ? 1 : 3), i % 2 ? [[7, 6, 'y']] : []) : k(s, 0)),
+  'savvy-mago': s => D(i => { if (i < 4) return k(s, i % 2 ? 0 : 1); if (i < 10) { const p = [[1, 0, 'Z'], [2, 0, 'y'], [7, 0, 'Z'], [8, 0, 'y'], [8, 1, 'Z'], [8, 2, 'w']][i - 4];
+    return poner(k(s, 1), [p]); } return k(s, i === 10 ? 2 : 0); }),
+  'savvy-juez': s => D(i => i < 2 ? k(s, 0) : i < 4 ? k(s, 3) : i < 10 ? k(s, i % 2 ? 2 : 1) : k(s, 0)),
+  'savvy-vikingo': s => D(i => { const f = [0, 1, 2, 3, 3, 0, 1, 2, 3, 3, 0, 0][i]; let g = k(s, f);
+    if (i === 2 || i === 7) g = mover(g, 1, 0); if (i === 4 || i === 9) g = poner(g, [[7, 7, 'e'], [8, 6, '.']]);
+    if (i >= 10) g = poner(k(s, 1), i === 10 ? [[8, 1, 'w']] : [[8, 0, 'w'], [8, 1, 's']]); return g; }),
+  'cyber-samurai': s => D(i => { if (i < 3) return k(s, i % 2); if (i < 6) return poner(k(s, 2), i === 4 ? [[5, 0, 'n'], [4, 0, 'w']] : i === 5 ? [[4, 0, 'n']] : []);
+    if (i < 8) return poner(k(s, 3), [[8, 6, 'm'], [8, 7, 'm']]); if (i < 10) return poner(k(s, 3), [[8, 5, 'm'], [8, 7, i === 9 ? 'M' : 'm']]); return k(s, 0); }),
+  'cyber-cazador': s => D(i => { if (i < 3) return k(s, [1, 2, 1][i]); if (i < 5) return poner(k(s, 0), [[8, 11 - i, 'm']]);
+    if (i === 5) return poner(k(s, 0), [[8, 6, 'm'], [7, 3, 'w']]); if (i < 8) return poner(k(s, 2), [[8, 4, 'n'], [8, 5, 'n'], [8, 6, 'w']]);
+    if (i === 8) return poner(k(s, 0), [[8, 6, 'g']]); if (i === 9) return k(s, 3); return k(s, 0); }),
+  'cyber-netrunner': s => D(i => { if (i < 4) return k(s, i); if (i < 8) return poner(k(s, 0), [2, 3, 4, 5, 6].map(x => [x, 3, (x + i) % 2 ? 'g' : 'N']));
+    if (i < 10) return k(s, i - 7); if (i === 10) return poner(k(s, 0), [2, 3, 4, 5, 6].map(x => [x, 3, 'w'])); return k(s, 0); }),
+  'cyber-brazo': s => D(i => { const f = [0, 1, 2, 3, 1, 2, 3, 0, 1, 2, 3, 0][i]; let g = k(s, f);
+    if (i === 5) g = poner(g, [[1, 7, 'y'], [1, 6, 'o']]); if (i === 6) g = mover(g, 1, 0);
+    if (i === 9) g = poner(g, [[1, 7, 'y'], [2, 7, 'o'], [1, 6, 'y']]); if (i === 10) g = mover(g, -1, 0);
+    return g; }),
+  'cyber-cromo': s => D(i => { if (i < 4) return k(s, i); if (i < 8) return i % 2 ? poner(k(s, 0), [[2, 3, 'w'], [6, 3, 'w']]) : contorno(base(s), 'W'); return k(s, i - 8); }),
+  'cyber-fixer': s => D(i => { if (i === 0) return k(s, 0); if (i === 1) return poner(k(s, 0), [[2, 3, 'w']]); if (i < 4) return k(s, 1);
+    if (i < 8) return poner(k(s, 0), [[8, 2, 'n'], [8, 3, 'n'], [8, 4, 'n'], [8, 5, 'n'], [8, i - 2, 'y']]); if (i === 8) return k(s, 2); if (i < 11) return k(s, 3); return k(s, 0); }),
+  'cyber-camuflaje': s => D(i => {
+    const ojos = (d) => [[2 + d, 3, 'n'], [6 + d, 3, 'n']];
+    if (i < 2) return base(s); if (i < 4) return contorno(base(s), 'N');
+    if (i < 8) return poner(vacio(), ojos([0, -1, -1, 1][i - 4]).map(p => i === 6 ? [p[0], p[1], 'N'] : p));
+    if (i === 8) return poner(encima(contorno(base(s), 'N'), filtrar(base(s), x => x >= 5)), ojos(0));
+    if (i === 9) return encima(contorno(base(s), 'N'), filtrar(base(s), x => x >= 3));
+    return i === 10 ? base(s) : poner(base(s), [[3, 1, 'n'], [4, 1, 'n'], [5, 1, 'n']]); }),
+  'cyber-guia': s => D(i => { if (i < 2) return k(s, 0); if (i === 2) return k(s, 1); if (i === 3) return k(s, 0);
+    if (i < 8) { const c = ['n', 'y', 'm', 'n'][i - 4]; return poner(k(s, 0), [[6, 0, c], [7, 0, c], [8, 0, c]]); }
+    if (i === 8) return poner(k(s, 3), [[7, 1, 'y']]); if (i === 9) return poner(k(s, 0), [[8, 5, 'y']]); if (i === 10) return poner(k(s, 0), [[8, 6, 'o']]); return k(s, 0); }),
+  'cyber-oraculo': s => D(i => { if (i < 4) return k(s, i); if (i < 10) { const [x, y] = [[6, 0], [8, 1], [8, 3], [0, 3], [0, 1], [2, 0]][i - 4];
+    return poner(k(s, 0), [[4, 0, '.'], [x, y, 'n']]); } return i === 10 ? poner(k(s, 0), [[2, 3, 'n'], [6, 3, 'n']]) : k(s, 1); }),
+  'cyber-juez': s => D(i => { if (i < 2) return i ? poner(k(s, 0), [[6, 3, 'w']]) : k(s, 0); if (i < 8) return k(s, i % 2 ? 2 : 1);
+    if (i < 10) return k(s, 3); if (i === 10) return poner(k(s, 0), [[6, 3, 'w'], [7, 3, 'w']]); return k(s, 0); }),
+  'cyber-maelstrom-ojo': s => D(i => { if (i === 0) return k(s, 0); if (i === 1) return poner(k(s, 0), [[4, 3, 'r'], [3, 3, 'R'], [5, 3, 'R']]);
+    if (i < 4) return k(s, 1); if (i === 4) return k(s, 2); if (i === 5) return k(s, 3);
+    if (i === 6) return poner(k(s, 0), [[8, 5, '.'], [8, 7, 'N']]); if (i === 7) return poner(k(s, 0), [[8, 5, '.']]);
+    if (i < 10) return poner(k(s, 0), [[8, 5, '.'], [1, 3, i === 8 ? 'w' : 'r'], [7, 3, i === 8 ? 'w' : 'r']]); if (i === 10) return poner(k(s, 0), [[8, 5, 'N']]); return k(s, 0); }),
+};
+const ESCENA = {
+  'cyber-sandevistan': 'Activa el implante: los ojos se ponen amarillos, se lanza dejando copias, corta y las copias vuelven a él una a una.',
+  'cyber-motorista': 'Acelera en su sitio echando humo, saltan chispas eléctricas, le brillan las gafas y deja la estela roja de la luz trasera.',
+  'cyber-tanque': 'Mira a un lado y al otro, da un saltito, agita las pinzas y se pregunta algo.',
+  'cyber-custodio': 'La espada chisporrotea, la alza con un destello, descarga el golpe hasta el piso y el penacho se mueve.',
+  'cyber-inquisidor': 'Escanea el código con el auspex, halla la herejía, la purga con fuego y le pone el sello de pureza: aprobado.',
+  'cyber-blade-runner': 'Bajo la lluvia, pone la lente sobre el ojo; la aguja sube de verde a rojo: encontró un fallo. Abre los ojos y vuelve a verde.',
+  'cyber-netwatch': 'El visor barre, aparece un programa rebelde, lo encierra en una jaula de hielo y lo borra; brilla la placa.',
+  'fable': 'Flota y ve pasar una estrella fugaz; la sigue con la mirada.',
+  'savvy-arbitro': 'Corre en su sitio, pita, saca la amarilla, entrecierra los ojos y saca la roja.',
+  'explore': 'Mira a un lado y al otro, alza el sable, cava y encuentra un tesoro que brilla.',
+  'savvy-robot': 'Escanea con el visor, teclea con las dos pinzas y la antena se pone verde.',
+  'savvy-heroe': 'La capa ondea, se agacha, salta a volar, flota y aterriza; brilla el emblema.',
+  'savvy-capitan': 'Otea con el catalejo, que destella, y saluda levantando la gorra.',
+  'savvy-safari': 'Camina, mira con los binoculares y sigue una mariposa con los ojos.',
+  'savvy-farero': 'La pipa echa humo y el farol se aviva y se apaga, alumbrando el piso.',
+  'savvy-mago': 'La esfera del bastón brilla y una chispa le da la vuelta al sombrero.',
+  'savvy-juez': 'Mira de reojo y golpea el mazo tres veces.',
+  'savvy-vikingo': 'Parte un tronco, vuelan astillas, sale otro, lo parte y alza el hacha con el filo brillando.',
+  'cyber-samurai': 'La hoja brilla, corta en arco y parte en dos un glitch rosa.',
+  'cyber-cazador': 'Escanea, ve un bicho rosa que sube, lo apunta con el monóculo y lo fríe con el lector: queda verde.',
+  'cyber-netrunner': 'El visor corre código verde, bajan paquetes por el cable y el visor destella.',
+  'cyber-brazo': 'Golpea el piso tres veces, cada vez con más chispas; el recuadro tiembla.',
+  'cyber-cromo': 'Un reflejo lo recorre y la copia parpadea entre cromo y contorno.',
+  'cyber-fixer': 'Le brillan las gafas, abre el holomapa y un punto amarillo traza la ruta.',
+  'cyber-camuflaje': 'Se vuelve contorno, desaparece, sus ojos se mueven buscando sin que lo vean y vuelve por mitades.',
+  'cyber-guia': 'El letrero se prende, cambia de color y suelta una chispa que cae.',
+  'cyber-oraculo': 'La esfera parpadea, le da la vuelta a la cabeza y le brillan los ojos.',
+  'cyber-juez': 'El ojo destella, golpea el mazo tres veces y el ojo se enciende entero.',
+  'cyber-maelstrom-ojo': 'Cierra el iris, revienta el bloque, los pedazos caen, las ópticas laten y sale otro bloque.',
+};
+let modoHoy = false;
+const tcache = new Map();
+const trabajoDe = s => { if (!tcache.has(s.id)) tcache.set(s.id, TRABAJO[s.id](s)); return tcache.get(s.id); };
+
+/* Dibujo */
+function pintar(cv, s, g, px) {
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  g.forEach((f, y) => f.forEach((ch, x) => { const c = s.pal[ch]; if (ch !== '.' && c) { ctx.fillStyle = c; ctx.fillRect(x * px, y * px, px, px); } }));
+}
+function lienzo(px) { const cv = document.createElement('canvas'); cv.width = W * px; cv.height = H * px; return cv; }
+const INTRO = 12, VUELTAS = 24, PAUSA = 4, CICLO = INTRO + VUELTAS + PAUSA;
+const cache = new Map();
+const entradaDe = s => { if (!cache.has(s.id)) cache.set(s.id, ENTRADAS[s.id](s)); return cache.get(s.id); };
+/* Cuadro n desde que llegó: entrada, luego el ciclo de trabajo (con parpadeo cada 12 si el traje parpadea). */
+function enVida(s, n) {
+  if (n < INTRO) return entradaDe(s)[n];
+  const m = n - INTRO;
+  const g = modoHoy ? (s.id === 'cyber-camuflaje' ? TRABAJO[s.id](s)[[0, 2, 5, 8][m % 4]] : cuadro(s, m % 4)) : trabajoDe(s)[m % 12].map(f => f.slice());
+  if (s.blinks !== false && m % 12 === 11) { g[3][2] = 'c'; g[3][6] = 'c'; }
+  return g;
+}
+
+const ESTADOS = { 'general-purpose': 'Paso 3 de 6', revisor: 'Revisando el diff', explorador: 'Leyendo register.tsx', ejecutor: 'Editando 4 archivos',
+  fork: 'Revisando la rebanada', Plan: 'Partiendo en rebanadas', Explore: 'Buscando archivos', 'claude-code-guide': 'Buscando en la guía',
+  consejero: 'Voz 2 de 3', juez: 'Reproduciendo 3 fallos', rompedor: 'Atacando el cambio' };
+const ORDEN = ['general-purpose', 'revisor', 'explorador', 'ejecutor', 'fork', 'Plan', 'Explore', 'claude-code-guide', 'consejero', 'rompedor', 'juez'];
+let estilo = 'clasico', lento = false, reloj = 0, inicioTanda = 0, probarSam = SAM.find(x => x.id === 'cyber-motorista'), probarCaz = CAZ.find(x => x.id === 'cyber-blade-runner');
+const filas = [];
+function armarPanel() {
+  const set = estilo === 'clasico' ? CLASICO : CYBER;
+  const cont = document.getElementById('agentes'); cont.innerHTML = ''; filas.length = 0;
+  ORDEN.forEach((tipo, idx) => {
+    const s = (estilo === 'cyber' && tipo === 'general-purpose' && probarSam) || (estilo === 'cyber' && tipo === 'revisor' && probarCaz) || set.find(x => x.tipo === tipo);
+    const fila = document.createElement('div'); fila.className = 'agente cola';
+    const cv = lienzo(7); cv.style.width = '63px'; cv.style.height = '56px';
+    fila.appendChild(cv);
+    const t = document.createElement('span'); t.className = 'tipo'; t.textContent = tipo;
+    const e = document.createElement('span'); e.className = 'estado'; e.textContent = 'en cola';
+    fila.append(t, e); cont.appendChild(fila);
+    filas.push({ s, cv, fila, e, llega: idx * 3 });
+  });
+  inicioTanda = reloj;
+  document.getElementById('term').classList.toggle('cyber', estilo === 'cyber');
+  document.getElementById('crew').textContent = estilo === 'clasico' ? 'cuadrilla savvy' : 'cuadrilla cyber-cangrejo';
+  document.getElementById('e-clasico').setAttribute('aria-pressed', estilo === 'clasico');
+  document.getElementById('e-cyber').setAttribute('aria-pressed', estilo === 'cyber');
+}
+function fichas(id, set, probar) {
+  const cont = document.getElementById(id), vivos = [];
+  set.forEach(s => {
+    const f = document.createElement('article'); f.className = 'ficha';
+    f.innerHTML = '<div class="ficha-cab"><h3></h3><code></code></div><div class="ficha-cuerpo"><div></div><p class="nota"></p></div><div class="tira" aria-label="Los 12 cuadros de la entrada"></div>';
+    f.querySelector('h3').textContent = s.nombre; f.querySelector('code').textContent = s.tipo; f.querySelector('p').textContent = s.que;
+    const cv = lienzo(10); cv.className = 'vivo'; f.querySelector('.ficha-cuerpo > div').appendChild(cv);
+    const tira = f.querySelector('.tira');
+    entradaDe(s).forEach(g => { const c = lienzo(3); pintar(c, s, g, 3); tira.appendChild(c); });
+    f.querySelector('p').textContent = 'Entrada: ' + s.que + ' Trabajo: ' + ESCENA[s.id];
+    const cab2 = document.createElement('div'); cab2.className = 'tira-cab'; cab2.textContent = 'Escena de trabajo · 12 cuadros';
+    const tira2 = document.createElement('div'); tira2.className = 'tira'; tira2.setAttribute('aria-label', 'Los 12 cuadros de la escena de trabajo');
+    trabajoDe(s).forEach(g => { const c = lienzo(3); pintar(c, s, g, 3); tira2.appendChild(c); });
+    const cab1 = document.createElement('div'); cab1.className = 'tira-cab'; cab1.textContent = 'Entrada · 12 cuadros';
+    tira.before(cab1); f.append(cab2, tira2);
+    if (s.ref) { const r = document.createElement('p'); r.className = 'ref'; r.textContent = 'Inspiración: ';
+      const a = document.createElement('a'); a.href = s.ref[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.ref[0]; r.appendChild(a); f.querySelector('.ficha-cab').after(r); }
+    if (probar) { const b = document.createElement('button'); b.className = 'boton'; b.type = 'button'; b.textContent = 'Probar en el panel';
+      b.onclick = () => { probar(s); estilo = 'cyber'; armarPanel(); document.getElementById('s-panel').scrollIntoView({ behavior: 'smooth' }); }; f.appendChild(b); }
+    cont.appendChild(f); vivos.push({ s, cv });
+  });
+  return vivos;
+}
+const vivos = [...fichas('fichas-sam', SAM, x => { probarSam = x; }), ...fichas('fichas-caz', CAZ, x => { probarCaz = x; }), ...fichas('fichas-clasico', CLASICO), ...fichas('fichas-cyber', CYBER)];
+document.getElementById('e-clasico').onclick = () => { estilo = 'clasico'; armarPanel(); };
+document.getElementById('e-cyber').onclick = () => { estilo = 'cyber'; armarPanel(); };
+document.getElementById('lanzar').onclick = () => armarPanel();
+const bLento = document.getElementById('lento');
+bLento.onclick = () => { lento = !lento; bLento.setAttribute('aria-pressed', lento); programar(); };
+const bHoy = document.getElementById('hoy');
+bHoy.onclick = () => { modoHoy = !modoHoy; bHoy.setAttribute('aria-pressed', modoHoy); bHoy.textContent = modoHoy ? '⇄ Viendo el trabajo de hoy (4 cuadros)' : '⇄ Comparar con el trabajo de hoy'; };
+
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tic() {
+  const n = reloj - inicioTanda;
+  for (const f of filas) {
+    const m = n - f.llega;
+    f.fila.classList.toggle('cola', m < 0);
+    f.e.textContent = m < 0 ? 'en cola' : m < INTRO ? 'llegando…' : ESTADOS[f.s.tipo];
+    if (m < 0) { pintar(f.cv, f.s, vacio(), 7); continue; }
+    pintar(f.cv, f.s, enVida(f.s, m), 7);
+  }
+  const c = reloj % CICLO;
+  for (const v of vivos) pintar(v.cv, v.s, c < INTRO + VUELTAS ? enVida(v.s, c) : vacio(), 10);
+  reloj++;
+}
+let timer = null;
+function programar() { if (timer) clearInterval(timer); if (!quieto) timer = setInterval(tic, lento ? 750 : 250); }
+armarPanel();
+if (quieto) { reloj = 200; inicioTanda = 0; }
+tic(); programar();
+}
+</script>
+</body>
+</html>

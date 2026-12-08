@@ -37,7 +37,7 @@ Install instructions are in the [repository README](../../README.md).
 This fork dresses the agent types of TI's method with one of two crews, chosen by the style that `/estilo` writes to `~/.claude/estilo-cierre.txt` (`clasico` or `cyberpunk`; no file, or anything else, is classic). The mod rereads the file every two seconds, so a change shows without restarting.
 
 - **Classic** (the default): the savvy crew, dealt by how often each type runs, so the favourites show most. `general-purpose` (44 % of agents) is the author's astronaut, `revisor` a referee (shows the yellow card, blows the whistle, shows the red), `explorador` the author's pirate, `ejecutor` a robot, `fork` a superhero, `Plan` a captain, `Explore` a safari explorer, `claude-code-guide` a lighthouse keeper (lantern and pipe), `consejero` a wizard, `juez` a judge (curled wig and gavel) and `rompedor` a viking (axe that splits a log).
-- **Cyberpunk**: the cyber crew below («Cuadrilla Neón», plan in `docs/plan.md`).
+- **Cyberpunk**: the cyber crew below («Cuadrilla Neón», plan in `docs/plan-cuadrilla-neon.md`).
 
 The `costumes` option still wins over the crew. Any other agent dresses as before: its savvy tier, `Explore` as the pirate, or its model and effort.
 
@@ -45,19 +45,25 @@ A finished agent's steps read as complete (`3/3`), since an agent may end withou
 
 ### The cyber crew
 
-| Agent type | Costume | Work cycle (4 frames) |
+| Agent type | Costume | Work (4-frame cycle, or its scene) |
 |---|---|---|
 | `explorador` | `cyber-netrunner`: hood and visor | a glint runs the visor, a packet goes down the cable |
 | `ejecutor` | `cyber-brazo`: pink crest, chrome arm | raises the arm, strikes a spark off the floor |
-| `revisor` | `cyber-cazador`: glitch hunter, red monocle | scans with the reader, cyan then green |
+| `revisor` | `cyber-blade-runner`: blade runner, tan trench coat, empathy meter | **scene:** walks in under the rain; puts the lens to his eye, the needle climbs from green to red and back |
 | `consejero` | `cyber-oraculo`: AI oracle, purple hood | a hologram orb flickers above |
 | `Plan` | `cyber-fixer`: dark shades | opens a cyan holomap, the shades glint |
 | `claude-code-guide` | `cyber-guia`: neon guide, a sign on a pole | the neon flickers and sparks |
-| `general-purpose` | `cyber-samurai`: topknot, pink sash, light katana | the blade gleams, slashes, rests |
+| `general-purpose` | `cyber-motorista`: Neo-Tokyo motorcyclist, black helmet, goggles, red suit | **scene:** skids in sideways with smoke and sparks; revs in place, the goggles glint, a red tail-light trail |
 | `fork` | `cyber-cromo`: an all-chrome crab, legs too, the copy of the session | a shine runs over it, the eyes flash |
 | `Explore` | `cyber-camuflaje`: optical camouflage | turns to an outline, vanishes but for the eyes, comes back by halves |
 | `juez` | `cyber-juez`: aristocrat judge, curled wig, red robe, red bionic eye | raises the gavel, strikes a spark, the eye flares |
 | `rompedor` | `cyber-maelstrom-ojo`: chrome skull plate, one big red optic | the iris narrows, the chrome fist smashes a code block |
+
+### Scenes («Cuadrilla en escena»)
+
+A costume with a scene (marked **scene:** above) plays two animations of 12 frames (3 s) each in the terminal's row crab, as approved in `docs/diseno/cuadrilla-en-escena.html`: an **entry** once, when its agent starts, and then a **work scene** round and round while it runs. The frame comes from the agent's own start (`cuadroDe` in `hooks/escenas.ts`), so the once-a-second redraw and the quarter-second blit agree, and an agent already running does not enter again. A scene draws its own legs, and the costume blinks on the work scene's last frame. A finished or failed agent stands still, as before. Costumes without a scene walk and cycle on the shared clock as before. The desktop and the `stage` mode keep the still crew.
+
+The scenes live in `hooks/escenas-cyber.ts` and `hooks/escenas-clasico.ts`; the helpers that draw them, in `hooks/escenas.ts`.
 
 In the cyberpunk style a failed agent becomes `cyber-calavera`, a floating servo skull with a red optic, in place of the crouching crab.
 
