@@ -2,6 +2,8 @@
 // animation when its agent starts and then repeats a twelve-frame work scene. The frames are built
 // once, when the module loads, by the functions of the approved mock-up (docs/diseno/cuadrilla-en-escena.html,
 // v4), ported without drawing changes. A grid is 9 × 8: the costume's six rows and two of legs.
+// «Cuadrilla fluida»: a costume with in-between frames (intermedios-*.ts) plays 24 frames a phase, the
+// twelve approved key frames on the even ones (D21), in the same 3 s.
 
 // A finished frame: 8 rows of 9 letters; `.` is transparent.
 export type Grid = string[]
@@ -13,6 +15,10 @@ export type Rejilla = string[][]
 export type Px = [x: number, y: number, ch: string]
 // What a scene function makes: twelve grids from a costume.
 export type Animacion = (s: Traje) => Rejilla[]
+// The in-between frame after key frame i (to the next one: in the entry, key 11 leads to the work
+// scene's key 0; in the work scene, back to its own key 0). null repeats key frame i.
+export type Medio = (s: Traje, i: number) => Rejilla | null
+export type Intermedios = { entrada: Medio; trabajo: Medio }
 
 export const W = 9
 export const H = 8
@@ -88,27 +94,50 @@ export function mirar(g: Rejilla, d: number): Rejilla {
 // A blink, as the mock-up draws it: both eyes turn to body for a frame.
 export const parpadear = (g: Grid): Grid => g.map((f, y) => (y === 3 ? `${f.slice(0, 2)}c${f.slice(3, 6)}c${f.slice(7)}` : f))
 
-// Builds the scenes of the costumes in `costumes` that have both an entry and a work scene.
+// The 24 frames of a phase: key frame i on frame 2i and its in-between (or key i again) on 2i + 1.
+export const intercalar = (claves: Rejilla[], medio: (i: number) => Rejilla | null): Rejilla[] =>
+  claves.flatMap((g, i) => [g, medio(i) ?? g])
+// Key frame i of a phase, with 12 frames or with 24.
+export const clave = <T>(cuadros: T[], i: number): T | undefined => cuadros[cuadros.length > CUADROS_POR_ESCENA ? i * 2 : i]
+
+const texto = (g: Rejilla): Grid => g.map(f => f.join(''))
+
+// Builds the scenes of the costumes in `costumes` that have both an entry and a work scene. A costume
+// in `intermedios` gets 24 frames a phase; any other, the 12 key frames, as before.
 export const armarEscenas = (
   costumes: Record<string, Traje>,
   entradas: Record<string, Animacion>,
   trabajo: Record<string, Animacion>,
+  intermedios: Record<string, Intermedios> = {},
 ): Record<string, Escena> => {
   const out: Record<string, Escena> = {}
   for (const [id, entrada] of Object.entries(entradas)) {
     const s = costumes[id]
     const t = trabajo[id]
     if (!s || !t) continue
-    out[id] = { entrada: entrada(s).map(g => g.map(f => f.join(''))), trabajo: t(s).map(g => g.map(f => f.join(''))) }
+    const medios = intermedios[id]
+    const e = entrada(s)
+    const w = t(s)
+    out[id] = medios
+      ? { entrada: intercalar(e, i => medios.entrada(s, i)).map(texto), trabajo: intercalar(w, i => medios.trabajo(s, i)).map(texto) }
+      : { entrada: e.map(texto), trabajo: w.map(texto) }
   }
   return out
 }
 
 // Which frame of its scene an agent shows `ms` into the clock: the entry for its first three
 // seconds, then the work scene round and round. The redraw and the blit both ask here, so they agree.
+// A phase lasts ESCENA_MS whatever its frames: 250 ms a frame with 12, 125 ms with 24. `soloClaves`
+// keeps a 24-frame scene on its key frames (the even ones): 4 a second, for a crowded panel.
 export type Cuadro = { fase: 'entrada' | 'trabajo'; n: number }
 export const FRAME_MS = 250
-export const cuadroDe = (a: { startedAt: number }, ms: number): Cuadro => {
-  const n = Math.floor(Math.max(0, ms - a.startedAt) / FRAME_MS)
-  return n < CUADROS_POR_ESCENA ? { fase: 'entrada', n } : { fase: 'trabajo', n: (n - CUADROS_POR_ESCENA) % CUADROS_POR_ESCENA }
+export const ESCENA_MS = CUADROS_POR_ESCENA * FRAME_MS
+export const cuadroDe = (a: { startedAt: number }, ms: number, cuadros = CUADROS_POR_ESCENA, soloClaves = false): Cuadro => {
+  let n = Math.floor((Math.max(0, ms - a.startedAt) * cuadros) / ESCENA_MS)
+  if (soloClaves && cuadros > CUADROS_POR_ESCENA) n -= n % 2
+  return n < cuadros ? { fase: 'entrada', n } : { fase: 'trabajo', n: (n - cuadros) % cuadros }
 }
+
+// Whether work-scene frame n blinks: the last 250 ms of the scene, the last frame of 12 or the last two of 24.
+export const parpadeaEn = (n: number, cuadros = CUADROS_POR_ESCENA): boolean =>
+  n >= cuadros - cuadros / CUADROS_POR_ESCENA

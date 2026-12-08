@@ -51,19 +51,38 @@ canvas{image-rendering:pixelated;display:block}
 .tira-cab{font-size:11.5px;color:var(--tenue);margin-bottom:-4px}
 .como{display:grid;gap:8px;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:16px 18px}
 .como li{margin-block:4px}.como ul{margin:0;padding-left:18px;max-width:80ch}
+.vs-par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs-par figure{margin:0;display:grid;gap:6px;justify-items:center;background:#1b1828;border-radius:8px;padding:10px 6px}
+.vs-par figcaption{font-size:12px;color:var(--tenue);text-align:center;line-height:1.35}
+.vs .tira{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.vs .tira canvas{width:100%;height:auto}.vs-par figure.nuevo figcaption{color:var(--cian)}
+.vs-par figure.nuevo{box-shadow:inset 0 0 0 1px rgba(0,229,255,.35)}
+.tira canvas.medio{outline:1px solid var(--cian);outline-offset:-1px}
 @media (max-width:600px){.ficha-cuerpo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <span class="nota">Maqueta · mod de agentes (claude-kit) · v4 · aprobada</span>
+    <span class="nota">Maqueta · mod de agentes (claude-kit) · v5 · el vs, 4 contra 8</span>
     <h1>Cuadrilla <span class="acento">en escena</span></h1>
     <p>Cada personaje llega al panel con su propia entrada de 3 segundos. Después trabaja en una escena propia de 3 segundos que se repite: lo que hace en la tanda. Son 22 personajes: 11 del estilo clásico y 11 del cyberpunk.</p>
-    <p class="nota"><b class="acento">v4 · aprobada:</b> el motorista de Neo-Tokio reemplaza al samurái neón (D16) y el blade runner al cazador de glitches (D17). Los dos ya visten el panel cyberpunk. Se aprueban las 22 entradas y escenas de trabajo.</p>
+    <p class="nota"><b class="acento">v5 · el vs:</b> los cuatro que más salen (astronauta, árbitro, motorista y blade runner) a 4 y a 8 cuadros por segundo, lado a lado. Los 12 cuadros de la v4 no cambian: entre cada par va un cuadro intermedio. Todo lo demás de la página sigue como en la v4.</p>
+    <p class="nota"><b>v4 · aprobada:</b> el motorista de Neo-Tokio reemplaza al samurái neón (D16) y el blade runner al cazador de glitches (D17). Los dos ya visten el panel cyberpunk. Se aprueban las 22 entradas y escenas de trabajo.</p>
     <p class="nota"><b>v3:</b> arriba, cuatro propuestas para el samurái y tres para el cazador de glitches, cada una con su referente. El vikingo ya no abre la boca negra al final: alza el hacha y le brilla el filo. El brazo ciborg ya no ilumina la cresta.</p>
     <p class="nota"><b>v2:</b> escenas de trabajo de 12 cuadros, en lugar de los 4 de hoy. Vuelve el camuflaje óptico, que en la v1 quedó quieto por error: ahora se vuelve invisible y sus ojos se mueven mientras busca.</p>
   </header>
+
+  <section aria-labelledby="s-vs">
+    <h2 id="s-vs">4 contra 8 · el vs</h2>
+    <p class="nota">A la izquierda, hoy: 4 cuadros por segundo. A la derecha, con cuadros intermedios: 8 por segundo. Los dos duran lo mismo: 3 s de entrada y 3 s de cada vuelta de trabajo. En las tiras, los cuadros con borde cian son los intermedios nuevos.</p>
+    <div class="fila">
+      <div class="grupo">
+        <button class="boton" type="button" id="vs-lento" aria-pressed="false">◷ Cámara lenta (×3)</button>
+        <button class="boton" type="button" id="vs-otra">▶ Otra vez desde la entrada</button>
+      </div>
+    </div>
+    <div class="fichas vs" id="fichas-vs"></div>
+  </section>
 
   <section aria-labelledby="s-red">
     <h2 id="s-red">Rediseños · samurái y cazador de glitches</h2>
@@ -520,6 +539,122 @@ const ESCENA = {
   'cyber-juez': 'El ojo destella, golpea el mazo tres veces y el ojo se enciende entero.',
   'cyber-maelstrom-ojo': 'Cierra el iris, revienta el bloque, los pedazos caen, las ópticas laten y sale otro bloque.',
 };
+/* intermedios · los escribe docs/diseno/exportar-escenas.ts desde el mod: no se editan a mano */
+const INTERMEDIOS = {
+  'cyber-motorista': {
+    entrada: [
+      [".........",".........",".........",".........","r........",".........",".........","........."],
+      [".........","kkk......","SnS......","ckc......","rrrr.....","rrr......","c.c......","c.c......"],
+      [".........","kkkkkk...","nSSSnS...","kccckc...","rrrrrrr..","rrwrrr...",".c.c.c...",".c.c.c..."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","WW.n.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.","WS.c.c.c.","WWScycnc."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.","Sc.c.c.c.","Sc.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","Sc.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSwSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSwS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.","Sc.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","Sc.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.","Sc.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","Sc.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSwS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".cwc.cnc."],
+      [".........",".kkkkkkk.",".SwSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","nc.cwc.cn"],
+      [".........",".kkkkkkk.",".SnSSSwS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".cwc.cnc."],
+      [".........",".kkkkkkk.",".SwSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.","nc.cwc.cn"],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","Rrrrrrrrr","rrrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr","Rrrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".kkkkkkk.",".SnSSSnS.",".ckccckc.","rrrrrrrrr",".rrrwrrr.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-blade-runner': {
+    entrada: [
+      [".........",".N.......","c........","c........","cS..N....","ES.......","c........","c......N."],
+      [".........","kk.....N.","ccc......","ckc......","cccS.....","cEES.....","c.c.N....","c.c......"],
+      ["....N....","kkkk.....","ccccc....","ccckc..N.","cccccS...","cEcEES...","c.c.c....","c.c.c...."],
+      [".........",".kkkkk...","ccccccc..","ckccckc..","cccccccS.","EEcEcEES.","c.c.c.c..","cNc.c.c.."],
+      [".........",".Nkkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkkN.",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.cNc.c.",".c.c.c.c."],
+      ["....N....","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEw",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........",".Nkkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkkN.",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEES",".c.cNc.c.",".c.c.c.c."],
+      ["....N....","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEES",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........",".Nkkkkk..",".ccccccc.",".cckccck.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkkN.",".ccccccc.",".cckccck.","ccccccccS",".EEcEcEEg",".c.cNc.c.",".c.c.c.c."],
+      ["....N....","..kkkkk..",".ccccccc.",".cckccck.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".ckcccnc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........",".Nkkkkk..",".ccccccc.",".ckcccnc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkkN.",".ccccccc.",".ckcccnc.","ccccccccy",".EEcEcEES",".c.cNc.c.",".c.c.c.c."],
+      ["....N....","..kkkkk..",".ccccccc.",".ckcccnc.","ccccccccr",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".ckcccnc.","ccccccccR",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........",".Nkkkkk..",".ccccccc.",".cwcccwc.","ccccccccr",".EEcEcEES",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkkN.",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.cNc.c.",".c.c.c.c."],
+      ["....N....","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'fable': {
+    entrada: [
+      ["...y.o...",".........",".........",".........",".........",".........",".........","........."],
+      [".c.c.c.c.","...o.y...",".........",".........",".........",".........",".........","........."],
+      [".c.c.c.c.",".c.c.c.c.","...y.o...",".........",".........",".........",".........","........."],
+      ["GccppcccG",".c.c.c.c.",".c.c.c.c.","...o.y...",".........",".........",".........","........."],
+      ["ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c.","...y.o...",".........",".........","........."],
+      ["GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c.","...o.y...",".........","........."],
+      ["GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c.","...y.o...","........."],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.","Wc.c.c.cW"],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG","Wc.c.c.cW","Wc.c.c.cW"],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.","Wc.c.c.cW"],
+      ["....p....",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      ["....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      [".......Zw","....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c."],
+      ["......Zw.","....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c."],
+      [".....Zw..","....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c."],
+      ["....Zw..Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      ["...Zw...Z",".GGGGGGG.","GcccccccG","GkccckccG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      ["..Zwp...Z",".GGGGGGG.","GcccccccG","GkccckccG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."],
+      [".Zw......","....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c."],
+      ["Zw.......","....p...Z",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c."],
+      ["....p....",".GGGGGGG.","GcccccccG","GckccckcG","ccccccccc","GccppcccG",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'savvy-arbitro': {
+    entrada: [
+      [".........",".........","........c","........c",".......cc","........k","........c","........c"],
+      [".........","........K",".......cc",".......ck","......ccc",".......kw",".......c.",".......c."],
+      [".........","......KKK",".....cccc",".....ckcc","....ccccs",".....kwkw",".....c.c.",".....c.c."],
+      [".........",".....KKKK","....ccccc","....ckccc","...ccccsc","....kwkwk","....c.c.c","....c...c"],
+      [".........","....KKKKK","...cccccc","...ckccck","..ccccscc","...kwkwkw","...c.c.c.",".....c..."],
+      [".........","...KKKKK.","..ccccccc","..ckccckc",".ccccsccc","..kwkwkwk","..c.c.c.c","..c...c.."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccswWcc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckcy","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".cccccccy",".ckccckcy","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccco",".ckccckco","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".cccccccr",".cckccckr","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckcr","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccswWcc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckcy","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".cccccccy",".ckccckcy","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccco",".ckccckco","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".cccccccr",".cckccckr","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".cccccccr",".cckccckr","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckcr","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..KKKKK..",".ccccccc.",".ckccckc.","ccccscccc",".kwkwkwk.",".c.c.c.c.",".c.c.c.c."]],
+  },
+};
+/* fin de los intermedios */
 let modoHoy = false;
 const tcache = new Map();
 const trabajoDe = s => { if (!tcache.has(s.id)) tcache.set(s.id, TRABAJO[s.id](s)); return tcache.get(s.id); };
@@ -616,6 +751,55 @@ function tic() {
 }
 let timer = null;
 function programar() { if (timer) clearInterval(timer); if (!quieto) timer = setInterval(tic, lento ? 750 : 250); }
+/* El vs: cada traje con intermedios, a 4 (solo cuadros clave) y a 8 por segundo (con intermedios). */
+const VS_INTRO = 24, VS_VUELTAS = 72, VS_PAUSA = 8, VS_CICLO = VS_INTRO + VS_VUELTAS + VS_PAUSA;
+const vsSecuencia = s => {
+  const m = INTERMEDIOS[s.id], e = entradaDe(s), t = trabajoDe(s);
+  const mezclar = (claves, medios) => claves.flatMap((g, i) => [g, medios[i].map(f => f.split(''))]);
+  return { entrada: mezclar(e, m.entrada), trabajo: mezclar(t, m.trabajo) };
+};
+/* Cuadro t (en octavos de segundo) desde que llegó; con soloClaves, el cuadro clave de ese momento. */
+function vsCuadro(s, sec, t, soloClaves) {
+  if (t >= VS_INTRO + VS_VUELTAS) return vacio();
+  const n = soloClaves ? t - (t % 2) : t;
+  if (n < VS_INTRO) return sec.entrada[n];
+  const m = (n - VS_INTRO) % 24, g = sec.trabajo[m].map(f => f.slice());
+  if (s.blinks !== false && m >= 22) { g[3][2] = 'c'; g[3][6] = 'c'; }
+  return g;
+}
+const vsFichas = [];
+for (const s of [...CLASICO, ...SAM, ...CAZ].filter(x => INTERMEDIOS[x.id])) {
+  const sec = vsSecuencia(s);
+  const f = document.createElement('article'); f.className = 'ficha';
+  f.innerHTML = '<div class="ficha-cab"><h3></h3><code></code></div><div class="vs-par"><figure><figcaption><b>Hoy</b><br>4 por segundo</figcaption></figure><figure class="nuevo"><figcaption><b>Nuevo</b><br>8 por segundo</figcaption></figure></div><p class="nota"></p>';
+  f.querySelector('h3').textContent = s.nombre; f.querySelector('code').textContent = s.tipo;
+  const nuevos = [...sec.entrada, ...sec.trabajo].filter((g, n) => n % 2 && JSON.stringify(g) !== JSON.stringify([...sec.entrada, ...sec.trabajo][n - 1])).length;
+  f.querySelector('p').textContent = nuevos + ' de 24 cuadros intermedios dibujan algo nuevo; los demás repiten el cuadro clave.';
+  const [fHoy, fNuevo] = f.querySelectorAll('figure');
+  const cvHoy = lienzo(12), cvNuevo = lienzo(12);
+  fHoy.prepend(cvHoy); fNuevo.prepend(cvNuevo);
+  for (const [nombre, fase] of [['Entrada', sec.entrada], ['Escena de trabajo', sec.trabajo]]) {
+    const cab = document.createElement('div'); cab.className = 'tira-cab'; cab.textContent = nombre + ' · 24 cuadros';
+    const tira = document.createElement('div'); tira.className = 'tira'; tira.setAttribute('aria-label', 'Los 24 cuadros: ' + nombre.toLowerCase());
+    fase.forEach((g, n) => { const c = lienzo(3); if (n % 2) c.className = 'medio'; pintar(c, s, g, 3); tira.appendChild(c); });
+    f.append(cab, tira);
+  }
+  document.getElementById('fichas-vs').appendChild(f);
+  vsFichas.push({ s, sec, cvHoy, cvNuevo });
+}
+let vsReloj = 0, vsLento = false, vsTimer = null;
+function vsTic() {
+  const t = vsReloj % VS_CICLO;
+  for (const v of vsFichas) { pintar(v.cvHoy, v.s, vsCuadro(v.s, v.sec, t, true), 12); pintar(v.cvNuevo, v.s, vsCuadro(v.s, v.sec, t, false), 12); }
+  vsReloj++;
+}
+function vsProgramar() { if (vsTimer) clearInterval(vsTimer); if (!quieto) vsTimer = setInterval(vsTic, vsLento ? 375 : 125); }
+const bVsLento = document.getElementById('vs-lento');
+bVsLento.onclick = () => { vsLento = !vsLento; bVsLento.setAttribute('aria-pressed', vsLento); vsProgramar(); };
+document.getElementById('vs-otra').onclick = () => { vsReloj = 0; vsTic(); };
+if (quieto) vsReloj = 40;
+vsTic(); vsProgramar();
+
 armarPanel();
 if (quieto) { reloj = 200; inicioTanda = 0; }
 tic(); programar();

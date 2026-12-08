@@ -13,8 +13,15 @@ Tres términos de este plan:
 - **Vs:** la comparación cara a cara de 4 contra 8 cuadros por segundo, con la que JD decide si el cambio sigue.
 
 ## Relevo
-- Avance: 0 de 3 rebanadas aceptadas (0 %).
-- Plan aprobado por JD el 2026-12-08; siguiente: rebanada 1, el vs.
+- Avance: 0 de 3 rebanadas aceptadas (0 %). R1 (el vs) en revisión de JD.
+- R1 construida el 2026-12-08: motor a 24 cuadros, reloj de 125 ms, `blit` solo cuando cambia el cuadro, tope de 12
+  agentes y los cuadros intermedios de los cuatro del vs. Maqueta v5 con la sección «4 contra 8».
+- Reloj medido antes de dibujar (2026-12-08, sesión aparte con una sonda): `$.clock.every(125)` da 127 ms de media y
+  pierde 1 tic cada 4 s; pedir cada tic en el siguiente múltiplo de 125 ms (+4 ms) da 8 tics en cada segundo (p50
+  125 ms, p99 130 ms). El mod usa el segundo. El arranque de cada agente se redondea a ese múltiplo, para que sus
+  cuadros cambien al compás del tic. El motor documenta el `blit` hasta 120 por segundo, unos 60 mostrados.
+- `medir-saltos.ts` cuenta 156 de 528 saltos que ganan (no cuenta lo que entra por el borde); por personaje del vs,
+  los intermedios que dibujan algo nuevo: astronauta 2, árbitro 12, motorista 11, blade runner 19 (de 24).
 - Si JD no acepta el vs, el PR de la R1 se cierra sin fusionar, `conaltura` queda como está y el plan termina (D22). La
   ficha del repo TI anota la decisión.
 - Medición previa (2026-12-08, sobre la maqueta v4, estimada): de 528 saltos entre cuadros clave de las 22 escenas,
@@ -56,7 +63,7 @@ Tres términos de este plan:
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | pendiente |
+| R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | en revisión |
 | R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | pendiente |
 | R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | pendiente |
 

@@ -65,6 +65,15 @@ A costume with a scene (marked **scene:** above) plays two animations of 12 fram
 
 The scenes live in `hooks/escenas-cyber.ts` and `hooks/escenas-clasico.ts`; the helpers that draw them, in `hooks/escenas.ts`.
 
+### Smoother scenes («Cuadrilla fluida»)
+
+A costume with in-between frames plays 24 frames a phase instead of 12, in the same 3 s: 8 frames a second. The twelve approved key frames stay on the even frames; the in-betweens, on the odd ones, live in `hooks/intermedios-cyber.ts` and `hooks/intermedios-clasico.ts`. So far: the astronaut, the referee, the motorcyclist and the blade runner. The blink still lasts 250 ms (the last two of 24).
+
+- The scenes' tick runs every 125 ms, each tick asking for the next at the next multiple of 125 ms: a plain 125 ms period drifts to about 127 ms and drops a frame every few seconds.
+- A tick blits a crab, the band's mascot or the spinner only when its frame changed; every redraw marks them all to repaint on the next tick. The band's mascot, the spinner and the costumes without a scene keep their 250 ms frames.
+- With more than 12 agents running, the 24-frame scenes keep to their key frames (4 a second).
+- `docs/diseno/medir-saltos.ts` lists the jumps between key frames that would gain an in-between; `docs/diseno/exportar-escenas.ts` writes the in-betweens into the mock-up; `docs/diseno/comparar-escenas.ts` checks both against the mock-up.
+
 In the cyberpunk style a failed agent becomes `cyber-calavera`, a floating servo skull with a red optic, in place of the crouching crab.
 
 The band above the prompt stays one row. In cyberpunk its accents turn neon pink (cyan once finished) and braille rain falls on the part still to do. Setting the `bandMascot` option to `on` (off by default) makes it two rows with an animated mascot at its end, drawn by hand at 9 × 4 pixels: the wizard in the classic style, the servo skull in cyberpunk; it keeps moving as long as the band shows, and a window under 60 columns leaves it out.
