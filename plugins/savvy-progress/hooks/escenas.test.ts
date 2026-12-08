@@ -50,10 +50,10 @@ test('cuadroDe: un agente que corre hace más de 3 s no repite la entrada', () =
   for (let ms = 3_000; ms < 60_000; ms += 250) expect(cuadroDe(a, ms).fase).toBe('trabajo')
 })
 
-test('el motorista y el blade runner llevan escena; los trajes sin escena siguen sin ella', () => {
+test('el motorista y el blade runner llevan escena; los trajes que no la llevarán (nivel, calavera, sin traje) siguen sin ella', () => {
   expect(ESCENAS['cyber-motorista']).toBeDefined()
   expect(ESCENAS['cyber-blade-runner']).toBeDefined()
-  for (const id of ['other', 'cyber-calavera', 'cyber-samurai', 'cyber-cazador']) expect(ESCENAS[id]).toBeUndefined()
+  for (const id of ['other', 'cyber-calavera', 'heavy', 'medium', 'light', 'careful']) expect(ESCENAS[id]).toBeUndefined()
 })
 
 test('el motorista entra derrapando: empieza vacío y llega por la izquierda', () => {

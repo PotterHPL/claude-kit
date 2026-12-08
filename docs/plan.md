@@ -12,9 +12,9 @@ Dos términos de este plan:
   el ciclo de 4 cuadros de hoy.
 
 ## Relevo
-- Avance: 0 de 3 rebanadas aceptadas (0 %).
-- Plan aprobado por JD el 2026-12-08. R1 en revisión (PR #24 a `conaltura`, rama `feat/cuadrilla-en-escena-r1`);
-  siguiente: JD la acepta en la vista previa y después R2.
+- Avance: 1 de 3 rebanadas aceptadas (33 %).
+- Plan aprobado por JD el 2026-12-08. R1 aceptada por JD el 2026-12-08 en su terminal (PR #24 a `conaltura`);
+  siguiente: R2, desde `conaltura` ya con el PR #24 fusionado.
 - R1 dejó el motor en `hooks/escenas.ts` (`cuadroDe`, `armarEscenas`, las ayudas de la maqueta) y el enganche en
   `register.tsx` (`crabFrame`, `miniCrab` con `Cuadro`). Para sumar un traje: su entrada y su trabajo en
   `escenas-cyber.ts` o `escenas-clasico.ts`; `ESCENAS` lo recoge solo, y `escenas.test.ts` revisa tamaño y paleta.
@@ -22,6 +22,8 @@ Dos términos de este plan:
   `<script>` de la maqueta y lo compara con el port). Conviene repetirla en R2 y R3.
 - Ojo R3: en `register.tsx` el astronauta trae 2 cuadros de ciclo y la maqueta, 4. `cuadro()` usa `k % 4`, como la
   maqueta: R3 tiene que copiar también los 4 cuadros del traje.
+- `parpadear` apaga los ojos en las columnas 2 y 6, como la maqueta. En R2 y R3, comprobar que cada traje que
+  parpadea tiene ahí sus ojos.
 - Mapa de rebanadas: https://claude.ai/artifact/REsvTKtgJn6dV24akNyqBh. Video del plan (195 s), en el repo TI:
   `60-explicaciones/savvy-progress-conaltura/plan-cuadrilla-en-escena/`.
 - Versión de hoy: `1.3.0-conaltura.2` (PR #23, juez y rompedor). Con R1, 89 pruebas pasan.
@@ -57,7 +59,7 @@ Dos términos de este plan:
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | en revisión (PR #24) |
+| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | aceptada (PR #24) |
 | R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | pendiente |
 | R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | pendiente |
 
