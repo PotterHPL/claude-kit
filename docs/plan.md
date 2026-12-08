@@ -13,7 +13,10 @@ Tres términos de este plan:
 - **Vs:** la comparación cara a cara de 4 contra 8 cuadros por segundo, con la que JD decide si el cambio sigue.
 
 ## Relevo
-- Avance: 1 de 3 rebanadas aceptadas (33 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22).
+- Avance: 1 de 3 rebanadas aceptadas (33 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22). R2 (el
+  clásico completo) en revisión; su rama sale de la R1, que aún no está fusionada.
+- R2 construida el 2026-12-08: los otros nueve del clásico tienen cuadros intermedios. Los que dibujan algo nuevo, de
+  24: pirata 7, robot 9, superhéroe 8, capitán 0, safari 7, farero 5, mago 8, juez 3, vikingo 6. La maqueta pasa a v6.
 - R1 construida el 2026-12-08: motor a 24 cuadros, reloj de 125 ms, `blit` solo cuando cambia el cuadro, tope de 12
   agentes y los cuadros intermedios de los cuatro del vs. Maqueta v5 con la sección «4 contra 8».
 - Reloj medido antes de dibujar (2026-12-08, sesión aparte con una sonda): `$.clock.every(125)` da 127 ms de media y
@@ -64,7 +67,7 @@ Tres términos de este plan:
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
 | R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
-| R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | pendiente |
+| R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | en revisión (PR #28) |
 | R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | pendiente |
 
 **Archivos compartidos y su dueño.**
