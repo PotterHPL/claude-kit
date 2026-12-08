@@ -61,7 +61,7 @@ Dos términos de este plan:
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
 | R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | aceptada (PR #24) |
-| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | en revisión |
+| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | en revisión (PR #25) |
 | R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | pendiente |
 
 **Archivos compartidos y su dueño.**
