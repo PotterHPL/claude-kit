@@ -19,7 +19,7 @@
       "name": "savvy-progress",
       "source": "./plugins/savvy-progress",
       "description": "Mod: agents panel with Conaltura's crew in pixel art, in the terminal and the desktop, and a progress band for each batch of agents.",
-      "version": "1.2.1-conaltura.1",
+      "version": "1.5.0-conaltura.1",
       "category": "mod"
     },
     {

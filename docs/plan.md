@@ -14,7 +14,12 @@ Tres términos de este plan:
 
 ## Relevo
 - Avance: 2 de 3 rebanadas aceptadas (67 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22). R2 (el
-  clásico completo) aceptada el mismo día. Siguiente: R3, los otros nueve del cyberpunk y la versión 1.5.0.
+  clásico completo) aceptada el mismo día. R3 (el cyberpunk completo y la versión 1.5.0) en revisión.
+- R1 y R2 entraron juntas a `conaltura` con el PR #27 (el #28 se fusionó antes en la rama de la R1).
+- R3 construida el 2026-12-08: los otros nueve del cyberpunk tienen cuadros intermedios. Los que dibujan algo nuevo, de
+  24: netrunner 6, brazo 4, cromo 8, fixer 2, camuflaje 9, guía 5, oráculo 9, juez 4, ojo Maelstrom 5. Versión
+  `1.5.0-conaltura.1` en `plugin.json` y en el marketplace (que seguía en 1.2.1). Maqueta v7: el vs no traía la lista
+  del cyberpunk y se corrigió.
 - R2 construida el 2026-12-08: los otros nueve del clásico tienen cuadros intermedios. Los que dibujan algo nuevo, de
   24: pirata 7, robot 9, superhéroe 8, capitán 0, safari 7, farero 5, mago 8, juez 3, vikingo 6. La maqueta pasa a v6.
 - R1 construida el 2026-12-08: motor a 24 cuadros, reloj de 125 ms, `blit` solo cuando cambia el cuadro, tope de 12
@@ -68,7 +73,7 @@ Tres términos de este plan:
 |---|---|---|---|---|---|
 | R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
 | R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | aceptada (PR #28) |
-| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | pendiente |
+| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | en revisión |
 
 **Archivos compartidos y su dueño.**
 - `hooks/escenas.ts` (el motor de cuadros): R1.
