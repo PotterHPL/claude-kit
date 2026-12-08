@@ -12,19 +12,27 @@ Dos términos de este plan:
   el ciclo de 4 cuadros de hoy.
 
 ## Relevo
-- Avance: 0 de 3 rebanadas aceptadas (0 %).
-- Plan aprobado por JD el 2026-12-08. R1 en revisión (PR #24 a `conaltura`, rama `feat/cuadrilla-en-escena-r1`);
-  siguiente: JD la acepta en la vista previa y después R2.
+- Avance: 2 de 3 rebanadas aceptadas (67 %).
+- Plan aprobado por JD el 2026-12-08. R1 aceptada por JD el 2026-12-08 en su terminal (PR #24, fusionado).
+  R2 aceptada por JD el 2026-12-08 en su terminal (PR #25); siguiente: R3, desde `conaltura` con el PR #25 fusionado.
+- JD, al aceptar R2: «se ve bien, aunque siento que es poco fluido». Los 4 cuadros por segundo son los de la maqueta
+  (12 cuadros en 3 s). Más fluidez pide 8 cuadros por segundo: redibujar las 22 escenas a 24 cuadros. Queda como idea
+  fuera del alcance, no como pendiente.
+- Para R3: `CUADROS` de `escenas.ts` pasa a `CUADROS_POR_ESCENA` (propuesta del consejero: que se vea de dónde salen
+  los 3 s).
+- R2: los 11 del cyberpunk tienen escena. El juez de copia vive en
+  `99-sandbox/cuadrilla-en-escena/comparar.ts` del repo TI (`bun comparar.ts <repo> <id,id,...>` → `fallos: 0`).
+  R2 dio 11 de 11 personajes idénticos a la maqueta. Úsalo igual en R3.
 - R1 dejó el motor en `hooks/escenas.ts` (`cuadroDe`, `armarEscenas`, las ayudas de la maqueta) y el enganche en
   `register.tsx` (`crabFrame`, `miniCrab` con `Cuadro`). Para sumar un traje: su entrada y su trabajo en
   `escenas-cyber.ts` o `escenas-clasico.ts`; `ESCENAS` lo recoge solo, y `escenas.test.ts` revisa tamaño y paleta.
-- Comprobación de copia: los 48 cuadros de R1 salen idénticos a los de la maqueta (script con bun que evalúa el
-  `<script>` de la maqueta y lo compara con el port). Conviene repetirla en R2 y R3.
 - Ojo R3: en `register.tsx` el astronauta trae 2 cuadros de ciclo y la maqueta, 4. `cuadro()` usa `k % 4`, como la
   maqueta: R3 tiene que copiar también los 4 cuadros del traje.
+- `parpadear` apaga los ojos en las columnas 2 y 6, como la maqueta. En R2 y R3, comprobar que cada traje que
+  parpadea tiene ahí sus ojos.
 - Mapa de rebanadas: https://claude.ai/artifact/REsvTKtgJn6dV24akNyqBh. Video del plan (195 s), en el repo TI:
   `60-explicaciones/savvy-progress-conaltura/plan-cuadrilla-en-escena/`.
-- Versión de hoy: `1.3.0-conaltura.2` (PR #23, juez y rompedor). Con R1, 89 pruebas pasan.
+- Versión de hoy: `1.3.0-conaltura.2` (PR #23, juez y rompedor). Con R2, 92 pruebas pasan.
 - Maqueta aprobada: `docs/diseno/cuadrilla-en-escena.html` v4. Es la especificación: las funciones `ENTRADAS` y
   `TRABAJO` de su `<script>` se portan tal cual. Nada de lo aprobado se recorta.
 
@@ -57,8 +65,8 @@ Dos términos de este plan:
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | en revisión (PR #24) |
-| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | pendiente |
+| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | aceptada (PR #24) |
+| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | aceptada (PR #25) |
 | R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | pendiente |
 
 **Archivos compartidos y su dueño.**
@@ -183,6 +191,8 @@ dos suman al `README.md` y JD revisa una a la vez.
 - **El escritorio y el modo `stage`:** siguen con la cuadrilla quieta y las patas que caminan. Sumarlos sería una
   rebanada más: animar los cuadros con CSS y calcular la entrada en cada redibujo de 1 s.
 - **La mascota de la barra** (mago o calavera, opción `bandMascot`) sigue como hoy.
+- **Más fluidez** (pedido de JD al aceptar R2): pasar de 4 a 8 cuadros por segundo. Cuesta redibujar las 22 escenas
+  a 24 cuadros cada una y volver a aprobarlas en una maqueta nueva.
 
 ## Plan de pruebas
 - En cada rebanada: `claude plugin test plugins/savvy-progress` → 0 fallan. `claude plugin validate

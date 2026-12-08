@@ -239,16 +239,16 @@ const lanza = ($: Engine, n: number, type: string) =>
 
 test('un traje sin escena camina como hoy', async ($, on) => {
   const reloj = await arranca($, on, disco('cyberpunk'))
-  // Un netrunner (sin escena) y un motorista; un segundo después, otro de cada uno.
-  await lanza($, 1, 'explorador')
+  // Un agente fuera de la cuadrilla (viste por nivel, sin escena) y un motorista; un segundo después, otro de cada uno.
+  await lanza($, 1, 'some-other-agent')
   await lanza($, 2, 'general-purpose')
   await reloj.advance(1000)
-  await lanza($, 3, 'explorador')
+  await lanza($, 3, 'some-other-agent')
   await lanza($, 4, 'general-purpose')
   const ui = await $.ui.mount({ plugin: PLUGIN, surface: 'terminal', component: 'Pane', requestId: 'savvy-agents', props: pane })
   const [net1, moto1, net2, moto2] = await Promise.all([1, 2, 3, 4].map(i => cellsOf(ui, `a${i}`)))
   for (const c of [net1, moto1, net2, moto2]) expect(c).toBeDefined()
-  // El netrunner sigue el reloj compartido: los dos dan el mismo cuadro. El motorista va por su cuenta.
+  // El traje sin escena sigue el reloj compartido: los dos dan el mismo cuadro. El motorista va por su cuenta.
   expect(net2).toBe(net1)
   expect(moto2).not.toBe(moto1)
 })

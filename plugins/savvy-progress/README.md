@@ -47,17 +47,17 @@ A finished agent's steps read as complete (`3/3`), since an agent may end withou
 
 | Agent type | Costume | Work (4-frame cycle, or its scene) |
 |---|---|---|
-| `explorador` | `cyber-netrunner`: hood and visor | a glint runs the visor, a packet goes down the cable |
-| `ejecutor` | `cyber-brazo`: pink crest, chrome arm | raises the arm, strikes a spark off the floor |
+| `explorador` | `cyber-netrunner`: hood and visor | **scene:** code rains in and the hood is drawn top-down; a glint runs the visor, packets go down the cable |
+| `ejecutor` | `cyber-brazo`: pink crest, chrome arm | **scene:** drops from above and slams the floor; strikes the floor three times, more sparks each time |
 | `revisor` | `cyber-blade-runner`: blade runner, tan trench coat, empathy meter | **scene:** walks in under the rain; puts the lens to his eye, the needle climbs from green to red and back |
-| `consejero` | `cyber-oraculo`: AI oracle, purple hood | a hologram orb flickers above |
-| `Plan` | `cyber-fixer`: dark shades | opens a cyan holomap, the shades glint |
-| `claude-code-guide` | `cyber-guia`: neon guide, a sign on a pole | the neon flickers and sparks |
+| `consejero` | `cyber-oraculo`: AI oracle, purple hood | **scene:** an orb blinks and four sparks circle it before the hood forms; the orb blinks, a spark circles the head, the eyes glow |
+| `Plan` | `cyber-fixer`: dark shades | **scene:** slides in walking, the shades glint; opens a cyan holomap and a yellow dot traces the route |
+| `claude-code-guide` | `cyber-guia`: neon guide, a sign on a pole | **scene:** the sign lights up first and the body fades in; the neon changes color and drops a spark |
 | `general-purpose` | `cyber-motorista`: Neo-Tokyo motorcyclist, black helmet, goggles, red suit | **scene:** skids in sideways with smoke and sparks; revs in place, the goggles glint, a red tail-light trail |
-| `fork` | `cyber-cromo`: an all-chrome crab, legs too, the copy of the session | a shine runs over it, the eyes flash |
-| `Explore` | `cyber-camuflaje`: optical camouflage | turns to an outline, vanishes but for the eyes, comes back by halves |
-| `juez` | `cyber-juez`: aristocrat judge, curled wig, red robe, red bionic eye | raises the gavel, strikes a spark, the eye flares |
-| `rompedor` | `cyber-maelstrom-ojo`: chrome skull plate, one big red optic | the iris narrows, the chrome fist smashes a code block |
+| `fork` | `cyber-cromo`: an all-chrome crab, legs too, the copy of the session | **scene:** a shine builds the copy column by column; a shine runs over it and it blinks between chrome and outline |
+| `Explore` | `cyber-camuflaje`: optical camouflage | **scene:** the eyes appear alone, then an outline; turns to an outline, vanishes while its eyes search around, comes back by halves |
+| `juez` | `cyber-juez`: aristocrat judge, curled wig, red robe, red bionic eye | **scene:** the red eye appears alone and the robe fades in; the eye flares, the gavel strikes three times, the whole eye lights up |
+| `rompedor` | `cyber-maelstrom-ojo`: chrome skull plate, one big red optic | **scene:** one red optic bursts and the chrome block fades in; closes the iris, smashes a code block, the pieces fall, another block comes out |
 
 ### Scenes («Cuadrilla en escena»)
 
