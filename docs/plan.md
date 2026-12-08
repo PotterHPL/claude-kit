@@ -12,9 +12,14 @@ Dos términos de este plan:
   el ciclo de 4 cuadros de hoy.
 
 ## Relevo
-- Avance: 1 de 3 rebanadas aceptadas (33 %).
+- Avance: 2 de 3 rebanadas aceptadas (67 %).
 - Plan aprobado por JD el 2026-12-08. R1 aceptada por JD el 2026-12-08 en su terminal (PR #24, fusionado).
-  R2 en revisión (rama `feat/cuadrilla-en-escena-r2`); siguiente: JD la acepta en su terminal y después R3.
+  R2 aceptada por JD el 2026-12-08 en su terminal (PR #25); siguiente: R3, desde `conaltura` con el PR #25 fusionado.
+- JD, al aceptar R2: «se ve bien, aunque siento que es poco fluido». Los 4 cuadros por segundo son los de la maqueta
+  (12 cuadros en 3 s). Más fluidez pide 8 cuadros por segundo: redibujar las 22 escenas a 24 cuadros. Queda como idea
+  fuera del alcance, no como pendiente.
+- Para R3: `CUADROS` de `escenas.ts` pasa a `CUADROS_POR_ESCENA` (propuesta del consejero: que se vea de dónde salen
+  los 3 s).
 - R2: los 11 del cyberpunk tienen escena. El juez de copia vive en
   `99-sandbox/cuadrilla-en-escena/comparar.ts` del repo TI (`bun comparar.ts <repo> <id,id,...>` → `fallos: 0`).
   R2 dio 11 de 11 personajes idénticos a la maqueta. Úsalo igual en R3.
@@ -61,7 +66,7 @@ Dos términos de este plan:
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
 | R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | aceptada (PR #24) |
-| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | en revisión (PR #25) |
+| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | aceptada (PR #25) |
 | R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | pendiente |
 
 **Archivos compartidos y su dueño.**
@@ -186,6 +191,8 @@ dos suman al `README.md` y JD revisa una a la vez.
 - **El escritorio y el modo `stage`:** siguen con la cuadrilla quieta y las patas que caminan. Sumarlos sería una
   rebanada más: animar los cuadros con CSS y calcular la entrada en cada redibujo de 1 s.
 - **La mascota de la barra** (mago o calavera, opción `bandMascot`) sigue como hoy.
+- **Más fluidez** (pedido de JD al aceptar R2): pasar de 4 a 8 cuadros por segundo. Cuesta redibujar las 22 escenas
+  a 24 cuadros cada una y volver a aprobarlas en una maqueta nueva.
 
 ## Plan de pruebas
 - En cada rebanada: `claude plugin test plugins/savvy-progress` → 0 fallan. `claude plugin validate
