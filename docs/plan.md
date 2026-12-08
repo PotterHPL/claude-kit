@@ -23,8 +23,8 @@ Dos términos de este plan:
   `CUADROS_POR_ESCENA`. El astronauta y el pirata llevan los 4 cuadros de la maqueta y la paleta `SCENE_MINI_PALETTE`;
   el pirata ya no parpadea (el parche se queda). Versión `1.4.0-conaltura.1`.
 - R2: los 11 del cyberpunk tienen escena. El juez de copia vive en
-  `99-sandbox/cuadrilla-en-escena/comparar.ts` del repo TI (`bun comparar.ts <repo> <id,id,...>` → `fallos: 0`).
-  R2 dio 11 de 11 personajes idénticos a la maqueta. Úsalo igual en R3.
+  `docs/diseno/comparar-escenas.ts` (desde la raíz: `bun docs/diseno/comparar-escenas.ts [id,id,...]` → `fallos: 0`).
+  R2 dio 11 de 11 personajes idénticos a la maqueta y R3, 22 de 22. Sirve para el próximo personaje con escena.
 - R1 dejó el motor en `hooks/escenas.ts` (`cuadroDe`, `armarEscenas`, las ayudas de la maqueta) y el enganche en
   `register.tsx` (`crabFrame`, `miniCrab` con `Cuadro`). Para sumar un traje: su entrada y su trabajo en
   `escenas-cyber.ts` o `escenas-clasico.ts`; `ESCENAS` lo recoge solo, y `escenas.test.ts` revisa tamaño y paleta.
