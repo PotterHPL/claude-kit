@@ -8,7 +8,7 @@ const HOME = 'C:\\Users\\jd'
 const ESTILO = 'C:/Users/jd/.claude/estilo-cierre.txt'
 
 // The seven agent types of TI's method; each wears its crew costume in both styles.
-const CREW = ['explorador', 'ejecutor', 'revisor', 'consejero', 'Plan', 'claude-code-guide', 'general-purpose'] as const
+const CREW = ['explorador', 'ejecutor', 'revisor', 'consejero', 'Plan', 'claude-code-guide', 'general-purpose', 'juez', 'rompedor'] as const
 
 // The disk as the style file sees it: `null` is no file. Returned so a test can rewrite it.
 const disco = (texto: string | null) => ({ texto })
