@@ -62,3 +62,13 @@ test('cyberpunk: el brazo no ilumina la cresta', () => {
   for (const g of trabajo)
     for (const fila of g.slice(0, 2)) for (const ch of fila) expect(['.', 'm', 'M']).toContain(ch)
 })
+
+test('el juez parpadea solo su ojo rojo: la cuenta gris no cambia en ningún cuadro', () => {
+  const escena = ESCENAS['cyber-juez']
+  const cuadros = [...(escena?.entrada ?? []), ...(escena?.trabajo ?? [])]
+  expect(cuadros.length).toBe(48)
+  for (const g of cuadros) {
+    expect(g[3]?.[7]).toBe('S')
+    expect(['r', 'R', 'w'].includes(g[3]?.[6] ?? '.')).toBe(true)
+  }
+})

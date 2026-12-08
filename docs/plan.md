@@ -13,8 +13,11 @@ Tres términos de este plan:
 - **Vs:** la comparación cara a cara de 4 contra 8 cuadros por segundo, con la que JD decide si el cambio sigue.
 
 ## Relevo
-- Avance: 2 de 3 rebanadas aceptadas (67 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22). R2 (el
-  clásico completo) aceptada el mismo día. R3 (el cyberpunk completo y la versión 1.5.0) en revisión.
+- Avance: 3 de 3 rebanadas aceptadas (100 %): plan cerrado. R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue
+  (D22). R2 (el clásico completo) y R3 (el cyberpunk completo y la versión 1.5.0) aceptadas el mismo día.
+- Al aceptar la R3, JD pidió un cambio a un dibujo aprobado (excepción a D21, pedida por él): el juez parpadea solo su
+  ojo rojo. La cuenta gris (`S` en x 7, fila 3) ya no se vuelve roja en el cuadro 4 del traje ni blanca en el cuadro
+  10 del trabajo. Va en el PR #29, en el mod y en la maqueta, con una prueba que lo vigila.
 - R1 y R2 entraron juntas a `conaltura` con el PR #27 (el #28 se fusionó antes en la rama de la R1).
 - R3 construida el 2026-12-08: los otros nueve del cyberpunk tienen cuadros intermedios. Los que dibujan algo nuevo, de
   24: netrunner 6, brazo 4, cromo 8, fixer 2, camuflaje 9, guía 5, oráculo 9, juez 4, ojo Maelstrom 5. Versión
@@ -38,7 +41,7 @@ Tres términos de este plan:
   R1 deja el medidor en `docs/diseno/medir-saltos.ts`.
 - Mapa de rebanadas: https://claude.ai/artifact/KtZc2Sg2DrrMJxLbEsndTk. Video del plan (175 s), en el repo TI:
   `60-explicaciones/savvy-progress-conaltura/plan-cuadrilla-fluida/`.
-- Versión: `1.4.0-conaltura.1`; pasa a `1.5.0-conaltura.1` con la R3.
+- Versión: `1.5.0-conaltura.1` desde la R3.
 - Línea base (2026-12-08): `claude plugin test plugins/savvy-progress` → 96 pasan, 0 fallan.
 
 ## Decisiones (JD, 2026-12-08)
@@ -73,7 +76,7 @@ Tres términos de este plan:
 |---|---|---|---|---|---|
 | R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
 | R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | aceptada (PR #28) |
-| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | en revisión (PR #29) |
+| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | aceptada (PR #29) |
 
 **Archivos compartidos y su dueño.**
 - `hooks/escenas.ts` (el motor de cuadros): R1.

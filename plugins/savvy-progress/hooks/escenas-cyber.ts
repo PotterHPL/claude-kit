@@ -197,13 +197,13 @@ export const TRABAJO_CYBER: Record<string, Animacion> = {
       }
       return i === 10 ? poner(k(s, 0), [[2, 3, 'n'], [6, 3, 'n']]) : k(s, 1)
     }),
-  // The eye flares, the gavel strikes three times, the whole eye lights up.
+  // The red eye flares, the gavel strikes three times, the red eye lights up again; the grey bead stays.
   'cyber-juez': s =>
     D12(i => {
       if (i < 2) return i ? poner(k(s, 0), [[6, 3, 'w']]) : k(s, 0)
       if (i < 8) return k(s, i % 2 ? 2 : 1)
       if (i < 10) return k(s, 3)
-      if (i === 10) return poner(k(s, 0), [[6, 3, 'w'], [7, 3, 'w']])
+      if (i === 10) return poner(k(s, 0), [[6, 3, 'w']])
       return k(s, 0)
     }),
   // Closes the iris, smashes the block, the pieces fall, the optics pulse, another block comes out.

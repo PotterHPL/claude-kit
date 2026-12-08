@@ -196,7 +196,7 @@ const CYBER = [
     'El letrero de neón se prende a tirones y su luz va revelando al guía.'),
   T('cyber-oraculo','Oráculo de IA','consejero',PAL,['....n....','.PPPPPPP.','PcccccccP','PckccckcP','ccccccccc','.ppppppp.'],[[],[[4,0,'w'],[3,0,'N'],[5,0,'N']],[[4,0,'.']],[[4,0,'N']]],
     'Aparece la esfera, crece en un anillo y el oráculo se proyecta como holograma morado.'),
-  T('cyber-juez','Juez aristócrata','juez',{ ...JUX },['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckcccrS.','ccchhhccc','.RrrZrrR.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[6,3,'w'],[7,3,'r']]],
+  T('cyber-juez','Juez aristócrata','juez',{ ...JUX },['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckcccrS.','ccchhhccc','.RrrZrrR.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[6,3,'w']]],
     'En la oscuridad se enciende el ojo biónico. Aparecen la peluca y la toga, y golpea el mazo.', false),
   T('cyber-maelstrom-ojo','Ojo central','rompedor',PAL,['.........','..SSSSS..','.cSSrSSc.','.rcrwrcr.','ccccrcccc','.KKKKKKKn'],[[],[[8,4,'.'],[8,3,'s'],[4,3,'r'],[3,3,'R'],[5,3,'R']],[[3,3,'w'],[5,3,'w'],[4,2,'w'],[4,4,'w'],[8,5,'y'],[8,6,'o']],[[8,5,'.'],[8,6,'N'],[8,7,'n'],[1,3,'w'],[7,3,'w']]],
     'Una óptica roja se enciende sola, se cierra el iris, aparece el cráneo de cromo y revienta el bloque.', false),
@@ -504,7 +504,7 @@ const TRABAJO = {
   'cyber-oraculo': s => D(i => { if (i < 4) return k(s, i); if (i < 10) { const [x, y] = [[6, 0], [8, 1], [8, 3], [0, 3], [0, 1], [2, 0]][i - 4];
     return poner(k(s, 0), [[4, 0, '.'], [x, y, 'n']]); } return i === 10 ? poner(k(s, 0), [[2, 3, 'n'], [6, 3, 'n']]) : k(s, 1); }),
   'cyber-juez': s => D(i => { if (i < 2) return i ? poner(k(s, 0), [[6, 3, 'w']]) : k(s, 0); if (i < 8) return k(s, i % 2 ? 2 : 1);
-    if (i < 10) return k(s, 3); if (i === 10) return poner(k(s, 0), [[6, 3, 'w'], [7, 3, 'w']]); return k(s, 0); }),
+    if (i < 10) return k(s, 3); if (i === 10) return poner(k(s, 0), [[6, 3, 'w']]); return k(s, 0); }),
   'cyber-maelstrom-ojo': s => D(i => { if (i === 0) return k(s, 0); if (i === 1) return poner(k(s, 0), [[4, 3, 'r'], [3, 3, 'R'], [5, 3, 'R']]);
     if (i < 4) return k(s, 1); if (i === 4) return k(s, 2); if (i === 5) return k(s, 3);
     if (i === 6) return poner(k(s, 0), [[8, 5, '.'], [8, 7, 'N']]); if (i === 7) return poner(k(s, 0), [[8, 5, '.']]);
@@ -538,7 +538,7 @@ const ESCENA = {
   'cyber-camuflaje': 'Se vuelve contorno, desaparece, sus ojos se mueven buscando sin que lo vean y vuelve por mitades.',
   'cyber-guia': 'El letrero se prende, cambia de color y suelta una chispa que cae.',
   'cyber-oraculo': 'La esfera parpadea, le da la vuelta a la cabeza y le brillan los ojos.',
-  'cyber-juez': 'El ojo destella, golpea el mazo tres veces y el ojo se enciende entero.',
+  'cyber-juez': 'El ojo rojo destella, golpea el mazo tres veces y el ojo rojo vuelve a encenderse.',
   'cyber-maelstrom-ojo': 'Cierra el iris, revienta el bloque, los pedazos caen, las ópticas laten y sale otro bloque.',
 };
 /* intermedios · los escribe docs/diseno/exportar-escenas.ts desde el mod: no se editan a mano */
@@ -808,7 +808,7 @@ const INTERMEDIOS = {
       [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
-      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwrD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."]],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."]],
     trabajo: [
       [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccrSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
@@ -818,9 +818,9 @@ const INTERMEDIOS = {
       [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
-      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwrD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
-      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwrD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
-      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwwD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
       [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccrSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."]],
   },
   'cyber-maelstrom-ojo': {
