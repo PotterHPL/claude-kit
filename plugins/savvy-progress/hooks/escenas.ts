@@ -16,7 +16,8 @@ export type Animacion = (s: Traje) => Rejilla[]
 
 export const W = 9
 export const H = 8
-export const CUADROS = 12
+// Frames in an entry and in a work scene: 12 of FRAME_MS (250 ms) make 3 s.
+export const CUADROS_POR_ESCENA = 12
 const LEGS = '.c.c.c.c.'
 const LIFTED = ['...c...c.', '.c...c...']
 
@@ -67,7 +68,7 @@ export function contorno(g: Rejilla, c: string): Rejilla {
   )
 }
 export const polvo = (g: Rejilla): Rejilla => poner(g, [[0, 7, 'W'], [8, 7, 'W'], [0, 6, 'W'], [8, 6, 'W']])
-export const D12 = (fn: (i: number) => Rejilla): Rejilla[] => Array.from({ length: CUADROS }, (_, i) => fn(i))
+export const D12 = (fn: (i: number) => Rejilla): Rejilla[] => Array.from({ length: CUADROS_POR_ESCENA }, (_, i) => fn(i))
 export const estela = (g: Rejilla, copias: [dx: number, color: string][]): Rejilla =>
   copias.reduce((acc, [dx, col]) => encima(acc, teñir(mover(g, dx, 0), col)), vacio())
 export const lluvia = (i: number): Px[] =>
@@ -109,5 +110,5 @@ export type Cuadro = { fase: 'entrada' | 'trabajo'; n: number }
 export const FRAME_MS = 250
 export const cuadroDe = (a: { startedAt: number }, ms: number): Cuadro => {
   const n = Math.floor(Math.max(0, ms - a.startedAt) / FRAME_MS)
-  return n < CUADROS ? { fase: 'entrada', n } : { fase: 'trabajo', n: (n - CUADROS) % CUADROS }
+  return n < CUADROS_POR_ESCENA ? { fase: 'entrada', n } : { fase: 'trabajo', n: (n - CUADROS_POR_ESCENA) % CUADROS_POR_ESCENA }
 }
