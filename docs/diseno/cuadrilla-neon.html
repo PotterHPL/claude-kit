@@ -1,4 +1,6 @@
+<!DOCTYPE html>
 <title>Cuadrilla Neón</title>
+<meta name="claude:search" content="Maqueta de los trajes en pixel art de los agentes de un panel de terminal: cangrejos con disfraces clásicos y cyberpunk. Se cambia el estilo, se simula un fallo y cada sprite se ve en sus cuatro cuadros ampliados. Incluye candidatos para el juez y el rompedor, con un botón para probarlos en el panel.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
@@ -97,11 +99,35 @@ canvas { image-rendering: pixelated; display: block; }
 
 <main>
   <header>
-    <span class="etiqueta">Maqueta · mod de agentes (claude-kit) · v10 · glifos</span>
+    <span class="etiqueta">Maqueta · mod de agentes (claude-kit) · v11 · juez y rompedor</span>
     <h1>Cuadrilla <span class="acento">Neón</span></h1>
-    <p class="cambios"><b>v10:</b> arriba, el servocráneo de 2 líneas dibujado de cuatro formas: medio bloque (hoy), braille, cuadrantes y ASCII.</p>
+    <p class="cambios"><b>v11:</b> arriba, los trajes de <code>juez</code> y <code>rompedor</code>, los dos agentes del paso adversarial que aún no tenían personaje. Elige uno por estilo con «Probar en el panel».</p>
     <p>Así se vería el panel <code>/agents-info</code> en tu terminal. El estilo clásico cambia solo su reparto. El cyberpunk cambia los trajes, la barra y el panel. Lo enciende el mismo <code>/estilo</code>.</p>
   </header>
+
+  <section class="sets" aria-labelledby="s-nuevos">
+    <div>
+      <span class="etiqueta">Nuevo en v11 · juez y rompedor</span>
+      <h2 id="s-nuevos">Dos personajes para el paso adversarial</h2>
+      <p class="nota">El rompedor ataca el cambio y el juez decide qué fallos son reales. Hoy los dos salen como cangrejo sin traje. Cada botón los pone en el panel de la parte 1, en su estilo.</p>
+    </div>
+    <div>
+      <h3>Cyberpunk · juez</h3>
+      <div class="hojas" id="hojas-juez-x"></div>
+    </div>
+    <div>
+      <h3>Cyberpunk · rompedor</h3>
+      <div class="hojas" id="hojas-romp-x"></div>
+    </div>
+    <div>
+      <h3>Clásico · juez</h3>
+      <div class="hojas" id="hojas-juez-c"></div>
+    </div>
+    <div>
+      <h3>Clásico · rompedor</h3>
+      <div class="hojas" id="hojas-romp-c"></div>
+    </div>
+  </section>
 
 
 
@@ -285,7 +311,7 @@ canvas { image-rendering: pixelated; display: block; }
       <div class="term-barra"><i></i><i></i><i></i><span>Claude Code · /agents-info</span></div>
       <div class="term-cuerpo">
         <div class="panel">
-          <div class="panel-cab"><span id="panel-titulo">agentes ×9</span><span id="panel-crew">cuadrilla savvy</span></div>
+          <div class="panel-cab"><span id="panel-titulo">agentes ×11</span><span id="panel-crew">cuadrilla savvy</span></div>
           <div id="agentes"></div>
         </div>
         <div class="barra"><canvas id="barra" width="560" height="30" aria-label="Barra de la tanda"></canvas><span id="barra-pct">43%</span></div>
@@ -346,6 +372,8 @@ canvas { image-rendering: pixelated; display: block; }
     <span class="etiqueta">5 · Lo decidido y lo que falta</span>
     <h2 id="s-decidir">Decisiones</h2>
     <div class="decisiones">
+      <div class="decision"><b>D14</b><div><h3>Traje del <code>juez</code>, uno por estilo</h3><p class="nota">Candidatos en la parte 0.</p></div></div>
+      <div class="decision"><b>D15</b><div><h3>Traje del <code>rompedor</code>, uno por estilo</h3><p class="nota">Candidatos en la parte 0.</p></div></div>
       <div class="decision lista"><b>D1 ✓</b><div><h3>Trajes, barra y panel pasan a cyberpunk</h3><p class="nota">Solo en el estilo cyberpunk. El clásico queda como hoy.</p></div></div>
       <div class="decision lista"><b>D2 ✓</b><div><h3>La cuadrilla <code>obra</code> se borra</h3><p class="nota">El clásico queda con savvy. Los trajes de obra quedan en el historial de git.</p></div></div>
       <div class="decision lista"><b>D3 ✓</b><div><h3>Cyberpunk usa solo la cuadrilla cyber-cangrejo</h3><p class="nota">El set sin cangrejo se descarta, salvo la calavera.</p></div></div>
@@ -553,6 +581,52 @@ const CAND_EXPLORE = [
     rows: ['..SmmmS..', 'SSSSSSSSS', '.ccccccc.', '.ckccckco', 'ccccccccc', '.EEcccEE.'],
     frames: [[], [[8,2,'s']], [[8,3,'y'],[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']], [[8,2,'s'],[3,0,'M'],[4,0,'M'],[5,0,'M']]] },
 ].map(x => ({ ...x, cangrejo: true }));
+/* v11: juez y rompedor. Pinzas en la columna 8; las filas 6 y 7 son las patas. */
+const JUEZ_PAL = { ...PAL, W: '#CFD3D0', D: '#5A3519' };
+const CAND_JUEZ_X = [
+  { id: 'cyber-juez', nombre: 'Juez aristócrata', tipo: 'juez', pal: JUEZ_PAL,
+    ref: ['El aristócrata imperial de Warhammer 40k que pasaste (gola, toga roja y oro, ojo biónico)', ''],
+    que: 'Peluca blanca de rulos, gola de encaje, toga roja con botón de oro y un ojo biónico rojo. Levanta el mazo, golpea (salta una chispa) y el ojo destella.',
+    rows: ['.wWwWwWw.', 'wWwWwWwWw', 'WcccccccW', '.ckcccrS.', 'ccchhhccc', '.RrrZrrR.'],
+    frames: [[[8,2,'d'],[8,3,'D']], [[8,1,'d'],[8,2,'D']], [[8,4,'D'],[8,5,'d'],[8,6,'y']], [[8,2,'d'],[8,3,'D'],[6,3,'w'],[7,3,'r']]], blinks: false },
+].map(x => ({ ...x, cangrejo: true }));
+const CAND_ROMP_X = [
+  { id: 'cyber-maelstrom', nombre: 'Pandillero de ópticos', tipo: 'rompedor', pal: PAL,
+    ref: ['Maelstrom, Cyberpunk 2077', 'https://cyberpunk.fandom.com/wiki/Maelstrom'],
+    que: 'Cráneo con placa de cromo y un racimo de ópticos rojos en cada ojo. Los ópticos laten, levanta el puño de cromo y revienta un bloque de código cian.',
+    rows: ['.........', '..SsSsS..', '.cSrSrSc.', '.rwrcrwr.', 'ccccccccc', '.KKKrKKKn'],
+    frames: [[], [[8,4,'.'],[8,3,'s'],[2,3,'r'],[6,3,'r'],[3,2,'w'],[5,2,'w']], [[8,5,'y'],[8,6,'o'],[1,3,'w'],[3,3,'w'],[5,3,'w'],[7,3,'w']], [[8,5,'.'],[8,6,'N'],[8,7,'n']]], blinks: false },
+  { id: 'cyber-maelstrom-ojo', nombre: 'Ojo central', tipo: 'rompedor', pal: PAL,
+    ref: ['Maelstrom, Cyberpunk 2077', 'https://cyberpunk.fandom.com/wiki/Maelstrom'],
+    que: 'Una sola óptica grande en el centro de la cara, con dos lucecitas a los lados. El iris se cierra, golpea y el ojo se enciende entero.',
+    rows: ['.........', '..SSSSS..', '.cSSrSSc.', '.rcrwrcr.', 'ccccrcccc', '.KKKKKKKn'],
+    frames: [[], [[8,4,'.'],[8,3,'s'],[4,3,'r'],[3,3,'R'],[5,3,'R']], [[3,3,'w'],[5,3,'w'],[4,2,'w'],[4,4,'w'],[8,5,'y'],[8,6,'o']], [[8,5,'.'],[8,6,'N'],[8,7,'n'],[1,3,'w'],[7,3,'w']]], blinks: false },
+].map(x => ({ ...x, cangrejo: true }));
+const CAND_JUEZ_C = [
+  { id: 'savvy-juez', nombre: 'Juez de peluca', tipo: 'juez',
+    que: 'Peluca de rulos, toga negra con alzacuello blanco y mazo. Lo levanta, golpea y mira de reojo. Es el juez que tuvo el revisor, con toga.',
+    rows: ['.wWwWwWw.', 'wWwWwWwWw', 'WcccccccW', '.ckccckc.', 'ccccccccc', '.kkkwkkk.'],
+    frames: [[[8,2,'d'],[8,3,'D']], [[8,1,'d'],[8,2,'D']], [[8,4,'D'],[8,5,'d'],[8,6,'y']], [[8,2,'d'],[8,3,'D'],[2,3,'c'],[3,3,'k'],[6,3,'c'],[7,3,'k']]] },
+  { id: 'savvy-justicia', nombre: 'Justicia ciega', tipo: 'juez',
+    que: 'Corona de laurel, venda en los ojos y espada: juzga sin ver cómo se escribió el cambio. La hoja brilla de la punta al mango y baja con el veredicto.',
+    rows: ['.........', '..lLlLl..', '.ccccccc.', 'wwwwwwww.', 'Wcccccccc', '.eeeeeee.'],
+    frames: [[[8,3,'Y'],[8,2,'W'],[8,1,'W'],[8,0,'w']], [[8,3,'Y'],[8,2,'W'],[8,1,'w'],[8,0,'w']], [[8,3,'Y'],[8,2,'w'],[8,1,'W'],[8,0,'W']], [[8,4,'Y'],[8,5,'W'],[8,6,'w'],[0,4,'.'],[0,5,'W']]], blinks: false },
+].map(x => ({ ...x, pal: SAVVY_PAL, cangrejo: true }));
+const CAND_ROMP_C = [
+  { id: 'savvy-vikingo', nombre: 'Vikingo', tipo: 'rompedor',
+    que: 'Casco con cuernos, barba naranja y hacha. Alza el hacha, la descarga y parte el tronco en dos.',
+    rows: ['w.......w', '.wsssssw.', '.ccccccc.', '.ckccckc.', 'ccooooocc', '.cooooocc'],
+    frames: [[[8,2,'s'],[8,3,'d'],[8,6,'d']], [[8,1,'s'],[8,2,'d'],[8,3,'d'],[8,6,'d']], [[8,4,'d'],[8,5,'s'],[8,6,'y']], [[8,2,'s'],[8,3,'d'],[8,6,'E'],[8,7,'e']]] },
+  { id: 'savvy-boxeador', nombre: 'Boxeador', tipo: 'rompedor',
+    que: 'Protector rojo, guantes y pantaloneta azul. Lanza el gancho, salta una estrella y vuelve a la guardia.',
+    rows: ['.........', '..rrrrr..', '.rcccccr.', '.ckccckc.', 'rcccccccr', '.bbbbbbb.'],
+    frames: [[], [[8,4,'c'],[8,3,'r']], [[8,4,'c'],[8,3,'r'],[8,2,'y']], [[0,4,'c'],[0,3,'r'],[8,4,'c'],[8,3,'r']]] },
+  { id: 'savvy-karateka', nombre: 'Karateka', tipo: 'rompedor',
+    que: 'Cinta en la frente, kimono blanco y cinturón negro. Sube la mano, da el golpe y la tabla se parte.',
+    rows: ['.........', '.wwwrwww.', 'wccccccc.', '.ckccckc.', 'ccccccccc', '.wwwkwww.'],
+    frames: [[[8,5,'e'],[8,6,'e']], [[8,4,'.'],[8,3,'c'],[8,5,'e'],[8,6,'e']], [[8,5,'w'],[8,6,'e']], [[8,5,'.'],[8,6,'E'],[8,7,'e']]] },
+].map(x => ({ ...x, pal: SAVVY_PAL, cangrejo: true }));
+let probarJuezX = CAND_JUEZ_X[0], probarRompX = CAND_ROMP_X[0], probarJuezC = CAND_JUEZ_C[0], probarRompC = CAND_ROMP_C[0];
 let probarFork = CAND_FORK[0], probarExplore = CAND_EXPLORE[0];
 let probarRev = CAND_REV.find(x => x.id === 'savvy-arbitro'), probarGuia = CAND_GUIA.find(x => x.id === 'savvy-farero');
 
@@ -597,15 +671,17 @@ const AGENTES = [
   ['Explore', 'haiku', 'low', 'Buscando archivos · 1 %'],
   ['claude-code-guide', 'haiku', 'low', 'Buscando en la guía · 1 %'],
   ['consejero', 'opus', 'xhigh', 'Voz 2 de 3 · 1 %'],
+  ['rompedor', 'sonnet', 'high', 'Atacando el cambio · papel A'],
+  ['juez', 'opus', 'high', 'Reproduciendo 3 fallos'],
 ];
 let estilo = 'clasico', fallo = false;
 const vivos = [];
 function setActual() {
   if (estilo === 'clasico') {
     const base = SAVVY.map(x => x.tipo === 'revisor' && probarRev ? probarRev : x.tipo === 'claude-code-guide' && probarGuia ? probarGuia : x);
-    return [...base.filter(x => !REPARTO_CLASICO[x.tipo]), ...Object.entries(REPARTO_CLASICO).map(([tipo, t]) => ({ ...t, tipo }))];
+    return [...base.filter(x => !REPARTO_CLASICO[x.tipo]), ...Object.entries(REPARTO_CLASICO).map(([tipo, t]) => ({ ...t, tipo })), probarJuezC, probarRompC];
   }
-  return [...CYBER_CANGREJO, { ...probarFork, tipo: 'fork' }, { ...probarExplore, tipo: 'Explore' }];
+  return [...CYBER_CANGREJO, { ...probarFork, tipo: 'fork' }, { ...probarExplore, tipo: 'Explore' }, probarJuezX, probarRompX];
 }
 function armarPanel() {
   const cont = document.getElementById('agentes');
@@ -726,6 +802,10 @@ function armarHojas(id, set, opciones) {
 }
 armarPanel();
 const fijos = [];
+armarHojas('hojas-juez-x', CAND_JUEZ_X, { probar: x => { probarJuezX = x; }, estilo: 'cyber' });
+armarHojas('hojas-romp-x', CAND_ROMP_X, { probar: x => { probarRompX = x; }, estilo: 'cyber' });
+armarHojas('hojas-juez-c', CAND_JUEZ_C, { probar: x => { probarJuezC = x; } });
+armarHojas('hojas-romp-c', CAND_ROMP_C, { probar: x => { probarRompC = x; } });
 armarHojas('hojas-cangrejo', CYBER_CANGREJO);
 armarHojas('hojas-calavera', [CALAVERA]);
 armarHojas('hojas-rev', [HOY_REV, ...CAND_REV], { probar: x => { probarRev = x.id === HOY_REV.id ? null : x; } });
@@ -735,7 +815,8 @@ armarHojas('hojas-explore', CAND_EXPLORE, { probar: x => { probarExplore = x; },
 function marcarProbados() {
   document.querySelectorAll('[id^="probar-"]').forEach(b => {
     const id = b.id.slice(7);
-    const activo = (probarRev ? probarRev.id : HOY_REV.id) === id || (probarGuia ? probarGuia.id : HOY_GUIA.id) === id || probarFork.id === id || probarExplore.id === id;
+    const activo = (probarRev ? probarRev.id : HOY_REV.id) === id || (probarGuia ? probarGuia.id : HOY_GUIA.id) === id || probarFork.id === id || probarExplore.id === id
+      || [probarJuezX, probarRompX, probarJuezC, probarRompC].some(p => p.id === id);
     b.setAttribute('aria-pressed', activo); b.textContent = activo ? 'En el panel ✓' : 'Probar en el panel';
   });
 }
