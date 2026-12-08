@@ -13,7 +13,7 @@ Tres términos de este plan:
 - **Vs:** la comparación cara a cara de 4 contra 8 cuadros por segundo, con la que JD decide si el cambio sigue.
 
 ## Relevo
-- Avance: 0 de 3 rebanadas aceptadas (0 %). R1 (el vs) en revisión de JD.
+- Avance: 1 de 3 rebanadas aceptadas (33 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22).
 - R1 construida el 2026-12-08: motor a 24 cuadros, reloj de 125 ms, `blit` solo cuando cambia el cuadro, tope de 12
   agentes y los cuadros intermedios de los cuatro del vs. Maqueta v5 con la sección «4 contra 8».
 - Reloj medido antes de dibujar (2026-12-08, sesión aparte con una sonda): `$.clock.every(125)` da 127 ms de media y
@@ -63,7 +63,7 @@ Tres términos de este plan:
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | en revisión |
+| R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
 | R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | pendiente |
 | R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | pendiente |
 
