@@ -39,3 +39,12 @@ test('clásico: el astronauta flota en su escena, no camina', () => {
   for (const g of trabajo) expect(['...c...c.', '.c...c...']).not.toContain(g[7])
   expect(trabajo[3]?.[7]).toBe(trabajo[0]?.[6])
 })
+
+test('clásico: el capitán no levanta el sombrero mientras trabaja (D20)', () => {
+  const trabajo = ESCENAS['savvy-capitan']?.trabajo ?? []
+  expect(trabajo.length).toBe(12)
+  for (const g of trabajo) {
+    expect(g[0]).toBe('..wwwww..')
+    expect(g[1]).toBe('.kkkZkkk.')
+  }
+})

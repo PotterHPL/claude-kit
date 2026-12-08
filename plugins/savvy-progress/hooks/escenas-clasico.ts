@@ -142,16 +142,13 @@ export const TRABAJO_CLASICO: Record<string, Animacion> = {
           poner(k(s, 0), [[4, 5, 'w']]),
         ][i] ?? vacio(),
     ),
-  // Scans with the spyglass, which glints, and salutes by raising the cap.
+  // Scans with the spyglass, which glints, then stands at ease. The cap stays on (D20: raising it read as a flicker).
   'savvy-capitan': s =>
     D12(i => {
       if (i < 2) return k(s, 0)
       if (i < 6) return poner(k(s, 2), i % 2 ? [[8, 2, 'w']] : [])
       if (i < 7) return k(s, 1)
-      if (i < 9) {
-        const g = k(s, 0)
-        return encima(filtrar(g, (_x, y) => y >= 2), mover(filtrar(g, (_x, y) => y < 2), 0, -1))
-      }
+      if (i < 9) return k(s, 0)
       return k(s, [0, 1, 0][i - 9] ?? 0)
     }),
   // Walks, looks through the binoculars and follows a butterfly with his eyes.
