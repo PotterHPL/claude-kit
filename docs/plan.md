@@ -1,206 +1,239 @@
-# Plan: Cuadrilla en escena (cada personaje entra a su manera y trabaja en su escena)
+# Plan: Cuadrilla fluida (las escenas a 8 cuadros por segundo)
 
 Cambio de `plugins/savvy-progress` en el fork `PotterHPL/claude-kit` (rama `conaltura`, marketplace
 `claude-kit-conaltura`). Ficha: `50-conocimiento/proyectos/savvy-progress-conaltura.md` en el repo TI. Regla de mods:
-ADR-0026. Maqueta aprobada: `docs/diseno/cuadrilla-en-escena.html` (v4) · https://claude.ai/artifact/FHLwdtSgYk7C8bKyTTNkwQ.
-Planes anteriores de este repo: `docs/plan-cuadrilla-neon.md` (estilos y cuadrillas), `docs/plan-savvy-progress.md`
+ADR-0026. Maqueta: `docs/diseno/cuadrilla-en-escena.html` (v4 aprobada; la v5 suma el vs) ·
+https://claude.ai/artifact/FHLwdtSgYk7C8bKyTTNkwQ. Planes anteriores de este repo: `docs/plan-cuadrilla-en-escena.md`
+(entradas y escenas de trabajo), `docs/plan-cuadrilla-neon.md` (estilos y cuadrillas), `docs/plan-savvy-progress.md`
 (mascotas) y `docs/plan-avance-rebanadas.md` (barra de avance).
 
-Dos términos de este plan:
-- **Entrada:** la animación de 12 cuadros (3 s) con la que un personaje aparece cuando su agente arranca. Sale una vez.
-- **Escena de trabajo:** la animación de 12 cuadros (3 s) que el personaje repite mientras su agente trabaja. Reemplaza
-  el ciclo de 4 cuadros de hoy.
+Tres términos de este plan:
+- **Cuadro clave:** uno de los 12 dibujos aprobados de cada entrada y de cada escena de trabajo (maqueta v4). No cambia.
+- **Cuadro intermedio:** el dibujo nuevo que va entre dos cuadros clave. Intercalar es dibujarlo.
+- **Vs:** la comparación cara a cara de 4 contra 8 cuadros por segundo, con la que JD decide si el cambio sigue.
 
 ## Relevo
-- Avance: 3 de 3 rebanadas aceptadas (100 %). Plan cerrado el 2026-12-08.
-- Plan aprobado por JD el 2026-12-08. R1 aceptada por JD el 2026-12-08 en su terminal (PR #24, fusionado).
-  R2 aceptada por JD el 2026-12-08 en su terminal (PR #25, fusionado). R3 aceptada el 2026-12-08 con un ajuste
-  (D20, PR #26). No queda nada del alcance; lo que sigue está en «Fuera del alcance».
-- JD, al aceptar R2: «se ve bien, aunque siento que es poco fluido». Los 4 cuadros por segundo son los de la maqueta
-  (12 cuadros en 3 s). Más fluidez pide 8 cuadros por segundo: redibujar las 22 escenas a 24 cuadros. Queda como idea
-  fuera del alcance, no como pendiente.
-- R3: los 22 personajes tienen escena; el juez de copia da 22 de 22 idénticos a la maqueta. `CUADROS` pasó a
-  `CUADROS_POR_ESCENA`. El astronauta y el pirata llevan los 4 cuadros de la maqueta y la paleta `SCENE_MINI_PALETTE`;
-  el pirata ya no parpadea (el parche se queda). Versión `1.4.0-conaltura.1`.
-- R2: los 11 del cyberpunk tienen escena. El juez de copia vive en
-  `docs/diseno/comparar-escenas.ts` (desde la raíz: `bun docs/diseno/comparar-escenas.ts [id,id,...]` → `fallos: 0`).
-  R2 dio 11 de 11 personajes idénticos a la maqueta y R3, 22 de 22. Sirve para el próximo personaje con escena.
-- R1 dejó el motor en `hooks/escenas.ts` (`cuadroDe`, `armarEscenas`, las ayudas de la maqueta) y el enganche en
-  `register.tsx` (`crabFrame`, `miniCrab` con `Cuadro`). Para sumar un traje: su entrada y su trabajo en
-  `escenas-cyber.ts` o `escenas-clasico.ts`; `ESCENAS` lo recoge solo, y `escenas.test.ts` revisa tamaño y paleta.
-- `parpadear` apaga los ojos en las columnas 2 y 6, como la maqueta. Revisado: los 11 trajes que parpadean tienen ahí
-  sus ojos. Un traje nuevo con escena que parpadee tiene que cumplirlo.
-- Mapa de rebanadas: https://claude.ai/artifact/REsvTKtgJn6dV24akNyqBh. Video del plan (195 s), en el repo TI:
-  `60-explicaciones/savvy-progress-conaltura/plan-cuadrilla-en-escena/`.
-- Versión: `1.4.0-conaltura.1` con R3 (antes `1.3.0-conaltura.2`). Con R3, 96 pruebas pasan.
-- Maqueta aprobada: `docs/diseno/cuadrilla-en-escena.html` v4. Es la especificación: las funciones `ENTRADAS` y
-  `TRABAJO` de su `<script>` se portan tal cual. Nada de lo aprobado se recorta.
+- Avance: 1 de 3 rebanadas aceptadas (33 %). R1 (el vs) aceptada por JD el 2026-12-08: el cambio sigue (D22). R2 (el
+  clásico completo) en revisión; su rama sale de la R1, que aún no está fusionada.
+- R2 construida el 2026-12-08: los otros nueve del clásico tienen cuadros intermedios. Los que dibujan algo nuevo, de
+  24: pirata 7, robot 9, superhéroe 8, capitán 0, safari 7, farero 5, mago 8, juez 3, vikingo 6. La maqueta pasa a v6.
+- R1 construida el 2026-12-08: motor a 24 cuadros, reloj de 125 ms, `blit` solo cuando cambia el cuadro, tope de 12
+  agentes y los cuadros intermedios de los cuatro del vs. Maqueta v5 con la sección «4 contra 8».
+- Reloj medido antes de dibujar (2026-12-08, sesión aparte con una sonda): `$.clock.every(125)` da 127 ms de media y
+  pierde 1 tic cada 4 s; pedir cada tic en el siguiente múltiplo de 125 ms (+4 ms) da 8 tics en cada segundo (p50
+  125 ms, p99 130 ms). El mod usa el segundo. El arranque de cada agente se redondea a ese múltiplo, para que sus
+  cuadros cambien al compás del tic. El motor documenta el `blit` hasta 120 por segundo, unos 60 mostrados.
+- `medir-saltos.ts` cuenta 156 de 528 saltos que ganan (no cuenta lo que entra por el borde); por personaje del vs,
+  los intermedios que dibujan algo nuevo: astronauta 2, árbitro 12, motorista 11, blade runner 19 (de 24).
+- Si JD no acepta el vs, el PR de la R1 se cierra sin fusionar, `conaltura` queda como está y el plan termina (D22). La
+  ficha del repo TI anota la decisión.
+- Medición previa (2026-12-08, sobre la maqueta v4, estimada): de 528 saltos entre cuadros clave de las 22 escenas,
+  189 (36 %) ganan con un cuadro intermedio: 44 % en las entradas y 28 % en el trabajo. El resto es de 1 pixel y se
+  repite. Por rebanada: R1, 38; R2, 62; R3, 89. El astronauta gana 2 de 24 (baja de a 1 pixel) y el capitán, 0. La
+  R1 deja el medidor en `docs/diseno/medir-saltos.ts`.
+- Mapa de rebanadas: https://claude.ai/artifact/KtZc2Sg2DrrMJxLbEsndTk. Video del plan (175 s), en el repo TI:
+  `60-explicaciones/savvy-progress-conaltura/plan-cuadrilla-fluida/`.
+- Versión: `1.4.0-conaltura.1`; pasa a `1.5.0-conaltura.1` con la R3.
+- Línea base (2026-12-08): `claude plugin test plugins/savvy-progress` → 96 pasan, 0 fallan.
 
-## Decisiones (JD, 2026-12-07 y 2026-12-08)
-- **D14** · `juez`: juez de peluca en clásico y juez aristócrata en cyberpunk (ya en `conaltura`, PR #23).
-- **D15** · `rompedor`: vikingo en clásico y ojo central en cyberpunk (ya en `conaltura`, PR #23).
-- **D16** · Cyberpunk: el motorista de Neo-Tokio reemplaza al samurái neón en `general-purpose`.
-- **D17** · Cyberpunk: el blade runner reemplaza al cazador de glitches en `revisor`.
-- **D18** · Los 22 personajes de las dos cuadrillas llevan entrada y escena de trabajo, como en la maqueta v4. Con tres
-  ajustes de JD: el vikingo termina con el hacha en alto (sin la boca negra); el brazo ciborg no ilumina la cresta; el
-  camuflaje óptico se vuelve invisible y sus ojos buscan.
-- **D20** · El capitán no levanta el sombrero en su escena de trabajo: el saludo de los cuadros 7 y 8 se leía como
-  un parpadeo del sombrero (JD, al aceptar R3). Cambió también en la maqueta.
-- **D19** · Alcance: solo la terminal. El escritorio y el modo `stage` siguen quietos (puerta del plan, 2026-12-08).
+## Decisiones (JD, 2026-12-08)
+- **D21** · Los dibujos aprobados no cambian. Los 12 cuadros clave de la maqueta v4 quedan en los cuadros pares; entre
+  cada par va un cuadro intermedio.
+- **D22** · Primero un vs, 4 contra 8. Si a JD le gusta, el cambio sigue a los otros 18 personajes. Si no, se conserva
+  lo que hay y no se cambia nada más.
+- Siguen vigentes D16 a D20 (`docs/plan-cuadrilla-en-escena.md`). D19: solo la terminal.
 
 ## Contexto
-- Reloj del mod: `FRAME_MS = 250` y `FRAME_LOOP = 12` (`hooks/register.tsx:894`). Hoy el cuadro sale de
-  `frameAt(ms)`, el mismo para todos los agentes. `miniCrab` (`:1164`) aplica los cambios del cuadro, camina si
-  `walks` no es false y parpadea en el cuadro 11.
-- Dos caminos pintan el cangrejo de la terminal: el redibujo del panel cada 1 s (`:1756`, `frameAt(at)`) y el `blit`
-  cada 250 ms (`:1463`). Tienen que dar el mismo cuadro.
-- `AgentRun` trae `startedAt`, tomado del mismo reloj (`:1565`).
-- El escritorio dibuja la cuadrilla quieta: `COSTUMES[id]` se arma con las filas, sin cuadros, y solo las patas
-  caminan con CSS (`:1129`). El modo `stage` de la terminal usa ese mismo dibujo grande.
-- Frecuencia real de agentes (333): general-purpose 44 %, revisor 33 %, explorador 9 %, ejecutor 5 %, fork 4 %, Plan
-  2 %, Explore 1 %, claude-code-guide 1 %, consejero 1 %. R1 cubre al 77 %.
-- El simulador de pruebas no deja ver los `blit` (ficha, § Notas técnicas): lo animado se prueba sobre funciones puras
-  y sobre el redibujo.
-- Línea base (2026-12-08): `claude plugin test plugins/savvy-progress` → 79 pasan, 0 fallan.
+- Reloj de hoy: `FRAME_MS = 250` (`hooks/escenas.ts:110`); `cuadroDe` da 12 cuadros por fase, en 3 s. El `blit` corre
+  cada 250 ms (`hooks/register.tsx:1516`) y el redibujo, cada 1 s (`:1506`). Los dos piden el cuadro a `crabFrame`
+  (`:1262`).
+- El `blit` repinta en cada tic la mascota de la barra, la ruleta y a cada agente en curso, haya cambio o no
+  (`:1516-1536`).
+- Límites del motor de mods (documentación vigente, 2026-12-08): `$.clock.every` acepta desde 1 ms, sin precisión
+  documentada; `$.ui.blit` no tiene tope documentado. El plan de 2026-10 anotó «hasta 120 por segundo»
+  (`docs/plan-savvy-progress.md:11`), sin fuente vigente. A 8 por segundo, 11 agentes y la barra pedirían unos 100.
+- El parpadeo dura un cuadro de 250 ms: el último del trabajo (`register.tsx:1205`).
+- Lo que no tiene escena anima con `frameAt`, a 250 ms: la ruleta, la mascota de la barra, la calavera, los trajes de
+  nivel y el cangrejo grande del modo `stage`.
+- El juez de copia (`docs/diseno/comparar-escenas.ts`) da 22 de 22 escenas idénticas a la maqueta v4.
+- Frecuencia real de agentes: general-purpose 44 %, revisor 33 %. En el clásico visten de astronauta y árbitro; en el
+  cyberpunk, de motorista y blade runner (`register.tsx:1141-1147`).
+- El estilo activo de JD es el clásico (`~/.claude/estilo-cierre.txt`).
+- Pruebas que leen cuadros por número y cambian cuando su traje pasa a 24: `escenas.test.ts` (motorista y blade runner),
+  `escenas-clasico.test.ts` (astronauta, vikingo) y `escenas-cyber.test.ts` (camuflaje).
 
 ## Rebanadas (plan aprobado por JD el 2026-12-08, `ti-plan`)
 
 | # | Qué verás | Rama | Quién | Depende de | Estado |
 |---|---|---|---|---|---|
-| R1 | El motorista y el blade runner entran y trabajan | `feat/cuadrilla-en-escena-r1` | Claude | — | aceptada (PR #24) |
-| R2 | Los otros nueve del cyberpunk entran y trabajan | `feat/cuadrilla-en-escena-r2` | ejecutor y Claude | R1 | aceptada (PR #25) |
-| R3 | Los once del clásico entran y trabajan | `feat/cuadrilla-en-escena-r3` | ejecutor y Claude | R1 | aceptada (PR #26) |
+| R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
+| R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | en revisión (PR #28) |
+| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | pendiente |
 
 **Archivos compartidos y su dueño.**
-- `hooks/escenas.ts` (el motor de cuadros: tipos y ayudas): R1.
-- `hooks/escenas-cyber.ts`: lo crea R1 con sus dos personajes; R2 suma los nueve que faltan.
-- `hooks/escenas-clasico.ts`: lo crea R1 vacío; R3 lo llena.
-- `hooks/register.tsx`: R1 (motor, trajes nuevos, `CREWS`). R3 toca solo las paletas del clásico. R2 no lo toca.
+- `hooks/escenas.ts` (el motor de cuadros): R1.
+- `hooks/register.tsx`: R1. R2 y R3 no lo tocan: sus cuadros intermedios usan letras que ya tienen color.
+- `hooks/intermedios-clasico.ts`: lo crea R1 con el astronauta y el árbitro; R2 suma los nueve que faltan.
+- `hooks/intermedios-cyber.ts`: lo crea R1 con el motorista y el blade runner; R3 suma los nueve que faltan.
 - `hooks/escenas.test.ts` (pruebas de todo traje con escena): R1.
-- `README.md` del plugin: R1 escribe el mecanismo y la tabla; R2 y R3 suman sus filas, en orden.
-- `.claude-plugin/plugin.json` (versión): R3. Este plan y la maqueta: R1.
+- `docs/diseno/cuadrilla-en-escena.html`: R1 arma el vs y el bloque generado; R2 y R3 solo regeneran el bloque con
+  `exportar-escenas.ts`.
+- `README.md` del plugin: R1. `.claude-plugin/plugin.json` (versión): R3. Este plan: R1.
 
-R2 y R3 son independientes en código: cada una tiene su archivo de escenas. Van en serie, R2 antes que R3, porque las
-dos suman al `README.md` y JD revisa una a la vez.
+R2 y R3 son independientes en código: cada una tiene su archivo de cuadros intermedios. Van en serie, R2 antes que R3,
+porque las dos regeneran el bloque de la maqueta y JD revisa una a la vez. El clásico va primero porque es el estilo
+activo de JD.
 
-### R1 · El motor de escenas, con el motorista y el blade runner
-- **Qué verás:** con `/estilo cyberpunk`, al lanzar un agente general, el motorista de Neo-Tokio entra derrapando, con
-  humo y chispas, y después acelera en su sitio. Un revisor llega caminando bajo la lluvia y mira su aguja, que pasa de
-  verde a rojo. Los demás personajes siguen como hoy.
-- **Qué falta:** la entrada y la escena de los otros 20 personajes (R2 y R3).
+### R1 · El vs: los cuatro que más salen, a 8 cuadros por segundo
+- **Qué verás:** en la maqueta, una sección nueva, «4 contra 8», pone lado a lado al astronauta, al árbitro, al
+  motorista y al blade runner: a la izquierda a 4 cuadros por segundo, como hoy, y a la derecha a 8, con cámara lenta.
+  En tu terminal, con la rama de la R1, esos cuatro entran y trabajan a 8 cuadros por segundo y los otros 18 siguen
+  a 4. El motorista llega deslizando en pasos más cortos, el blade runner camina y la lluvia cae de a 1 pixel, y el
+  árbitro corre más parejo. El astronauta casi no cambia: baja de a 1 pixel (gana 2 de sus 24 saltos). Si te gusta, la
+  aceptas; si no, se cierra sin fusionar.
+- **Qué falta:** los otros 18 personajes (R2 y R3).
 - **Archivos:**
-  - Crea `hooks/escenas.ts`: el tipo `Grid` y las ayudas portadas de la maqueta (`cuadro`, `mover`, `filtrar`, `teñir`,
-    `poner`, `encima`, `disolver`, `contorno`, `polvo`, `mirar`, `estela`, `lluvia`), más `cuadroDe`.
-  - Crea `hooks/escenas-cyber.ts` (entrada y escena de `cyber-motorista` y `cyber-blade-runner`),
-    `hooks/escenas-clasico.ts` (vacío) y `hooks/escenas.test.ts`.
-  - Modifica `hooks/register.tsx`: los dos trajes nuevos con su paleta; `CREWS.cyberpunk`; salen `cyber-samurai` y
-    `cyber-cazador`; `miniCrab` dibuja el cuadro de la escena cuando el traje la tiene; el redibujo y el `blit` piden
-    el cuadro a `cuadroDe`.
-  - Modifica `hooks/crews.test.ts` y `README.md`. Mueve el plan anterior a `docs/plan-cuadrilla-neon.md`.
-  - No toca el escritorio, el modo `stage`, la barra ni su mascota.
+  - Modifica `hooks/escenas.ts`: `ESCENA_MS`, el tipo `Medio`, `intercalar`, `clave`, `armarEscenas` con cuadros
+    intermedios, `cuadroDe` con el largo de la escena y `parpadeaEn`.
+  - Crea `hooks/intermedios-cyber.ts` (motorista y blade runner), `hooks/intermedios-clasico.ts` (astronauta y árbitro)
+    y `hooks/intermedios.test.ts`.
+  - Modifica `hooks/register.tsx`: tic de 125 ms para las escenas, `blit` solo cuando cambia el cuadro, repintado después
+    de cada redibujo, tope de 12 agentes, `crabFrame` y `miniCrab` con el largo de la escena.
+  - Modifica `hooks/escenas.test.ts` y `hooks/escenas-clasico.test.ts` (leen el cuadro clave con `clave`), `README.md` y
+    la maqueta (v5: el vs y el bloque generado).
+  - Crea `docs/diseno/exportar-escenas.ts` (escribe el bloque de la maqueta) y `docs/diseno/medir-saltos.ts` (dice qué
+    saltos de un personaje piden cuadro intermedio). Modifica `docs/diseno/comparar-escenas.ts`.
+  - Mueve el plan anterior a `docs/plan-cuadrilla-en-escena.md`.
+  - No toca `escenas-cyber.ts` ni `escenas-clasico.ts` (los cuadros clave), el escritorio, el modo `stage`, la barra ni
+    su mascota.
 - **Contratos:**
-  - `type Grid = string[]`: 8 filas de 9 letras; `.` es transparente. `type Escena = { entrada: Grid[]; trabajo: Grid[] }`,
-    con 12 cuadros cada una.
-  - `ESCENAS: Record<string, Escena>`, por id de traje. Se arma al cargar el módulo con las funciones de la maqueta v4,
-    copiadas sin cambios de dibujo.
-  - `cuadroDe(a: AgentRun, ms: number)`: con `n = floor(max(0, ms − a.startedAt) / FRAME_MS)`, devuelve
-    `{ fase: 'entrada', n }` si `n < 12`, y si no `{ fase: 'trabajo', n: (n − 12) % 12 }`. El redibujo y el `blit` la
-    usan los dos. Un agente terminado o fallido queda quieto, como hoy.
-  - Un traje con escena no camina encima de ella: las patas son las de cada cuadro. Parpadea en el cuadro 11 del trabajo
-    si `blinks` no es false; en la entrada no parpadea.
-  - Un traje sin escena (detective, ingeniero, chef, piloto, cangrejo sin traje) camina y anima como hoy.
-  - D16: `CREWS.cyberpunk['general-purpose'] = 'cyber-motorista'`. D17: `CREWS.cyberpunk.revisor = 'cyber-blade-runner'`.
-  - Paletas: los colores de la maqueta. El motorista suma `R` y `W` a `CYBER_PALETTE`; el blade runner, `E` y `R`.
+  - `ESCENA_MS = 3000`: cada entrada y cada escena de trabajo dura 3 s, con 12 o con 24 cuadros.
+  - `type Medio = (s: Traje, i: number) => Rejilla | null`: el cuadro intermedio entre el cuadro clave `i` y el
+    siguiente. En la entrada, el siguiente del 11 es el cuadro clave 0 del trabajo; en el trabajo, el 0. `null` repite
+    el cuadro clave.
+  - Cómo se dibuja un cuadro intermedio: lo que viaja 2 pixeles o más queda a medio camino; lo que aparece o se
+    disuelve por partes va por la mitad; un cambio de color pasa por un color de la paleta del traje que quede en medio
+    (la aguja verde pasa por amarillo antes del rojo); en una caminata, las dos patas quedan abajo. Lo demás repite.
+  - `INTERMEDIOS_CYBER` e `INTERMEDIOS_CLASICO: Record<string, { entrada: Medio; trabajo: Medio }>`.
+  - `armarEscenas(costumes, entradas, trabajo, intermedios = {})`: un traje con cuadros intermedios trae 24 cuadros por
+    fase, y su cuadro `2i` es el cuadro clave `i`; sin ellos, 12, como hoy. `clave(cuadros, i)` da el cuadro clave `i`
+    con 12 o con 24.
+  - `cuadroDe(a, ms, cuadros: 12 | 24 = 12, soloClaves = false)`: un cuadro dura `ESCENA_MS / cuadros` (125 ms con 24).
+    Con `soloClaves`, a 24 da solo cuadros pares: 4 por segundo.
+  - `parpadeaEn(n, cuadros)`: el parpadeo sigue durando 250 ms: el cuadro 11 de 12, o el 22 y el 23 de 24.
+  - `register.tsx`: `ESCENA_TIC_MS = 125`. En cada tic, un agente se repinta solo si su cuadro cambió; la ruleta y la
+    mascota de la barra, solo cuando cambia el suyo, que sigue a 250 ms. Cada redibujo (1 s) deja a todos para repintar
+    en el tic siguiente. Con más de `MAX_FLUIDOS = 12` agentes en curso, las escenas pasan a `soloClaves`. Es un resguardo:
+    el motor no documenta cuántos `blit` por segundo aguanta la terminal.
+  - Maqueta v5: `bun docs/diseno/exportar-escenas.ts` escribe los cuadros intermedios entre dos marcas de la maqueta. El
+    vs muestra a cada traje que los tiene. Lo de la v4 queda igual.
 - **Escenarios:** ninguno (no hay regla delicada).
 - **Pruebas:**
-  - `hooks/escenas.test.ts`: `cada traje con escena trae 12 cuadros de entrada y 12 de trabajo, de 9 × 8`;
-    `cada letra de cada cuadro tiene color en la paleta de su traje`;
-    `cuadroDe: a los 0 s empieza la entrada, a los 3 s empieza el trabajo y da la vuelta cada 3 s`;
-    `cuadroDe: un agente que corre hace más de 3 s no repite la entrada`.
-  - `hooks/crews.test.ts`: `cyberpunk: general-purpose viste de motorista y revisor de blade runner`;
-    `terminal: un agente recién lanzado dibuja su entrada, y a los 3 s su escena`;
-    `un traje sin escena camina como hoy`.
-  - Terminado: `claude plugin test plugins/savvy-progress` → 0 fallan (unas 86 pasan);
-    `claude plugin validate plugins/savvy-progress` → pasa, y sus líneas `error TS` son solo las 3 de `isCollapsed`.
+  - `hooks/escenas.test.ts`:
+    - `cada traje con escena trae 12 o 24 cuadros por fase, de 9 × 8` (reemplaza la de 12);
+    - `a 24 cuadros, los cuadros pares son los 12 aprobados`;
+    - `cuadroDe a 24 cuadros: uno cada 125 ms, y cada fase sigue durando 3 s`;
+    - `cuadroDe con soloClaves: a 24 cuadros da solo cuadros pares`;
+    - `el parpadeo dura 250 ms con 12 y con 24 cuadros`.
+  - `hooks/intermedios.test.ts`:
+    - `los cuatro del vs tienen 24 cuadros: astronauta, árbitro, motorista y blade runner`;
+    - `el motorista entra deslizando de a 1 o 2 pixeles, no de a 3`;
+    - `el blade runner entra de a 1 pixel y la lluvia cae de a 1 pixel por cuadro`;
+    - `el árbitro entra corriendo sin pasos de más de 1 pixel`.
+  - Juez: `bun docs/diseno/comparar-escenas.ts` → `fallos: 0` (los cuadros pares son los de la v4, y el bloque de la
+    maqueta coincide con el mod).
+  - Terminado: `claude plugin test plugins/savvy-progress` → 0 fallan (unas 104 pasan);
+    `claude plugin validate plugins/savvy-progress` → sus líneas `error TS` son solo las 3 de `isCollapsed`.
 - **Riesgos:**
-  - Que el redibujo (cada 1 s) y el `blit` (cada 250 ms) pinten cuadros distintos y la animación dé tirones. Se evita
-    con una sola función, `cuadroDe`, y se mira en la primera hora, en la terminal de JD, con 3 agentes.
-  - Que la caché de celdas (`cellCache`) devuelva cuadros viejos: su clave lleva la fase y el número de cuadro.
+  - Que el reloj de 125 ms no dé 8 tics parejos: `$.clock.every` acepta desde 1 ms, pero su precisión no está
+    documentada. Es lo primero que se mide, antes de dibujar: si no da 8 tics por segundo parejos, se para y se vuelve a
+    `ti-plan`.
+  - Que la terminal no aguante el doble de repintados: el motor no documenta un tope para `blit`. Con el `blit` solo
+    cuando cambia el cuadro, un agente pide unos 5 por segundo, porque buena parte de los cuadros intermedios repiten.
+    Con más de 12 agentes, 4 por segundo. Se mira en el vs: JD lanza los 11 tipos, uno cada 5 s, y busca tirones.
+  - Que el redibujo de cada segundo pinte un cuadro viejo después de un `blit` nuevo: un salto atrás, una vez por
+    segundo. El repintado del tic siguiente lo corrige en 125 ms. Se mira en el vs, siguiendo a un personaje 10 s.
+  - Que la terminal no muestre 8 cuadros por segundo parejos. Lo dice el vs: si no se ve más suave, JD no la acepta y no
+    cambia nada.
   - Si el motor falla dos veces, se para y se vuelve a `ti-plan`.
-- **Rama y PR:** `feat/cuadrilla-en-escena-r1` → PR a `conaltura`. Lleva este plan y la maqueta en `docs/diseno/`.
-- **Quién:** Claude.
-- **Revisión:** `ti-revisar`. Portar las ayudas de la maqueta es mecánico; el motor (`cuadroDe`, `miniCrab`, el
-  redibujo y el `blit`) no.
+- **Rama y PR:** `feat/cuadrilla-fluida-r1` → PR a `conaltura`. Lleva este plan. Si JD no acepta el vs, el PR se cierra
+  sin fusionar.
+- **Quién:** Claude: los cuadros intermedios son dibujo.
+- **Revisión:** `ti-revisar`. El motor (`cuadroDe`, el tic, el `blit` solo con cambio y el tope) va con cuidado: un
+  error ahí congela o hace temblar a todos los personajes.
 - **Adversarial:** no. Es animación: no toca login, permisos, secretos, dinero, fechas ni cálculos de negocio.
 
-### R2 · Los otros nueve del cyberpunk
-- **Qué verás:** con `/estilo cyberpunk`, los 11 personajes entran y trabajan con su escena, como en la maqueta. El
-  camuflaje óptico se vuelve invisible y sus ojos se mueven buscando. El brazo ciborg golpea tres veces sin iluminar la
-  cresta. El juez aristócrata enciende su ojo en la oscuridad.
-- **Qué falta:** el estilo clásico (R3).
-- **Archivos:** modifica `hooks/escenas-cyber.ts` (entrada y escena de `cyber-netrunner`, `cyber-brazo`, `cyber-cromo`,
-  `cyber-fixer`, `cyber-camuflaje`, `cyber-guia`, `cyber-oraculo`, `cyber-juez` y `cyber-maelstrom-ojo`) y
-  `README.md` (tabla del cyberpunk). Crea `hooks/escenas-cyber.test.ts`. No toca `register.tsx`: las paletas del
-  cyberpunk ya traen todas las letras.
-- **Contratos:** los de R1. Los cuadros son los de la maqueta v4, sin recortes.
+### R2 · Los otros nueve del clásico, a 8 cuadros por segundo
+- **Qué verás:** con `/estilo clásico`, los 11 personajes se mueven a 8 cuadros por segundo. El juez de peluca entra
+  caminando de a 1 pixel, el vikingo cae de su salto en pasos más cortos y el mago se materializa en más pasos. La
+  escena de trabajo del robot, la del capitán y la del vikingo se ven igual: sus cambios son de 1 pixel. En la maqueta,
+  el vs suma a los nueve.
+- **Qué falta:** los otros nueve del cyberpunk (R3).
+- **Archivos:** modifica `hooks/intermedios-clasico.ts` (los cuadros intermedios de `explore`, `savvy-robot`,
+  `savvy-heroe`, `savvy-capitan`, `savvy-safari`, `savvy-farero`, `savvy-mago`, `savvy-juez` y `savvy-vikingo`),
+  `hooks/escenas-clasico.test.ts` (la prueba del vikingo lee el cuadro clave) y la maqueta (regenera el bloque). No toca
+  `register.tsx` ni `escenas-clasico.ts`.
+- **Contratos:** los de R1.
 - **Escenarios:** ninguno.
-- **Pruebas:** `cyberpunk: los 11 trajes tienen entrada y escena`;
-  `cyberpunk: el camuflaje se vuelve invisible en su escena (solo quedan los ojos)`;
-  `cyberpunk: el brazo no ilumina la cresta`. Terminado: los dos comandos de R1 → 0 fallan.
-- **Riesgos:** un error de copia que cambie un cuadro. La prueba de paletas atrapa una letra sin color; lo demás se ve
-  en la vista previa, junto a la maqueta.
-- **Rama y PR:** `feat/cuadrilla-en-escena-r2` → PR a `conaltura`.
-- **Quién:** el agente `ejecutor` copia, con la lista cerrada de archivos y la maqueta como especificación. Claude
-  revisa y abre el PR.
+- **Pruebas:** `clásico: los 11 trajes tienen 24 cuadros por fase`;
+  `clásico: el juez de peluca entra sin pasos de más de 1 pixel`;
+  `clásico: el capitán sigue sin levantar el sombrero en los 24 cuadros (D20)`. Terminado: los dos comandos de R1 → 0
+  fallan, y el juez → `fallos: 0`.
+- **Riesgos:** un cuadro intermedio que toque lo aprobado. La prueba de cuadros pares y el juez lo atrapan; lo demás se
+  ve en el vs.
+- **Rama y PR:** `feat/cuadrilla-fluida-r2` → PR a `conaltura`.
+- **Quién:** Claude. `medir-saltos.ts` lista los saltos de cada personaje que piden cuadro intermedio.
 - **Revisión:** `ti-revisar`.
-- **Adversarial:** no. Es copia de dibujos.
+- **Adversarial:** no. Es dibujo.
 
-### R3 · Los once del clásico
-- **Qué verás:** con `/estilo clásico`, los 11 personajes entran y trabajan con su escena. El astronauta baja con el
-  propulsor encendido, el árbitro entra corriendo, el mago se teletransporta y el vikingo cae de un salto y termina con
-  el hacha en alto.
+### R3 · Los otros nueve del cyberpunk, a 8 cuadros por segundo
+- **Qué verás:** con `/estilo cyberpunk`, los 11 personajes se mueven a 8 cuadros por segundo. El brazo ciborg cae en
+  pasos más cortos, la lluvia de código del netrunner baja de a 1 pixel y la guía de neón se materializa en más pasos.
+  La escena de trabajo del fixer, la de la guía y la del ojo central se ven casi igual. El mod pasa a la versión 1.5.0.
 - **Qué falta:** nada del alcance.
-- **Archivos:** modifica `hooks/escenas-clasico.ts` (los 11), `hooks/register.tsx` (solo paletas: `SAVVY_PALETTE` suma
-  `G`, `g` y `P`; el astronauta y el pirata llevan una paleta propia sobre `MINI_PALETTE`, con `o`, `W`, `E` y `e`),
-  `README.md` (párrafo del clásico) y `.claude-plugin/plugin.json` (versión `1.4.0-conaltura.1`). Crea
-  `hooks/escenas-clasico.test.ts`.
-- **Contratos:** los de R1. La escena va con el traje: donde salga el astronauta, también en un agente de nivel fable
-  fuera de la cuadrilla, entra y trabaja igual.
+- **Archivos:** modifica `hooks/intermedios-cyber.ts` (los cuadros intermedios de `cyber-netrunner`, `cyber-brazo`,
+  `cyber-cromo`, `cyber-fixer`, `cyber-camuflaje`, `cyber-guia`, `cyber-oraculo`, `cyber-juez` y
+  `cyber-maelstrom-ojo`), `hooks/escenas-cyber.test.ts` (la prueba del camuflaje lee el cuadro clave), la maqueta
+  (regenera el bloque) y `.claude-plugin/plugin.json` (`1.5.0-conaltura.1`). No toca `register.tsx` ni
+  `escenas-cyber.ts`.
+- **Contratos:** los de R1.
 - **Escenarios:** ninguno.
-- **Pruebas:** `clásico: los 11 trajes tienen entrada y escena`;
-  `clásico: el vikingo termina con el hacha en alto, sin negro en la cara`;
-  `clásico: el astronauta flota en su escena, no camina`. Terminado: los dos comandos → 0 fallan.
-- **Riesgos:** la letra `b` es café en `MINI_PALETTE` y azul en la maqueta. El astronauta y el pirata usan su paleta
-  propia, y se comparan con la maqueta en la vista previa.
-- **Rama y PR:** `feat/cuadrilla-en-escena-r3` → PR a `conaltura`.
-- **Quién:** el agente `ejecutor` copia; Claude revisa, sube la versión y abre el PR.
+- **Pruebas:** `cyberpunk: los 11 trajes tienen 24 cuadros por fase`;
+  `cyberpunk: el brazo cae de a 1 o 2 pixeles por cuadro`;
+  `cyberpunk: el camuflaje sigue invisible también en sus cuadros intermedios (D18)`. Terminado: los dos comandos de R1
+  → 0 fallan, y el juez → `fallos: 0`.
+- **Riesgos:** los de R2.
+- **Rama y PR:** `feat/cuadrilla-fluida-r3` → PR a `conaltura`.
+- **Quién:** Claude.
 - **Revisión:** `ti-revisar`.
-- **Adversarial:** no. Es copia de dibujos.
+- **Adversarial:** no. Es dibujo.
 
 ## Requisitos
 | Requisito | Rebanada |
 |---|---|
-| Entrada de 12 cuadros cuando arranca cada agente | R1 (motor y 2 personajes), R2 (9), R3 (11) |
-| Escena de trabajo de 12 cuadros, en lugar del ciclo de 4 | R1, R2, R3 |
-| D16: motorista en `general-purpose` | R1 |
-| D17: blade runner en `revisor` | R1 |
-| Un agente que ya corría no repite la entrada | R1 |
-| Los trajes sin escena siguen como hoy | R1 |
-| D18: el brazo no ilumina la cresta; el camuflaje se vuelve invisible | R2 |
-| D18: el vikingo alza el hacha al final | R3 |
+| Las escenas de la terminal a 8 cuadros por segundo | R1 (motor y 4), R2 (9), R3 (9) |
+| D21: los cuadros clave no cambian (cuadros pares) | R1, R2, R3 (prueba de cuadros pares y juez) |
+| D22: el vs antes de seguir; si no gusta, no cambia nada | R1 (puerta) |
+| Cada fase sigue durando 3 s y el parpadeo, 250 ms | R1 |
+| Sin cargar la terminal: solo se repinta lo que cambia; con más de 12 agentes, 4 por segundo | R1 |
+| Lo que no tiene escena sigue a 4 por segundo (barra, calavera, trajes de nivel) | R1 |
+| D18 y D20 siguen en pie a 24 cuadros (camuflaje, capitán) | R2, R3 |
 
 ## Fuera del alcance
-- **El escritorio y el modo `stage`:** siguen con la cuadrilla quieta y las patas que caminan. Sumarlos sería una
-  rebanada más: animar los cuadros con CSS y calcular la entrada en cada redibujo de 1 s.
-- **La mascota de la barra** (mago o calavera, opción `bandMascot`) sigue como hoy.
-- **Más fluidez** (pedido de JD al aceptar R2): pasar de 4 a 8 cuadros por segundo. Cuesta redibujar las 22 escenas
-  a 24 cuadros cada una y volver a aprobarlas en una maqueta nueva.
+- **El escritorio y el modo `stage`:** siguen con la cuadrilla quieta (D19).
+- **La mascota de la barra** y la ruleta siguen a 4 cuadros por segundo.
+- **Redibujar los cuadros clave** o darles otro ritmo (D21).
+- **Lo de 1 pixel:** un brillo, un parpadeo o un paso de 1 pixel no tiene cuadro intermedio. Suavizarlo pediría
+  personajes más grandes que 9 × 8.
 
 ## Plan de pruebas
 - En cada rebanada: `claude plugin test plugins/savvy-progress` → 0 fallan. `claude plugin validate
-  plugins/savvy-progress` → hay que leer sus líneas `error TS`: solo quedan las 3 de `isCollapsed`.
-- Vista previa: JD corre `/reload-plugins` con la rama de la rebanada, lanza un par de agentes en el estilo de la
-  rebanada y mira la entrada y unos segundos de trabajo, junto a la maqueta.
-- Pre-mortem: si R1 tarda tres días, es por los dos relojes (redibujo y `blit`) o por probar lo animado sin ver los
-  `blit`. Por eso `cuadroDe` es pura y se prueba primero. Si R2 o R3 tardan, es por errores de copia: la prueba de
-  paletas y la vista previa los atrapan.
+  plugins/savvy-progress` → hay que leer sus líneas `error TS`: solo quedan las 3 de `isCollapsed`. Y
+  `bun docs/diseno/comparar-escenas.ts` → `fallos: 0`.
+- Vista previa: la maqueta (sección «4 contra 8», con cámara lenta) y la terminal de JD: `/reload-plugins` con la rama
+  de la rebanada y los 11 tipos de agente, uno cada 5 s. Para ver el de hoy junto al nuevo: `git switch conaltura` y
+  `/reload-plugins`.
+- Pre-mortem: si R1 tarda tres días, es por el reloj de 125 ms, por la carga de repintados o por el salto del redibujo
+  de cada segundo. Por eso el reloj se prueba primero y `cuadroDe` es pura. Si R2 o R3 tardan, es por dibujar a mano
+  sus cuadros intermedios (unos 62 y 89): `medir-saltos.ts` dice cuáles son, el resto repite, y casi todos salen de
+  las mismas ayudas de los cuadros clave (`mover`, `disolver`, `poner`) con la mitad del paso.

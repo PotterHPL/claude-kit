@@ -4,10 +4,12 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { AgentRun, Flow, Panel, Phase, PlannedTask } from '../types'
 import { DEFAULT_COLOR, fade, mirror, paint, textCells, toCells } from './raster'
 import type { Cells, Shift } from './raster'
-import { armarEscenas, cuadroDe, FRAME_MS, parpadear } from './escenas'
+import { armarEscenas, cuadroDe, FRAME_MS, parpadear, parpadeaEn } from './escenas'
 import type { Cuadro, Escena } from './escenas'
 import { ENTRADAS_CLASICO, TRABAJO_CLASICO } from './escenas-clasico'
 import { ENTRADAS_CYBER, TRABAJO_CYBER } from './escenas-cyber'
+import { INTERMEDIOS_CLASICO } from './intermedios-clasico'
+import { INTERMEDIOS_CYBER } from './intermedios-cyber'
 
 const flow = atom({ plugin: 'savvy-progress', key: 'flow' } as const, null)
 const agents = atom({ plugin: 'savvy-progress', key: 'agents' } as const, [])
@@ -897,6 +899,14 @@ const ROW_TEXT_MIN = 24
 // a crab that blinks does so on the last of the 12. FRAME_MS comes from the scenes engine (./escenas).
 const FRAME_LOOP = 12
 const frameAt = (ms: number): number => Math.floor(ms / FRAME_MS) % FRAME_LOOP
+// The scenes' tick («Cuadrilla fluida»): 8 a second, for the 24-frame scenes. Each tick asks for the
+// next one at the next multiple of ESCENA_TIC_MS (plus TIC_MARGEN_MS), not every ESCENA_TIC_MS: a
+// period of 125 ms drifts to about 127 and loses a frame every few seconds (measured 2026-12-08).
+const ESCENA_TIC_MS = 125
+const TIC_MARGEN_MS = 4
+// What each blit key shows now, so a tick repaints only what changed. A redraw empties it: the
+// next tick repaints everything once, over whatever frame the redraw drew.
+const pintado = new Map<string, string>()
 
 // The full crab's walk: the leg pairs lift in turn. No bob: one pixel of bob in
 // half-block cells reads as a jump.
@@ -934,7 +944,8 @@ const MINI_BODY = ['.ccccccc.', '.ckccckc.', 'ccccccccc', '.ccccccc.']
 const MINI_LEGS = '.c.c.c.c.'
 const MINI_LIFTED = ['...c...c.', '.c...c...']
 
-const MINI_COSTUMES: Record<string, MiniCostume> = {
+// Exported for the tests.
+export const MINI_COSTUMES: Record<string, MiniCostume> = {
   other: { rows: [...MINI_HATLESS, ...MINI_BODY] },
   // Astronaut: the dome around the body, the antenna; floats, the star blinks.
   fable: {
@@ -1119,11 +1130,12 @@ const CYBER_CREW: Record<string, MiniCostume> = {
 Object.assign(MINI_COSTUMES, CYBER_CREW)
 
 // The costumes that enter and work in a scene («Cuadrilla en escena»), by id: twelve frames of
-// entry and twelve of work each, built once here. Only the terminal's mini crab plays them; the
-// desktop and the stage keep the still crew. Exported for the tests.
+// entry and twelve of work each, or 24 for a costume with in-between frames («Cuadrilla fluida»),
+// built once here. Only the terminal's mini crab plays them; the desktop and the stage keep the
+// still crew. Exported for the tests.
 export const ESCENAS: Record<string, Escena> = {
-  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CYBER, TRABAJO_CYBER),
-  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CLASICO, TRABAJO_CLASICO),
+  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CYBER, TRABAJO_CYBER, INTERMEDIOS_CYBER),
+  ...armarEscenas(MINI_COSTUMES, ENTRADAS_CLASICO, TRABAJO_CLASICO, INTERMEDIOS_CLASICO),
 }
 // The palette each costume draws with, the same miniCrab uses. Exported for the tests.
 export const paletaDe = (costume: string): Record<string, string> =>
@@ -1194,7 +1206,7 @@ const blink = (rows: string[][]): void => {
 const SWEAT: [x: number, y: number, ch: string] = [8, 2, '~']
 
 // `frame` a scene frame (Cuadro) draws that frame of the costume's scene as it is: its legs are
-// the frame's own, and it blinks only on the last frame of the work scene.
+// the frame's own, and it blinks only in the work scene's last 250 ms (parpadeaEn).
 const miniCrab = (f: Fill, costume: string, frame: number | Cuadro | null, isFailed = false): void => {
   const c = MINI_COSTUMES[costume] ?? MINI_COSTUMES.other ?? { rows: [] }
   const palette = { ...(c.palette ?? MINI_PALETTE), '~': '#9CC3F5' }
@@ -1202,7 +1214,7 @@ const miniCrab = (f: Fill, costume: string, frame: number | Cuadro | null, isFai
   if (frame !== null && typeof frame === 'object') {
     const g = escena?.[frame.fase][frame.n]
     if (g) {
-      const blinks = frame.fase === 'trabajo' && frame.n === FRAME_LOOP - 1 && c.blinks !== false
+      const blinks = frame.fase === 'trabajo' && parpadeaEn(frame.n, escena?.trabajo.length) && c.blinks !== false
       stamp(f, 0, 0, blinks ? parpadear(g) : g, palette)
       return
     }
@@ -1257,10 +1269,17 @@ const crabCells = (costume: string, frame: number | Cuadro | null, isMini: boole
 const crabKey = (a: AgentRun): string => `crab-${a.id}`
 
 // The frame a running agent's crab shows `ms` into the clock. A mini crab whose costume has a scene
-// plays it from the agent's start (cuadroDe); any other crab follows the shared clock, as before.
-// The redraw and the blit both ask here, so they paint the same frame.
-const crabFrame = (a: AgentRun, costume: string, isMini: boolean, ms: number): number | Cuadro =>
-  isMini && ESCENAS[costume] ? cuadroDe(a, ms) : frameAt(ms)
+// plays it from the agent's start (cuadroDe), with its scene's frames (12 or 24); any other crab
+// follows the shared clock, as before. The redraw and the blit both ask here, so they paint the same
+// frame. The start is rounded down to the scene tick, so every scene's frames change on the tick's
+// beat. With more than MAX_FLUIDOS agents running, a 24-frame scene keeps to its key frames.
+const MAX_FLUIDOS = 12
+const crabFrame = (a: AgentRun, costume: string, isMini: boolean, ms: number, running = 0): number | Cuadro => {
+  const escena = ESCENAS[costume]
+  if (!isMini || !escena) return frameAt(ms)
+  const startedAt = a.startedAt - (((a.startedAt % ESCENA_TIC_MS) + ESCENA_TIC_MS) % ESCENA_TIC_MS)
+  return cuadroDe({ startedAt }, ms, escena.trabajo.length, running > MAX_FLUIDOS)
+}
 
 const statusMark = (x: number, y: number, status: string, color: string): string => {
   if (status === 'running') return `<circle class="live" cx="${x}" cy="${y}" r="3.5" fill="${color}"/>`
@@ -1511,30 +1530,43 @@ export const register: Register = (on, options) => {
         await update($, now, () => at)
       })()
     })
-    // Walks the running agents' terminal crabs: each frame blitted into its Raster,
-    // no redraw. Where none is mounted (the desktop, a closed panel) the blit is denied.
-    $.clock.every(FRAME_MS, () => {
-      void (async () => {
-        const ms = await $.clock.now()
+    // Walks the running agents' terminal crabs: each frame blitted into its Raster, no redraw, and
+    // only when its frame changed. The band's mascot and spinner keep their 250 ms frames. Where none
+    // is mounted (the desktop, a closed panel) the blit is denied.
+    const blitSiCambia = async (requestId: string, key: string, id: string, cells: () => Cells['cells']): Promise<void> => {
+      if (pintado.get(key) === id) return
+      const r = await $.ui.blit({ requestId, key, cells: cells() }).catch(() => undefined)
+      if (r && !r.deny) pintado.set(key, id)
+    }
+    const tic = async (): Promise<void> => {
+      let ms = 0
+      try {
+        ms = await $.clock.now()
         // The band's mascot moves all the time it shows, agents running or not.
-        if (mascotShown && bandRequestId)
-          await $.ui.blit({ requestId: bandRequestId, key: BAND_MASCOT_KEY, cells: mascotCells(frameAt(ms)).cells }).catch(() => undefined)
+        if (mascotShown && bandRequestId) {
+          const f = frameAt(ms)
+          await blitSiCambia(bandRequestId, BAND_MASCOT_KEY, `${f}`, () => mascotCells(f).cells)
+        }
         const list = await read($, agents)
         const running = list.filter(a => a.status === 'running')
         if (!running.length) return
         if (bandRequestId) {
-          const { cells } = spinnerCells(Math.floor(ms / FRAME_MS) % SPIN_PATH.length)
-          await $.ui.blit({ requestId: bandRequestId, key: BAND_SPIN_KEY, cells }).catch(() => undefined)
+          const paso = Math.floor(ms / FRAME_MS) % SPIN_PATH.length
+          await blitSiCambia(bandRequestId, BAND_SPIN_KEY, `${paso}`, () => spinnerCells(paso).cells)
         }
         if (crabMode === 'off') return
         const isMini = crabMode === 'row'
         for (const a of running) {
           const costume = runCostume(a)
-          const { cells } = crabCells(costume, crabFrame(a, costume, isMini, ms), isMini)
-          await $.ui.blit({ requestId: PANE, key: crabKey(a), cells }).catch(() => undefined)
+          const frame = crabFrame(a, costume, isMini, ms, running.length)
+          const id = `${costume}|${typeof frame === 'object' ? `${frame.fase}${frame.n}` : frame}|${isMini}`
+          await blitSiCambia(PANE, crabKey(a), id, () => crabCells(costume, frame, isMini).cells)
         }
-      })()
-    })
+      } finally {
+        $.clock.after(ESCENA_TIC_MS - (ms % ESCENA_TIC_MS) + TIC_MARGEN_MS, () => void tic().catch(() => undefined))
+      }
+    }
+    void tic().catch(() => undefined)
     return started
   })
 
@@ -1712,6 +1744,7 @@ export const register: Register = (on, options) => {
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+    pintado.clear()
     const s = tr()
     const ui = $.ui.resolve(e)
     const { Box, Text, Button } = ui
@@ -1810,7 +1843,7 @@ export const register: Register = (on, options) => {
     const crabOf = (a: AgentRun, size: typeof ROW_CRAB) => {
       const costume = drawnCostume(a)
       const isMini = size === ROW_CRAB
-      const frame = a.status === 'running' ? crabFrame(a, costume, isMini, at) : null
+      const frame = a.status === 'running' ? crabFrame(a, costume, isMini, at, running.length) : null
       return (
         Raster && (
           <Raster
@@ -1979,6 +2012,7 @@ export const register: Register = (on, options) => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    pintado.clear()
     const reported = await read($, flow)
     const list = await read($, agents)
     // With no savvy flow, `band: any` draws the running batch of agents instead.
