@@ -926,6 +926,9 @@ const MINI_PALETTE: Record<string, string> = {
   b: '#7A4A26', B: '#5A3519', l: '#A9D6F5', s: '#8E929A', P: '#4A4A48', Z: '#F5C542',
   p: TIER_COLOR.fable ?? '#7F77DD', r: TIER_COLOR.light ?? '#1D9E75', u: TIER_COLOR.medium ?? '#378ADD', a: TIER_COLOR.careful ?? '#BA7517',
 }
+// The astronaut and the pirate in their scenes: the shared palette plus the flame, the dust and the sand
+// of «Cuadrilla en escena». `b` stays brown here (the mock-up's blue `b` is not used by these two).
+const SCENE_MINI_PALETTE: Record<string, string> = { ...MINI_PALETTE, o: '#F08A24', W: '#CFD3D0', E: '#B89B62', e: '#D9C08C' }
 const MINI_HATLESS = ['.........', '.........']
 const MINI_BODY = ['.ccccccc.', '.ckccckc.', 'ccccccccc', '.ccccccc.']
 const MINI_LEGS = '.c.c.c.c.'
@@ -934,7 +937,12 @@ const MINI_LIFTED = ['...c...c.', '.c...c...']
 const MINI_COSTUMES: Record<string, MiniCostume> = {
   other: { rows: [...MINI_HATLESS, ...MINI_BODY] },
   // Astronaut: the dome around the body, the antenna; floats, the star blinks.
-  fable: { rows: ['....p...Z', '.GGGGGGG.', 'GcccccccG', 'GckccckcG', 'ccccccccc', 'GccppcccG'], frames: [[], [[8, 0, '.']]], walks: false },
+  fable: {
+    rows: ['....p...Z', '.GGGGGGG.', 'GcccccccG', 'GckccckcG', 'ccccccccc', 'GccppcccG'],
+    frames: [[], [[8, 0, '.']], [], [[8, 0, '.']]],
+    walks: false,
+    palette: SCENE_MINI_PALETTE,
+  },
   // Detective: deerstalker; the magnifier glints.
   heavy: { rows: ['..bbbbb.s', '.BBBBBBBl', '.ccccccc.', '.ckccckc.', 'ccccccccb', '.ccccccc.'], frames: [[], [[8, 1, 'w']]] },
   // Engineer: hard hat; the wrench turns.
@@ -944,7 +952,13 @@ const MINI_COSTUMES: Record<string, MiniCostume> = {
   // Racer: helmet and visor; the flag flutters.
   light: { rows: ['..rrwrr.w', '.rrrwrrrs', '.ccccccc.', '.kkkkkkk.', 'ccccccccs', '.ccccccc.'], frames: [[], [[8, 0, 'K']]] },
   // Pirate: tricorn, band and eyepatch; the cutlass rises.
-  explore: { rows: ['.K.KKK.K.', '.KKKKKKK.', '.ZZZZZZZ.', '.ckcckkc.', 'ccccccccs', '.ccccccc.'], frames: [[], [[8, 4, 'c'], [8, 3, 's']]] },
+  // The eyepatch stays: the pirate does not blink (as approved in docs/diseno/cuadrilla-en-escena.html).
+  explore: {
+    rows: ['.K.KKK.K.', '.KKKKKKK.', '.ZZZZZZZ.', '.ckcckkc.', 'ccccccccs', '.ccccccc.'],
+    frames: [[], [[8, 4, 'c'], [8, 3, 's']], [], [[8, 4, 'c'], [8, 3, 's']]],
+    blinks: false,
+    palette: SCENE_MINI_PALETTE,
+  },
 }
 
 // The savvy crew (fork only): the same agent types dressed in the line of the author's
@@ -954,6 +968,8 @@ const SAVVY_PALETTE: Record<string, string> = {
   o: '#F08A24', O: '#C46A12', l: '#A1D81A', L: '#DBFF69', t: '#1B7489', T: '#125160',
   b: '#2F6FD0', B: '#9CC3F5', y: '#F5C542', Z: '#F5C542', r: '#E5483F', R: '#A6322C', m: '#FF795A', M: '#C9563C', p: '#B382FF',
   e: '#D9C08C', E: '#B89B62', Y: '#C99A1E',
+  // «Cuadrilla en escena»: the safari's bush, the robot's green antenna, the safari's shadow.
+  G: '#16872E', g: '#39FF14', P: '#4E1D80',
 }
 const SAVVY_CREW: Record<string, MiniCostume> = {
   // Safari explorer (explorador): pith helmet, binoculars; looks out, they glint, looks back.

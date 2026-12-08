@@ -71,9 +71,11 @@ test('un valor desconocido en el archivo cuenta como clásico', async ($, on) =>
   const d = disco('clasico')
   const reloj = await arranca($, on, d)
   const ui = await spawnAll($, on, ['revisor'])
+  // The referee has a scene: read it past its entry, and again a whole work scene (3 s) later, on the same frame.
+  await reloj.advance(3000)
   const clasico = await cellsOf(ui, 'a1')
   d.texto = 'vaporwave'
-  await reloj.advance(2500)
+  await reloj.advance(3000)
   expect(await cellsOf(ui, 'a1')).toBe(clasico)
 })
 
