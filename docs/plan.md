@@ -73,7 +73,7 @@ Tres términos de este plan:
 |---|---|---|---|---|---|
 | R1 | Vs: los cuatro que más salen, a 8 por segundo | `feat/cuadrilla-fluida-r1` | Claude | — | aceptada (PR #27) |
 | R2 | Los otros nueve del clásico, a 8 por segundo | `feat/cuadrilla-fluida-r2` | Claude | R1 aceptada | aceptada (PR #28) |
-| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | en revisión |
+| R3 | Los otros nueve del cyberpunk, a 8 por segundo | `feat/cuadrilla-fluida-r3` | Claude | R1 aceptada | en revisión (PR #29) |
 
 **Archivos compartidos y su dueño.**
 - `hooks/escenas.ts` (el motor de cuadros): R1.
