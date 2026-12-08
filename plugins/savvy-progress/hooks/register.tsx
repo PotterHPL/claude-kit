@@ -997,6 +997,18 @@ const SAVVY_CREW: Record<string, MiniCostume> = {
     frames: [[], [[0, 5, '.'], [8, 5, '.'], [0, 3, 'R'], [8, 3, 'R']], [[0, 5, '.'], [8, 5, '.'], [0, 2, 'R'], [8, 2, 'R']], [[0, 5, '.'], [8, 5, '.'], [0, 3, 'R'], [8, 3, 'R']]],
     blinks: false,
   },
+  // Judge (juez): curled wig, black robe with white bands, gavel; raises it, strikes (a spark), looks sideways.
+  'savvy-juez': {
+    palette: SAVVY_PALETTE,
+    rows: ['.wWwWwWw.', 'wWwWwWwWw', 'WcccccccW', '.ckccckc.', 'ccccccccc', '.kkkwkkk.'],
+    frames: [[[8, 2, 'd'], [8, 3, 'D']], [[8, 1, 'd'], [8, 2, 'D']], [[8, 4, 'D'], [8, 5, 'd'], [8, 6, 'y']], [[8, 2, 'd'], [8, 3, 'D'], [2, 3, 'c'], [3, 3, 'k'], [6, 3, 'c'], [7, 3, 'k']]],
+  },
+  // Viking (rompedor): horned helmet, orange beard, axe; raises it, brings it down and splits the log.
+  'savvy-vikingo': {
+    palette: SAVVY_PALETTE,
+    rows: ['w.......w', '.wsssssw.', '.ccccccc.', '.ckccckc.', 'ccooooocc', '.cooooocc'],
+    frames: [[[8, 2, 's'], [8, 3, 'd'], [8, 6, 'd']], [[8, 1, 's'], [8, 2, 'd'], [8, 3, 'd'], [8, 6, 'd']], [[8, 4, 'd'], [8, 5, 's'], [8, 6, 'y']], [[8, 2, 's'], [8, 3, 'd'], [8, 6, 'E'], [8, 7, 'e']]],
+  },
 }
 Object.assign(MINI_COSTUMES, SAVVY_CREW)
 
@@ -1061,6 +1073,20 @@ const CYBER_CREW: Record<string, MiniCostume> = {
     rows: ['.........', '...NNN...', '.ccccccc.', '.ckccckc.', 'ccccccccc', '.ccccccc.'],
     frames: [[], [[0, 4, 'N'], [1, 2, 'N'], [1, 3, 'N'], [1, 4, '.'], [1, 5, 'N'], [2, 2, 'N'], [2, 3, 'n'], [2, 4, '.'], [2, 5, 'N'], [3, 2, 'N'], [3, 3, '.'], [3, 4, '.'], [3, 5, 'N'], [4, 2, 'N'], [4, 3, '.'], [4, 4, '.'], [4, 5, 'N'], [5, 2, 'N'], [5, 3, '.'], [5, 4, '.'], [5, 5, 'N'], [6, 2, 'N'], [6, 3, 'n'], [6, 4, '.'], [6, 5, 'N'], [7, 2, 'N'], [7, 3, 'N'], [7, 4, '.'], [7, 5, 'N'], [8, 4, 'N'], [1, 6, 'N'], [3, 6, 'N'], [5, 6, 'N'], [7, 6, 'N'], [1, 7, '.'], [3, 7, '.'], [5, 7, '.'], [7, 7, '.'], [3, 1, '.'], [4, 1, '.'], [5, 1, '.']], [[0, 4, '.'], [1, 2, '.'], [1, 3, '.'], [1, 4, '.'], [1, 5, '.'], [2, 2, '.'], [2, 3, 'n'], [2, 4, '.'], [2, 5, '.'], [3, 2, '.'], [3, 3, '.'], [3, 4, '.'], [3, 5, '.'], [4, 2, '.'], [4, 3, '.'], [4, 4, '.'], [4, 5, '.'], [5, 2, '.'], [5, 3, '.'], [5, 4, '.'], [5, 5, '.'], [6, 2, '.'], [6, 3, 'n'], [6, 4, '.'], [6, 5, '.'], [7, 2, '.'], [7, 3, '.'], [7, 4, '.'], [7, 5, '.'], [8, 4, '.'], [1, 6, '.'], [3, 6, '.'], [5, 6, '.'], [7, 6, '.'], [1, 7, '.'], [3, 7, '.'], [5, 7, '.'], [7, 7, '.'], [3, 1, '.'], [4, 1, '.'], [5, 1, '.']], [[5, 2, 'N'], [5, 3, '.'], [5, 4, '.'], [5, 5, 'N'], [6, 2, 'N'], [6, 3, 'n'], [6, 4, '.'], [6, 5, 'N'], [7, 2, 'N'], [7, 3, 'N'], [7, 4, '.'], [7, 5, 'N'], [8, 4, 'N'], [5, 6, 'N'], [7, 6, 'N'], [5, 7, '.'], [7, 7, '.'], [5, 1, '.']]],
   },
+  // Aristocrat judge (juez): curled wig, lace ruff, red robe with a gold button, a red bionic eye;
+  // raises the gavel, strikes (a spark), the eye flares.
+  'cyber-juez': {
+    palette: { ...CYBER_PALETTE, W: '#CFD3D0', d: '#7A4A26', D: '#5A3519', h: '#E8E2CF', R: '#8C1C1C', Z: '#F5C542' }, blinks: false,
+    rows: ['.wWwWwWw.', 'wWwWwWwWw', 'WcccccccW', '.ckcccrS.', 'ccchhhccc', '.RrrZrrR.'],
+    frames: [[[8, 2, 'd'], [8, 3, 'D']], [[8, 1, 'd'], [8, 2, 'D']], [[8, 4, 'D'], [8, 5, 'd'], [8, 6, 'y']], [[8, 2, 'd'], [8, 3, 'D'], [6, 3, 'w'], [7, 3, 'r']]],
+  },
+  // Central optic (rompedor): chrome skull plate, one big red optic and two side lights; the iris
+  // narrows, the chrome fist smashes a cyan code block, the optic flares and the block breaks.
+  'cyber-maelstrom-ojo': {
+    palette: { ...CYBER_PALETTE, K: '#2B2B3A', R: '#8C1C1C' }, blinks: false,
+    rows: ['.........', '..SSSSS..', '.cSSrSSc.', '.rcrwrcr.', 'ccccrcccc', '.KKKKKKKn'],
+    frames: [[], [[8, 4, '.'], [8, 3, 's'], [4, 3, 'r'], [3, 3, 'R'], [5, 3, 'R']], [[3, 3, 'w'], [5, 3, 'w'], [4, 2, 'w'], [4, 4, 'w'], [8, 5, 'y'], [8, 6, 'o']], [[8, 5, '.'], [8, 6, 'N'], [8, 7, 'n'], [1, 3, 'w'], [7, 3, 'w']]],
+  },
   // Servo skull (D5): floats with a red optic in the socket. Not a crew member: it takes the place of a
   // failed agent in the cyberpunk style, and (R4) floats at the tip of the band. Eight rows: no legs added.
   'cyber-calavera': {
@@ -1082,12 +1108,12 @@ const CREWS: Record<Estilo, Record<string, string>> = {
   clasico: {
     'general-purpose': 'fable', revisor: 'savvy-arbitro', explorador: 'explore', ejecutor: 'savvy-robot',
     fork: 'savvy-heroe', Plan: 'savvy-capitan', Explore: 'savvy-safari', 'claude-code-guide': 'savvy-farero',
-    consejero: 'savvy-mago',
+    consejero: 'savvy-mago', juez: 'savvy-juez', rompedor: 'savvy-vikingo',
   },
   cyberpunk: {
     explorador: 'cyber-netrunner', ejecutor: 'cyber-brazo', revisor: 'cyber-cazador', consejero: 'cyber-oraculo',
     Plan: 'cyber-fixer', 'claude-code-guide': 'cyber-guia', 'general-purpose': 'cyber-samurai',
-    fork: 'cyber-cromo', Explore: 'cyber-camuflaje',
+    fork: 'cyber-cromo', Explore: 'cyber-camuflaje', juez: 'cyber-juez', rompedor: 'cyber-maelstrom-ojo',
   },
 }
 // Module scope is fine here: session.start reads the file again on every (re)load.

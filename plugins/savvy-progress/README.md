@@ -36,7 +36,7 @@ Install instructions are in the [repository README](../../README.md).
 
 This fork dresses the agent types of TI's method with one of two crews, chosen by the style that `/estilo` writes to `~/.claude/estilo-cierre.txt` (`clasico` or `cyberpunk`; no file, or anything else, is classic). The mod rereads the file every two seconds, so a change shows without restarting.
 
-- **Classic** (the default): the savvy crew, dealt by how often each type runs, so the favourites show most. `general-purpose` (44 % of agents) is the author's astronaut, `revisor` a referee (shows the yellow card, blows the whistle, shows the red), `explorador` the author's pirate, `ejecutor` a robot, `fork` a superhero, `Plan` a captain, `Explore` a safari explorer, `claude-code-guide` a lighthouse keeper (lantern and pipe) and `consejero` a wizard.
+- **Classic** (the default): the savvy crew, dealt by how often each type runs, so the favourites show most. `general-purpose` (44 % of agents) is the author's astronaut, `revisor` a referee (shows the yellow card, blows the whistle, shows the red), `explorador` the author's pirate, `ejecutor` a robot, `fork` a superhero, `Plan` a captain, `Explore` a safari explorer, `claude-code-guide` a lighthouse keeper (lantern and pipe), `consejero` a wizard, `juez` a judge (curled wig and gavel) and `rompedor` a viking (axe that splits a log).
 - **Cyberpunk**: the cyber crew below («Cuadrilla Neón», plan in `docs/plan.md`).
 
 The `costumes` option still wins over the crew. Any other agent dresses as before: its savvy tier, `Explore` as the pirate, or its model and effort.
@@ -56,6 +56,8 @@ A finished agent's steps read as complete (`3/3`), since an agent may end withou
 | `general-purpose` | `cyber-samurai`: topknot, pink sash, light katana | the blade gleams, slashes, rests |
 | `fork` | `cyber-cromo`: an all-chrome crab, legs too, the copy of the session | a shine runs over it, the eyes flash |
 | `Explore` | `cyber-camuflaje`: optical camouflage | turns to an outline, vanishes but for the eyes, comes back by halves |
+| `juez` | `cyber-juez`: aristocrat judge, curled wig, red robe, red bionic eye | raises the gavel, strikes a spark, the eye flares |
+| `rompedor` | `cyber-maelstrom-ojo`: chrome skull plate, one big red optic | the iris narrows, the chrome fist smashes a code block |
 
 In the cyberpunk style a failed agent becomes `cyber-calavera`, a floating servo skull with a red optic, in place of the crouching crab.
 
