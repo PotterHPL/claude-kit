@@ -63,10 +63,11 @@ canvas{image-rendering:pixelated;display:block}
 <body>
 <main>
   <header>
-    <span class="nota">Maqueta · mod de agentes (claude-kit) · v6 · el clásico completo a 8</span>
+    <span class="nota">Maqueta · mod de agentes (claude-kit) · v7 · las dos cuadrillas a 8</span>
     <h1>Cuadrilla <span class="acento">en escena</span></h1>
     <p>Cada personaje llega al panel con su propia entrada de 3 segundos. Después trabaja en una escena propia de 3 segundos que se repite: lo que hace en la tanda. Son 22 personajes: 11 del estilo clásico y 11 del cyberpunk.</p>
-    <p class="nota"><b class="acento">v6 · el clásico completo:</b> el vs suma a los otros nueve del clásico (pirata, robot, superhéroe, capitán, safari, farero, mago, juez y vikingo). El capitán no cambia: sube de a 1 pixel y ya se ve suave.</p>
+    <p class="nota"><b class="acento">v7 · el cyberpunk completo:</b> el vs suma a los otros nueve del cyberpunk (netrunner, brazo ciborg, cromo, fixer, camuflaje, guía de neón, oráculo, juez y ojo Maelstrom). Las 22 escenas van a 8 cuadros por segundo. El camuflaje sigue invisible también en sus cuadros intermedios.</p>
+    <p class="nota"><b>v6 · el clásico completo, aceptado:</b> el vs suma a los otros nueve del clásico (pirata, robot, superhéroe, capitán, safari, farero, mago, juez y vikingo). El capitán no cambia: sube de a 1 pixel y ya se ve suave.</p>
     <p class="nota"><b>v5 · el vs, aceptado:</b> los cuatro que más salen (astronauta, árbitro, motorista y blade runner) a 4 y a 8 cuadros por segundo, lado a lado. Los 12 cuadros de la v4 no cambian: entre cada par va un cuadro intermedio. Todo lo demás de la página sigue como en la v4.</p>
     <p class="nota"><b>v4 · aprobada:</b> el motorista de Neo-Tokio reemplaza al samurái neón (D16) y el blade runner al cazador de glitches (D17). Los dos ya visten el panel cyberpunk. Se aprueban las 22 entradas y escenas de trabajo.</p>
     <p class="nota"><b>v3:</b> arriba, cuatro propuestas para el samurái y tres para el cazador de glitches, cada una con su referente. El vikingo ya no abre la boca negra al final: alza el hacha y le brilla el filo. El brazo ciborg ya no ilumina la cresta.</p>
@@ -195,7 +196,7 @@ const CYBER = [
     'El letrero de neón se prende a tirones y su luz va revelando al guía.'),
   T('cyber-oraculo','Oráculo de IA','consejero',PAL,['....n....','.PPPPPPP.','PcccccccP','PckccckcP','ccccccccc','.ppppppp.'],[[],[[4,0,'w'],[3,0,'N'],[5,0,'N']],[[4,0,'.']],[[4,0,'N']]],
     'Aparece la esfera, crece en un anillo y el oráculo se proyecta como holograma morado.'),
-  T('cyber-juez','Juez aristócrata','juez',{ ...JUX },['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckcccrS.','ccchhhccc','.RrrZrrR.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[6,3,'w'],[7,3,'r']]],
+  T('cyber-juez','Juez aristócrata','juez',{ ...JUX },['.wWwWwWw.','wWwWwWwWw','WcccccccW','.ckcccrS.','ccchhhccc','.RrrZrrR.'],[[[8,2,'d'],[8,3,'D']],[[8,1,'d'],[8,2,'D']],[[8,4,'D'],[8,5,'d'],[8,6,'y']],[[8,2,'d'],[8,3,'D'],[6,3,'w']]],
     'En la oscuridad se enciende el ojo biónico. Aparecen la peluca y la toga, y golpea el mazo.', false),
   T('cyber-maelstrom-ojo','Ojo central','rompedor',PAL,['.........','..SSSSS..','.cSSrSSc.','.rcrwrcr.','ccccrcccc','.KKKKKKKn'],[[],[[8,4,'.'],[8,3,'s'],[4,3,'r'],[3,3,'R'],[5,3,'R']],[[3,3,'w'],[5,3,'w'],[4,2,'w'],[4,4,'w'],[8,5,'y'],[8,6,'o']],[[8,5,'.'],[8,6,'N'],[8,7,'n'],[1,3,'w'],[7,3,'w']]],
     'Una óptica roja se enciende sola, se cierra el iris, aparece el cráneo de cromo y revienta el bloque.', false),
@@ -503,7 +504,7 @@ const TRABAJO = {
   'cyber-oraculo': s => D(i => { if (i < 4) return k(s, i); if (i < 10) { const [x, y] = [[6, 0], [8, 1], [8, 3], [0, 3], [0, 1], [2, 0]][i - 4];
     return poner(k(s, 0), [[4, 0, '.'], [x, y, 'n']]); } return i === 10 ? poner(k(s, 0), [[2, 3, 'n'], [6, 3, 'n']]) : k(s, 1); }),
   'cyber-juez': s => D(i => { if (i < 2) return i ? poner(k(s, 0), [[6, 3, 'w']]) : k(s, 0); if (i < 8) return k(s, i % 2 ? 2 : 1);
-    if (i < 10) return k(s, 3); if (i === 10) return poner(k(s, 0), [[6, 3, 'w'], [7, 3, 'w']]); return k(s, 0); }),
+    if (i < 10) return k(s, 3); if (i === 10) return poner(k(s, 0), [[6, 3, 'w']]); return k(s, 0); }),
   'cyber-maelstrom-ojo': s => D(i => { if (i === 0) return k(s, 0); if (i === 1) return poner(k(s, 0), [[4, 3, 'r'], [3, 3, 'R'], [5, 3, 'R']]);
     if (i < 4) return k(s, 1); if (i === 4) return k(s, 2); if (i === 5) return k(s, 3);
     if (i === 6) return poner(k(s, 0), [[8, 5, '.'], [8, 7, 'N']]); if (i === 7) return poner(k(s, 0), [[8, 5, '.']]);
@@ -537,7 +538,7 @@ const ESCENA = {
   'cyber-camuflaje': 'Se vuelve contorno, desaparece, sus ojos se mueven buscando sin que lo vean y vuelve por mitades.',
   'cyber-guia': 'El letrero se prende, cambia de color y suelta una chispa que cae.',
   'cyber-oraculo': 'La esfera parpadea, le da la vuelta a la cabeza y le brillan los ojos.',
-  'cyber-juez': 'El ojo destella, golpea el mazo tres veces y el ojo se enciende entero.',
+  'cyber-juez': 'El ojo rojo destella, golpea el mazo tres veces y el ojo rojo vuelve a encenderse.',
   'cyber-maelstrom-ojo': 'Cierra el iris, revienta el bloque, los pedazos caen, las ópticas laten y sale otro bloque.',
 };
 /* intermedios · los escribe docs/diseno/exportar-escenas.ts desde el mod: no se editan a mano */
@@ -597,6 +598,258 @@ const INTERMEDIOS = {
       [".........","..kkkkkN.",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.cNc.c.",".c.c.c.c."],
       ["....N....","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."],
       [".........","..kkkkk..",".ccccccc.",".ckccckc.","ccccccccS",".EEcEcEEg",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-netrunner': {
+    entrada: [
+      ["........g","n........",".....g...",".........","..g......",".......n.",".........","...n....."],
+      [".........","...n.....","........g","n........",".....g...",".........","..g......",".......n."],
+      ["..PPPPP..",".......n.",".........","...n.....","........g","n........",".....g...","........."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".......n.",".........","...n.....","........g","n........"],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".......n.",".........","...n....."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".......n."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnwnnc.","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnnnwc.","ccccccccN",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnnnnc.","ccccccccN",".cccccccn",".c.c.c.cN",".c.c.c.c."]],
+    trabajo: [
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnwnnc.","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnnnwc.","ccccccccN",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnnnnc.","ccccccccN",".cccccccn",".c.c.c.cN",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cNgNgNc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cgNgNgc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cNgNgNc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cgNgNgc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnwnnc.","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cnnnnwc.","ccccccccN",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwwwwwc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      ["..PPPPP..",".PpppppP.",".PcccccP.",".cwnnnnc.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-brazo': {
+    entrada: [
+      [".c.c.c.c.",".........",".........",".........",".........",".........",".........","........."],
+      ["scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c.",".........",".........",".........","........."],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".occcccy.","yc.c.c.co"],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["...m.....","..mMm....","ccccccc..","ckccckc..","cccccccc.","ccccccc..","c.c.c.c..","c.c.c.c.."],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...","sccccccc.","sckccckc.",".cccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.",".cccccccc","sccccccc.","yc.c.c.c.","oc.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.","scccccccc","sccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...","sccccccc.","sckccckc.",".cccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...","sccccccc.","sckccckc.",".cccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.",".cccccccc","sccccccc.","yc.c.c.c.","oc.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.","scccccccc","sccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...","sccccccc.","sckccckc.",".cccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.",".cccccccc","sccccccc.","yo.c.c.c.","oy.c.c.c."],
+      [".....m...","....mMm..","..ccccccc","..ckccckc",".sccccccc",".sccccccc","..c.c.c.c","..c.c.c.c"],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...","sccccccc.","sckccckc.",".cccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["....m....","...mMm...",".ccccccc.",".ckccckc.",".cccccccc","sccccccc.","yy.c.c.c.","oyoc.c.c."],
+      ["...m.....","..mMm....","ccccccc..","ckccckc..","cccccccc.","ccccccc..","c.c.c.c..","c.c.c.c.."],
+      ["....m....","...mMm...",".ccccccc.","sckccckc.","scccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-cromo': {
+    entrada: [
+      [".w.......",".w.......",".w.......",".w.......","ccw......",".cw......",".cw......",".cw......"],
+      ["..w......","..w......",".cw......",".cw......","cccw.....",".cSw.....",".c.w.....",".c.w....."],
+      ["...w.....","..Sw.....",".cww.....",".cnw.....","ccccw....",".cSSw....",".c.cw....",".c.cw...."],
+      ["....w....","..SSw....",".cwcw....",".cncw....","cccccw...",".cSSSw...",".c.c.w...",".c.c.w..."],
+      [".....w...","..SSSw...",".cwccw...",".cnccw...","ccccccw..",".cSSSSw..",".c.c.cw..",".c.c.cw.."],
+      ["......w..","..SSSSw..",".cwcccw..",".cncccw..","cccccccw.",".cSSSSSw.",".c.c.c.w.",".c.c.c.w."],
+      [".......w.","..SSSSSw.",".cwcccSw.",".cncccnw.","ccccccccw",".cSSSSScw",".c.c.c.cw",".c.c.c.cw"],
+      ["........w","..SSSSS.w",".cwcccScw",".cncccncw","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cwcccSc.",".cncccnc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcwcSc.",".cncccnc.","cccwccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccwc.",".cncccnc.","cccccwccc",".cSSWSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccSc.",".cwcccwc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........","..SSSSS..",".cwcccSc.",".cncccnc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcwcSc.",".cncccnc.","cccwccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccwc.",".cncccnc.","cccccwccc",".cSSWSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccSc.",".cwcccwc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..WWWWW..",".W.....W.",".W.....W.","W.......W",".WW.W.WW.",".W.W.W.W.",".W.W.W.W."],
+      [".........","..SSSSS..",".cwcccSc.",".cwcccwc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..WWWWW..",".W.....W.",".W.....W.","W.......W",".WW.W.WW.",".W.W.W.W.",".W.W.W.W."],
+      [".........","..SSSSS..",".cwcccSc.",".cwcccwc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cwcccSc.",".cncccnc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcwcSc.",".cncccnc.","cccwccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccwc.",".cncccnc.","cccccwccc",".cSSWSSc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cWcccSc.",".cwcccwc.","ccccccccc",".cSSSSSc.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-fixer': {
+    entrada: [
+      [".........",".........","........c","........k",".......cc","........c","........c","........c"],
+      [".........","........k",".......cc",".......kk","......ccc",".......cc",".......c.",".......c."],
+      [".........","......kkk",".....cccc",".....kkkc","....ccccc",".....cccc",".....c.c.",".....c.c."],
+      [".........",".....kkkk","....ccccc","....kkkck","...cccccc","....ccccc","....c.c.c","....c...c"],
+      [".........","....kkkkk","...cccccc","...kkkckk","..ccccccc","...cccccc","...c.c.c.",".....c..."],
+      [".........","...kkkkk.","..ccccccc","..kkkckkk",".cccccccc","..ccccccc","..c.c.c.c","..c...c.."],
+      [".........","..kkkkk..",".ccccccc.",".kwkckwk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccn",".kykckkkn","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kwkckwk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........","..kkkkk..",".ccccccc.",".kkkckkk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kwkckkk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccy",".kkkckkkn","ccccccccn",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccn",".kkkckkky","ccccccccn",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccn",".kkkckkkn","ccccccccy",".cccccccn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccn",".kkkckkkn","ccccccccn",".cccccccy",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".cccccccn",".kykckkkn","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkkn","ccccccccn",".cccccccN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..kkkkk..",".ccccccc.",".kkkckkk.","ccccccccN",".cccccccN",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-camuflaje': {
+    entrada: [
+      [".........",".........",".........","..n...n..",".........",".........",".........","........."],
+      [".........",".........",".........",".........",".........",".........",".........","........."],
+      [".........",".........",".NN....N.",".Nn...n..","N.......N",".N..N....",".N...N...",".N.....N."],
+      [".........","...NNN...",".NN...NN.",".Nn...nN.","N.......N",".NN.N.NN.",".N.N.N.N.",".N.N.N.N."],
+      [".........","...NNN...",".NN...NN.",".Nn...nN.","N.......N",".NN.N.NN.",".N.N.N.N.",".N.N.N.N."],
+      [".........","...NNN...",".NN...NN.",".Nn...nN.","N.c..c..N",".NN.N.NN.",".N.N.N.N.",".N.N.N.N."],
+      [".........","...NNN...",".NN...NN.",".Nn.c.nN.","N.cc.cc.N",".NN.N.NN.",".N.N.N.N.",".N.N.N.N."],
+      [".........","...NNN...",".NNcccNN.",".Nn.ccnN.","N.ccccccN",".NNcNcNN.",".N.N.N.N.",".N.N.N.N."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...NNN...",".NN...cc.",".N....kN.","c.cc.cc.c",".cN.N.cN.",".N.c.c.c.",".c.c.c.N."],
+      [".........","...NNN...",".NN...NN.",".N.....N.","N.......N",".NN.N.NN.",".N.N.N.N.",".N.N.N.N."],
+      [".........",".........",".NN....N.",".Nn...n..","N.......N",".N..N....",".N...N...",".N.....N."],
+      [".........",".........",".........","..n...n..",".........",".........",".........","........."],
+      [".........",".........",".........",".n...n...",".........",".........",".........","........."],
+      [".........",".........",".........","..n...n..",".........",".........",".........","........."],
+      [".........",".........",".........","...n...n.",".........",".........",".........","........."],
+      [".........","...NNN...",".NN.cccc.",".N..cckc.","N...ccccc",".NN.cccc.",".N.N.c.c.",".N.N.c.c."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","Ncccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...NNN...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      [".........","...nnn...",".ccccccc.",".ckccckc.","ccccccccc",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-guia': {
+    entrada: [
+      [".........",".........",".........",".........",".........",".........",".........","........."],
+      ["......mmm","........s","........s","........s","........s",".........",".........","........."],
+      ["......MMM","........M","........M","........M","........M",".........",".........","........."],
+      ["......mmm","........s","........s","...n...ns","n.nn...ns",".......n.",".......n.","...n....."],
+      ["......mmm","......n.s","..n.....s",".nnnn.nns","n.nnnn.ns",".nn..nnn.",".n.....n.",".n.n....."],
+      ["......mmm",".....nn.s","..n.nnn.s",".nnnnnnns","n.nnnn.ns",".nnnnnnn.",".n...n.n.",".n.n...n."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......MMM","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......wmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......MMM","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......nnn","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......yyy","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......nnn","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcy","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".cccccccy",".c.c.c.c.",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.co",".c.c.c.c."],
+      ["......mmm","..nnnnn.s",".NNNNNNNs",".ckccckcs","ccccccccs",".ccccccc.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-oraculo': {
+    entrada: [
+      [".........",".........",".........","....n....",".........",".........",".........","........."],
+      [".........",".........",".........","....w....",".........",".........",".........","........."],
+      [".........","....n....",".........","..n.w.n..",".........","....n....",".........","........."],
+      [".........","...p.....","pp.....p.","..ppw.p..","p......p.",".....p.p.",".....p...",".....p..."],
+      ["....p....",".pppp..p.","pp..p.pp.",".ppp.pp..","p....p.p.","..pp.p.p.",".....p...",".p.p.p.p."],
+      ["....p....",".pppp.pp.","pp..pppp.","pppp.pppp","p....ppp.","..pppppp.","...p.p.p.",".p.p.p.p."],
+      ["....P....",".PPPPPPP.","PPPPPPPPP","PPPPPPPPP","PPPPPPPPP",".PPPPPPP.",".P.P.P.P.",".P.P.P.P."],
+      ["....n....",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["...NwN...",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["....N....",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["...NwN...",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      ["....n....",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["...NwN...",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["....N....",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".......n.",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".PPPPPPP.","Pcccccccn","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".........",".PPPPPPP.","ncccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      [".n.......",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["..n......",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["....n....",".PPPPPPP.","PcccccccP","PcncccncP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."],
+      ["...NwN...",".PPPPPPP.","PcccccccP","PckccckcP","ccccccccc",".ppppppp.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-juez': {
+    entrada: [
+      [".........",".........",".........","......RS.",".........",".........",".........","........."],
+      [".........",".........",".........","......rS.",".........",".........",".........","........."],
+      [".........","w........","..c...c..","......wS.","...hh....",".........","...c...c.","........."],
+      ["......W..","w..W.W..w","..c...cc.","...cccrSD","...hhh...","..r......",".c.c...c.","...c....."],
+      ["..Ww.wW..","w..WwW.Ww",".ccc..cc.","..kcccRSD","ccchhh.cc",".Rrr.....",".c.c.c.c.",".c.c....."],
+      [".wWwWwW..","w.wWwWwWw","Wccc.cccd",".ckcccrSD","ccchhhccc",".RrrZ.rR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccrSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccrSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWd","WcccccccD",".ckcccrS.","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","WcccccccW",".ckcccrS.","ccchhhccD",".RrrZrrRd",".c.c.c.cy",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccwSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."],
+      [".wWwWwWw.","wWwWwWwWw","Wcccccccd",".ckcccrSD","ccchhhccc",".RrrZrrR.",".c.c.c.c.",".c.c.c.c."]],
+  },
+  'cyber-maelstrom-ojo': {
+    entrada: [
+      [".........",".........",".........","....r....",".........",".........",".........","........."],
+      [".........",".........",".........","...RwR...",".........",".........",".........","........."],
+      [".........","....S....",".......c.",".r.rwrc..","..cc.....","...K...K.","...c.c...",".....c..."],
+      [".........","...SSSS..","..SS...c.",".r.rwrcr.",".cccr.cc.","..KKK..K.","...c.c...",".c...c.c."],
+      [".........","..SSSSS..","..SS.S.c.",".r.rwrcr.",".cccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".r.rwrcr.","ccccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcRrRcrs","ccccrccc.",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSwSSc.",".rcwwwcr.","ccccwcccc",".KKKKKKKy",".c.c.c.co",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".wcrwrcw.","ccccrcccc",".KKKKKKK.",".c.c.c.cN",".c.c.c.cn"],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcRrRcrs","ccccrccc.",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."]],
+    trabajo: [
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcRrRcr.","ccccrcccc",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcRrRcrs","ccccrccc.",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcRrRcrs","ccccrccc.",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSwSSc.",".rcwwwcr.","ccccwcccc",".KKKKKKKy",".c.c.c.co",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".wcrwrcw.","ccccrcccc",".KKKKKKK.",".c.c.c.cN",".c.c.c.cn"],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.cN"],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".wcrwrcw.","ccccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKK.",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKKN",".c.c.c.c.",".c.c.c.c."],
+      [".........","..SSSSS..",".cSSrSSc.",".rcrwrcr.","ccccrcccc",".KKKKKKKn",".c.c.c.c.",".c.c.c.c."]],
   },
   'fable': {
     entrada: [
@@ -1021,7 +1274,7 @@ function vsCuadro(s, sec, t, soloClaves) {
   return g;
 }
 const vsFichas = [];
-for (const s of [...CLASICO, ...SAM, ...CAZ].filter(x => INTERMEDIOS[x.id])) {
+for (const s of [...CLASICO, ...SAM, ...CAZ, ...CYBER].filter((x, n, todos) => INTERMEDIOS[x.id] && todos.findIndex(y => y.id === x.id) === n)) {
   const sec = vsSecuencia(s);
   const f = document.createElement('article'); f.className = 'ficha';
   f.innerHTML = '<div class="ficha-cab"><h3></h3><code></code></div><div class="vs-par"><figure><figcaption><b>Hoy</b><br>4 por segundo</figcaption></figure><figure class="nuevo"><figcaption><b>Nuevo</b><br>8 por segundo</figcaption></figure></div><p class="nota"></p>';

@@ -67,7 +67,7 @@ The scenes live in `hooks/escenas-cyber.ts` and `hooks/escenas-clasico.ts`; the 
 
 ### Smoother scenes («Cuadrilla fluida»)
 
-A costume with in-between frames plays 24 frames a phase instead of 12, in the same 3 s: 8 frames a second. The twelve approved key frames stay on the even frames; the in-betweens, on the odd ones, live in `hooks/intermedios-cyber.ts` and `hooks/intermedios-clasico.ts`. So far: the eleven of the classic crew, the motorcyclist and the blade runner. The blink still lasts 250 ms (the last two of 24).
+A costume with in-between frames plays 24 frames a phase instead of 12, in the same 3 s: 8 frames a second. The twelve approved key frames stay on the even frames; the in-betweens, on the odd ones, live in `hooks/intermedios-cyber.ts` and `hooks/intermedios-clasico.ts`. All 22 costumes of both crews have them. The blink still lasts 250 ms (the last two of 24).
 
 - The scenes' tick runs every 125 ms, each tick asking for the next at the next multiple of 125 ms: a plain 125 ms period drifts to about 127 ms and drops a frame every few seconds.
 - A tick blits a crab, the band's mascot or the spinner only when its frame changed; every redraw marks them all to repaint on the next tick. The band's mascot, the spinner and the costumes without a scene keep their 250 ms frames.

@@ -1110,7 +1110,7 @@ const CYBER_CREW: Record<string, MiniCostume> = {
   'cyber-juez': {
     palette: { ...CYBER_PALETTE, W: '#CFD3D0', d: '#7A4A26', D: '#5A3519', h: '#E8E2CF', R: '#8C1C1C', Z: '#F5C542' }, blinks: false,
     rows: ['.wWwWwWw.', 'wWwWwWwWw', 'WcccccccW', '.ckcccrS.', 'ccchhhccc', '.RrrZrrR.'],
-    frames: [[[8, 2, 'd'], [8, 3, 'D']], [[8, 1, 'd'], [8, 2, 'D']], [[8, 4, 'D'], [8, 5, 'd'], [8, 6, 'y']], [[8, 2, 'd'], [8, 3, 'D'], [6, 3, 'w'], [7, 3, 'r']]],
+    frames: [[[8, 2, 'd'], [8, 3, 'D']], [[8, 1, 'd'], [8, 2, 'D']], [[8, 4, 'D'], [8, 5, 'd'], [8, 6, 'y']], [[8, 2, 'd'], [8, 3, 'D'], [6, 3, 'w']]],
   },
   // Central optic (rompedor): chrome skull plate, one big red optic and two side lights; the iris
   // narrows, the chrome fist smashes a cyan code block, the optic flares and the block breaks.
